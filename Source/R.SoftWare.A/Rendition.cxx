@@ -13848,6 +13848,93 @@ namespace RendererModule
         }
     }
 
+    // 0x60033500
+    void DrawQuadColorMask2(RTLVX* a, RTLVX* b, RTLVX* c, RTLVX* d)
+    {
+        CalculateQuadColor(a->Color, b->Color);
+
+        /* 1. Order/select reference vertices by Y and X */
+
+        RTLVX* points[4] = { a, b, c, d };
+
+        /* Sort all 4 vertices left-to-right by X, breaking ties by Y */
+        for (s32 i = 0; i < 3; )
+        {
+            if (points[i + 1]->XYZ.X < points[i]->XYZ.X
+                || (points[i + 1]->XYZ.X == points[i]->XYZ.X
+                    && points[i + 1]->XYZ.Y < points[i]->XYZ.Y))
+            {
+                RTLVX* temp = points[i];
+                points[i] = points[i + 1];
+                points[i + 1] = temp;
+
+                if (i > 0) { --i; }
+            }
+            else { i++; }
+        }
+
+        /* Order the left pair (points[0], points[1]) top-to-bottom by Y (+Y down) */
+        if (points[1]->XYZ.Y < points[0]->XYZ.Y)
+        {
+            RTLVX* temp = points[0];
+            points[0] = points[1];
+            points[1] = temp;
+        }
+
+        /* Order the right pair (points[2], points[3]) top-to-bottom by Y (+Y down) */
+        if (points[3]->XYZ.Y < points[2]->XYZ.Y)
+        {
+            RTLVX* temp = points[2];
+            points[2] = points[3];
+            points[3] = temp;
+        }
+
+        /* Left pair (points[0], points[1]): smaller Y is top-left, larger Y is bottom-left */
+        /* Right pair (points[2], points[3]): smaller Y is top-right, larger Y is bottom-right */
+
+        /* 2. Compute Y and X spans and 15-bit fixed-point (32768.0) UV step deltas. */
+
+        f32 h = points[3]->XYZ.Y - points[0]->XYZ.Y;
+        f32 w = points[2]->XYZ.X - points[0]->XYZ.X;
+
+        s32 uStep = (s32)(((points[2]->UV.X - points[0]->UV.X) / w)
+            * State.Textures.Selected.WidthAsFloat * 32768.0f);
+        s32 vStep = (s32)(((points[3]->UV.Y - points[0]->UV.Y) / h)
+            * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
+
+        /* 3. Initialize starting fixed-point V coordinate and framebuffer row pointer. */
+        s32 vFixed = (s32)(points[0]->UV.Y * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
+
+        addr surface = (addr)State.Renderer.Surface.Surface
+            + RendererSurfaceStride * (s32)points[0]->XYZ.Y + (s32)points[0]->XYZ.X * sizeof(u16);
+
+        s32 height = (s32)h - 1;
+        s32 width = (s32)w - 1;
+
+        /* 4. Outer scanline loop over vertical span. */
+        for (s32 y = 0; y < height; y++, vFixed += vStep)
+        {
+            u16* pixels = (u16*)surface;
+            s32 uFixed = (s32)(points[0]->UV.X * State.Textures.Selected.WidthAsFloat * 32768.0f);
+
+            /* 6. Inner horizontal pixel loop across current scanline. */
+            for (s32 x = 0; x < width; x++, uFixed += uStep, pixels++)
+            {
+                u32 m1 = State.Textures.Selected.WidthOffset & uFixed;
+                u32 m2 = State.Textures.Selected.UnknownSize & vFixed;
+
+                u32 indx = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
+
+                if (indx != 0)
+                {
+                    *pixels = State.Quad.Colors[(u32)((u8)indx & 0xFFFFFF1F) >> 1];
+                }
+            }
+
+            surface += RendererSurfaceStride;
+        }
+    }
+
     // 0x600336f0
     void DrawQuadColorMask1(RTLVX* a, RTLVX* b, RTLVX* c, RTLVX* d)
     {
@@ -13939,7 +14026,6 @@ namespace RendererModule
                     u32 m2 = State.Textures.Selected.UnknownSize & vFixed;
 
                     u32 texel = ((u32*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
-
 
                     // BUG. The index calculation is wrong. The original code doesn't work either.
                     u32 indx = texel >> 16;
