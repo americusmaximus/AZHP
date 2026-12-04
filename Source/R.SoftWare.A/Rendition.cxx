@@ -14071,10 +14071,34 @@ namespace RendererModule
         }
     }
 
-    // 0x60033a80
-    void SetRendererUnknownFunction(void* lambda)
+    // 0x600319a0
+    void DrawHorizontalLineVertexColor15Bit(u16* start, const u16* end)
     {
-        UnknownFunction = lambda;
+        for (; start <= end; start = start + 1)
+        {
+            *start = (u16)(((State.Draw.Colors.Red >> 9) & 0x7C00)
+                | ((State.Draw.Colors.Green >> 14) & 0x3E0)
+                | ((State.Draw.Colors.Blue >> 19) & 0x1F));
+
+            State.Draw.Colors.Red += State.Draw.Colors.Delta.Red;
+            State.Draw.Colors.Green += State.Draw.Colors.Delta.Green;
+            State.Draw.Colors.Blue += State.Draw.Colors.Delta.Blue;
+        }
+    }
+
+    // 0x60031a30
+    void DrawHorizontalLineVertexColor16Bit(u16* start, const u16* end)
+    {
+        for (; start <= end; start = start + 1)
+        {
+            *start = (u16)(((State.Draw.Colors.Red >> 8) & 0xF800)
+                | ((State.Draw.Colors.Green >> 13) & 0x7E0)
+                | ((State.Draw.Colors.Blue >> 19) & 0x1F));
+
+            State.Draw.Colors.Red += State.Draw.Colors.Delta.Red;
+            State.Draw.Colors.Green += State.Draw.Colors.Delta.Green;
+            State.Draw.Colors.Blue += State.Draw.Colors.Delta.Blue;
+        }
     }
 
     // 0x600327a0
@@ -14562,6 +14586,12 @@ namespace RendererModule
                 surface += RendererSurfaceStride;
             }
         }
+    }
+
+    // 0x60033a80
+    void SetRendererUnknownFunction(void* lambda)
+    {
+        UnknownFunction = lambda;
     }
 
     // 0x600346c0

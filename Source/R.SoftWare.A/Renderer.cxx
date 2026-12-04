@@ -920,7 +920,7 @@ namespace RendererModule
         {
             State.Renderer.Lambdas.Lambdas[0][0].Lambdas[7] =
                 State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16
-                ? DrawTriangleVertexColor16Bit : FUN_60031ac0;
+                ? DrawTriangleVertexColor16Bit : DrawTriangleVertexColor15Bit;
 
             State.Renderer.Lambdas.Lambdas[0][1].Lambdas[7] = FUN_6001c9e0;
             State.Renderer.Lambdas.Lambdas[0][2].Lambdas[7] = FUN_6001afc0;
@@ -928,7 +928,7 @@ namespace RendererModule
 
             State.Renderer.Lambdas.Lambdas[1][0].Lambdas[7] =
                 State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16
-                ? DrawTriangleVertexColor16Bit : FUN_60031ac0;
+                ? DrawTriangleVertexColor16Bit : DrawTriangleVertexColor15Bit;
 
             State.Renderer.Lambdas.Lambdas[1][1].Lambdas[7] = FUN_6001d670;
             State.Renderer.Lambdas.Lambdas[1][2].Lambdas[7] = FUN_6001bc50;
