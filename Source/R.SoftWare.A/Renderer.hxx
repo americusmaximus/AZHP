@@ -115,6 +115,23 @@ namespace RendererModule
 
         struct
         {
+            struct
+            {
+                struct
+                {
+                    u32 Green;  // 0x6004137c
+                    u32 Blue;   // 0x60041380
+                    u32 Red;    // 0x60041384
+                } Delta;
+
+                u32 Green;      // 0x60041388
+                u32 Blue;       // 0x6004138c
+                u32 Red;        // 0x60041390
+            } Colors;
+        } Draw;
+
+        struct
+        {
             RendererModuleLambdaContainer Lambdas; // 0x600400a0
         } Lambdas;
 
@@ -368,4 +385,6 @@ namespace RendererModule
     void DrawQuadTextureDiagonal(Renderer::RTLVX* a, Renderer::RTLVX* c);
     void DrawQuadViewPortTexture(Renderer::RTLVX* vertex);
     void DrawQuadColorMask2(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c, Renderer::RTLVX* d);
+
+    void DrawTriangleVertexColor16Bit(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
 }

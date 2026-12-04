@@ -920,7 +920,7 @@ namespace RendererModule
         {
             State.Renderer.Lambdas.Lambdas[0][0].Lambdas[7] =
                 State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16
-                ? FUN_600327a0 : FUN_60031ac0;
+                ? DrawTriangleVertexColor16Bit : FUN_60031ac0;
 
             State.Renderer.Lambdas.Lambdas[0][1].Lambdas[7] = FUN_6001c9e0;
             State.Renderer.Lambdas.Lambdas[0][2].Lambdas[7] = FUN_6001afc0;
@@ -928,7 +928,7 @@ namespace RendererModule
 
             State.Renderer.Lambdas.Lambdas[1][0].Lambdas[7] =
                 State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16
-                ? FUN_600327a0 : FUN_60031ac0;
+                ? DrawTriangleVertexColor16Bit : FUN_60031ac0;
 
             State.Renderer.Lambdas.Lambdas[1][1].Lambdas[7] = FUN_6001d670;
             State.Renderer.Lambdas.Lambdas[1][2].Lambdas[7] = FUN_6001bc50;
@@ -961,9 +961,9 @@ namespace RendererModule
     // 0x60004bd0
     u32 CalculateColor(u32 color, u32 fallback)
     {
-        const u32 b = (color & 0xff) >> 3;
-        const u32 g = color >> 8 & 0xff;
-        const u32 r = (color >> 0x10 & 0xff) >> 3;
+        const u32 b = (color & 0xFF) >> 3;
+        const u32 g = color >> 8 & 0xFF;
+        const u32 r = (color >> 0x10 & 0xFF) >> 3;
 
         if (State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16)
         {

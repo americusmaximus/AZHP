@@ -53,6 +53,8 @@ using namespace RendererModuleValues;
 
 namespace RendererModule
 {
+    u32 VertexColorIncrement;
+
     // 0x600012a2
     void DrawHorizontalLineTextureBlend4(u16* pixels, u32 count, u32 x0, u32 x1)
     {
@@ -100,8 +102,6 @@ namespace RendererModule
         }
     }
 
-    u32 VertexColorIncrement;
-
     // 0x60006920
     void DrawTriangleTextureBlendColorMask7Version1(RTLVX* a, RTLVX* b, RTLVX* c)
     {
@@ -113,6 +113,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -148,6 +149,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -162,6 +164,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -190,6 +193,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -234,6 +238,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -392,6 +397,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -427,6 +433,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -441,6 +448,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -469,6 +477,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -513,6 +522,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -690,6 +700,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -725,6 +736,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -739,6 +751,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -759,6 +772,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -796,6 +810,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -934,6 +949,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -969,6 +985,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -983,6 +1000,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -1003,6 +1021,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -1040,6 +1059,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -1195,6 +1215,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -1230,6 +1251,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -1244,6 +1266,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -1264,6 +1287,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -1301,6 +1325,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -1439,6 +1464,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -1474,6 +1500,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -1488,6 +1515,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -1508,6 +1536,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -1545,6 +1574,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -1702,6 +1732,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -1737,6 +1768,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -1751,6 +1783,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -1771,6 +1804,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -1808,6 +1842,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -1946,6 +1981,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -1981,6 +2017,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -1995,6 +2032,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -2015,6 +2053,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -2052,6 +2091,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -2207,6 +2247,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -2242,6 +2283,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -2256,6 +2298,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -2276,6 +2319,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -2313,6 +2357,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -2451,6 +2496,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -2486,6 +2532,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -2500,6 +2547,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -2520,6 +2568,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -2557,6 +2606,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -2717,6 +2767,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -2752,6 +2803,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -2766,6 +2818,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -2786,6 +2839,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -2823,6 +2877,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -2961,6 +3016,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -2996,6 +3052,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -3010,6 +3067,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -3030,6 +3088,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -3067,6 +3126,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -3226,6 +3286,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -3261,6 +3322,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -3275,6 +3337,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -3295,6 +3358,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -3332,6 +3396,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -3470,6 +3535,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -3505,6 +3571,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -3519,6 +3586,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -3539,6 +3607,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -3576,6 +3645,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -3736,6 +3806,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -3771,6 +3842,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -3785,6 +3857,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -3805,6 +3878,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -3842,6 +3916,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -3980,6 +4055,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -4015,6 +4091,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -4029,6 +4106,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -4049,6 +4127,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -4086,6 +4165,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -4241,6 +4321,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -4276,6 +4357,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -4290,6 +4372,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -4310,6 +4393,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -4347,6 +4431,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -4485,6 +4570,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -4520,6 +4606,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -4534,6 +4621,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -4554,6 +4642,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -4591,6 +4680,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -4761,6 +4851,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -4796,6 +4887,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -4810,6 +4902,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -4830,6 +4923,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -4867,6 +4961,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -5005,6 +5100,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -5040,6 +5136,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -5054,6 +5151,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -5074,6 +5172,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -5111,6 +5210,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -5268,6 +5368,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -5303,6 +5404,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -5317,6 +5419,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -5337,6 +5440,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -5374,6 +5478,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -5512,6 +5617,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -5547,6 +5653,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -5561,6 +5668,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -5581,6 +5689,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -5618,6 +5727,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -5788,6 +5898,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -5823,6 +5934,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -5837,6 +5949,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -5857,6 +5970,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -5894,6 +6008,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -6032,6 +6147,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -6067,6 +6183,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -6081,6 +6198,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -6101,6 +6219,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -6138,6 +6257,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -6317,6 +6437,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -6339,6 +6460,7 @@ namespace RendererModule
         // STEP 2: Compute Edge Slopes and Total Heights
         // -------------------------------------------------------------
 
+
         f32 totalHeight = vBottom->XYZ.Y - vTop->XYZ.Y;
         f32 invHeightTotal = 1.0f / totalHeight;
 
@@ -6352,6 +6474,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -6366,6 +6489,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -6386,6 +6510,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -6423,6 +6548,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -6561,6 +6687,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -6583,6 +6710,7 @@ namespace RendererModule
         // STEP 2: Compute Edge Slopes and Total Heights
         // -------------------------------------------------------------
 
+
         f32 totalHeight = vBottom->XYZ.Y - vTop->XYZ.Y;
         f32 invHeightTotal = 1.0f / totalHeight;
 
@@ -6596,6 +6724,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -6610,6 +6739,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -6630,6 +6760,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -6667,6 +6798,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -6843,6 +6975,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -6878,6 +7011,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -6892,6 +7026,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -6912,6 +7047,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -6949,6 +7085,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -7087,6 +7224,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -7122,6 +7260,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -7136,6 +7275,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -7156,6 +7296,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -7193,6 +7334,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -7362,6 +7504,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -7397,6 +7540,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -7411,6 +7555,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -7431,6 +7576,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -7468,6 +7614,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -7606,6 +7753,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -7641,6 +7789,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -7655,6 +7804,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -7675,6 +7825,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -7712,6 +7863,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -7882,6 +8034,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -7917,6 +8070,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -7931,6 +8085,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -7951,6 +8106,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -7988,6 +8144,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -8126,6 +8283,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -8161,6 +8319,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -8175,6 +8334,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -8195,6 +8355,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -8232,6 +8393,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -8401,6 +8563,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -8436,6 +8599,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -8450,6 +8614,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -8470,6 +8635,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -8507,6 +8673,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -8645,6 +8812,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -8680,6 +8848,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -8694,6 +8863,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -8714,6 +8884,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -8751,6 +8922,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -8920,6 +9092,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -8955,6 +9128,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -8969,6 +9143,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -8989,6 +9164,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -9026,6 +9202,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -9164,6 +9341,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -9199,6 +9377,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -9213,6 +9392,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -9233,6 +9413,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -9270,6 +9451,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -9439,6 +9621,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -9461,6 +9644,7 @@ namespace RendererModule
         // STEP 2: Compute Edge Slopes and Total Heights
         // -------------------------------------------------------------
 
+
         f32 totalHeight = vBottom->XYZ.Y - vTop->XYZ.Y;
         f32 invHeightTotal = 1.0f / totalHeight;
 
@@ -9474,6 +9658,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -9488,6 +9673,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -9508,6 +9694,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -9545,6 +9732,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -9683,6 +9871,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -9718,6 +9907,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -9732,6 +9922,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -9752,6 +9943,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -9789,6 +9981,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -9959,6 +10152,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -9994,6 +10188,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -10008,6 +10203,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -10028,6 +10224,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -10065,6 +10262,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -10203,6 +10401,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -10238,6 +10437,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -10252,6 +10452,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -10272,6 +10473,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -10309,6 +10511,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -10478,6 +10681,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -10513,6 +10717,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -10527,6 +10732,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -10547,6 +10753,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -10584,6 +10791,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -10722,6 +10930,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -10757,6 +10966,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -10771,6 +10981,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -10791,6 +11002,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -10828,6 +11040,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -10997,6 +11210,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -11032,6 +11246,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -11046,6 +11261,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -11066,6 +11282,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -11103,6 +11320,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -11241,6 +11459,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -11276,6 +11495,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -11290,6 +11510,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -11310,6 +11531,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -11347,6 +11569,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -11485,6 +11708,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -11520,6 +11744,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -11534,6 +11759,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -11554,6 +11780,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -11590,6 +11817,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -11725,6 +11953,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -11760,6 +11989,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -11774,6 +12004,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -11794,6 +12025,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -11830,6 +12062,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -11982,6 +12215,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -12017,6 +12251,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -12031,6 +12266,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -12051,6 +12287,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -12087,6 +12324,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -12222,6 +12460,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -12257,6 +12496,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -12271,6 +12511,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -12291,6 +12532,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -12327,6 +12569,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -12481,6 +12724,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -12516,6 +12760,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -12530,6 +12775,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -12550,6 +12796,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -12586,6 +12833,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -12721,6 +12969,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
         // -------------------------------------------------------------
+
         if (vMid->XYZ.Y < vTop->XYZ.Y)
         {
             State.Vertexes.Start = vTop;
@@ -12756,6 +13005,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 3: Y-Viewport Clipping & Scanline Range Setup
         // -------------------------------------------------------------
+
         s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
         s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
 
@@ -12770,6 +13020,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 4: Texture UV Gradients Setup
         // -------------------------------------------------------------
+
         f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
         f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
 
@@ -12790,6 +13041,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             f32 scaledDuDy = du_dy * texWidth;
@@ -12826,6 +13078,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
             f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
 
@@ -13043,6 +13296,7 @@ namespace RendererModule
         // STEP 5: PHASE 1 - Top Half Rasterization (Top to Middle Vertex)
         // Checks triangle orientation (left-facing vs right-facing edge)
         // -------------------------------------------------------------
+
         if (longEdgeSlope * upperHeight + begin->XYZ.X <= end->XYZ.X)
         {
             // --- Sub-case A: Long edge is on the left ---
@@ -13084,6 +13338,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Bottom Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             for (; y0 <= y1; y0++)
             {
                 // Apply subpixel adjustments and fixed-point conversion for span bounds
@@ -13257,6 +13512,7 @@ namespace RendererModule
         // STEP 5: PHASE 1 - Top Half Rasterization (Top to Middle Vertex)
         // Checks triangle orientation (left-facing vs right-facing edge)
         // -------------------------------------------------------------
+
         if (longEdgeSlope * upperHeight + begin->XYZ.X <= end->XYZ.X)
         {
             // --- Sub-case A: Long edge is on the left ---
@@ -13298,6 +13554,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Bottom Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             for (; y0 <= y1; y0++)
             {
                 // Apply subpixel adjustments and fixed-point conversion for span bounds
@@ -13472,6 +13729,7 @@ namespace RendererModule
         // STEP 5: PHASE 1 - Top Half Rasterization (Top to Middle Vertex)
         // Checks triangle orientation (left-facing vs right-facing edge)
         // -------------------------------------------------------------
+
         if (longEdgeSlope * upperHeight + begin->XYZ.X <= end->XYZ.X)
         {
             // --- Sub-case A: Long edge is on the left ---
@@ -13513,6 +13771,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Bottom Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             for (; y0 <= y1; y0++)
             {
                 // Apply subpixel adjustments and fixed-point conversion for span bounds
@@ -13686,6 +13945,7 @@ namespace RendererModule
         // STEP 5: PHASE 1 - Top Half Rasterization (Top to Middle Vertex)
         // Checks triangle orientation (left-facing vs right-facing edge)
         // -------------------------------------------------------------
+
         if (longEdgeSlope * upperHeight + begin->XYZ.X <= end->XYZ.X)
         {
             // --- Sub-case A: Long edge is on the left ---
@@ -13727,6 +13987,7 @@ namespace RendererModule
             // -------------------------------------------------------------
             // STEP 6: PHASE 2 - Bottom Half Rasterization (Middle to Bottom)
             // -------------------------------------------------------------
+
             for (; y0 <= y1; y0++)
             {
                 // Apply subpixel adjustments and fixed-point conversion for span bounds
