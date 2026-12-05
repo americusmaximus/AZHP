@@ -14141,7 +14141,7 @@ namespace RendererModule
         f32 dyTopMid = vMid->XYZ.Y - vTop->XYZ.Y;
         f32 invDyTopMid = 1.0f / dyTopMid;
 
-        f32 invDyMidBottom = 1.0f / (vMid->XYZ.Y - vBottom->XYZ.Y);
+        f32 invDyMidBottom = 1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y);
 
         f32 dxdyLong = (vBottom->XYZ.X - vTop->XYZ.X) * invHeightTotal;
         f32 dxdyShortUpper = (vMid->XYZ.X - vTop->XYZ.X) * invDyTopMid;
@@ -14240,8 +14240,8 @@ namespace RendererModule
                 surface += State.Renderer.Settings.Width * sizeof(u16);
             }
 
-            f32 scalLineStep = (vBottom->XYZ.X - vMid->XYZ.X) * (1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y));
-            f32 scalLineDelta = scalLineStep * 65536.0f;
+            f32 scanLineStep = (vBottom->XYZ.X - vMid->XYZ.X) * (1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y));
+            f32 scanLineDelta = scanLineStep * 65536.0f;
 
             scanlineY = ADJUSTPIXELUP(vMid->XYZ.Y);
             s32 scanlineBottomY = ADJUSTPIXELDOWN(vBottom->XYZ.Y);
@@ -14252,7 +14252,7 @@ namespace RendererModule
 
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
 
-            s32 scanlineMidY = (s32)((dyFromMid * scalLineStep + vMid->XYZ.X) * 65536.0f);
+            scanlineMidY = (s32)((dyFromMid * scanLineStep + vMid->XYZ.X) * 65536.0f);
 
             currentRed = (s32)(dyFromMid * bottomMidDeltaRed + midRed);
             currentGreen = (s32)(dyFromMid * bottomMidDeltaGreen + midGreen);
@@ -14273,7 +14273,7 @@ namespace RendererModule
 
                 DrawHorizontalLineVertexColor16Bit(start, end);
 
-                scanlineMidY += (s32)scalLineDelta;
+                scanlineMidY += (s32)scanLineDelta;
                 xLongMulti += dxdyLongMulti;
 
                 currentRed += (s32)(bottomMidDeltaRed);
@@ -14314,8 +14314,8 @@ namespace RendererModule
                 surface = surface + State.Renderer.Settings.Width * 2;
             }
 
-            f32 scalLineStep = (vBottom->XYZ.X - vMid->XYZ.X) * (1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y));
-            f32 scalLineDelta = scalLineStep * 65536.0f;
+            f32 scanLineStep = (vBottom->XYZ.X - vMid->XYZ.X) * (1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y));
+            f32 scanLineDelta = scanLineStep * 65536.0f;
 
             scanlineY = ADJUSTPIXELUP(vMid->XYZ.Y);
             s32 scanlineBottomY = ADJUSTPIXELDOWN(vBottom->XYZ.Y);
@@ -14324,7 +14324,7 @@ namespace RendererModule
             if (scanlineY < State.ViewPort.Y0) { scanlineY = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < scanlineBottomY) { scanlineBottomY = State.ViewPort.Y1; }
 
-            scanlineMidY = (s32)((((f32)scanlineY - vMid->XYZ.Y) * scalLineStep + vMid->XYZ.X) * 65536.0f);
+            scanlineMidY = (s32)((((f32)scanlineY - vMid->XYZ.Y) * scanLineStep + vMid->XYZ.X) * 65536.0f);
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -14341,7 +14341,7 @@ namespace RendererModule
 
                 DrawHorizontalLineVertexColor16Bit(start, end);
 
-                scanlineMidY += (s32)(scalLineDelta);
+                scanlineMidY += (s32)(scanLineDelta);
                 xLongMulti += dxdyLongMulti;
 
                 currentRed += (s32)(bottomTopDeltaRed);
