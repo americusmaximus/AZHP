@@ -923,7 +923,7 @@ namespace RendererModule
                 ? DrawTriangleVertexColor16Bit : DrawTriangleVertexColor15Bit;
 
             State.Renderer.Lambdas.Lambdas[0][1].Lambdas[7] = DrawTriangleTextureVertexColorGradient1;
-            State.Renderer.Lambdas.Lambdas[0][2].Lambdas[7] = FUN_6001afc0;
+            State.Renderer.Lambdas.Lambdas[0][2].Lambdas[7] = DrawTriangleTextureVertexColorGradient3;
             State.Renderer.Lambdas.Lambdas[0][4].Lambdas[7] = DrawTriangleTextureBlendColorMask7Version1;
 
             State.Renderer.Lambdas.Lambdas[1][0].Lambdas[7] =
@@ -931,7 +931,7 @@ namespace RendererModule
                 ? DrawTriangleVertexColor16Bit : DrawTriangleVertexColor15Bit;
 
             State.Renderer.Lambdas.Lambdas[1][1].Lambdas[7] = DrawTriangleTextureVertexColorGradient2;
-            State.Renderer.Lambdas.Lambdas[1][2].Lambdas[7] = FUN_6001bc50;
+            State.Renderer.Lambdas.Lambdas[1][2].Lambdas[7] = DrawTriangleTextureVertexColorGradient4;
             State.Renderer.Lambdas.Lambdas[1][4].Lambdas[7] = DrawTriangleTextureBlendColorMask7Version2;
         }
     }

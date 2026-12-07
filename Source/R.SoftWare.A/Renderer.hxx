@@ -391,4 +391,6 @@ namespace RendererModule
 
     void DrawTriangleTextureVertexColorGradient1(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleTextureVertexColorGradient2(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
+    void DrawTriangleTextureVertexColorGradient3(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
+    void DrawTriangleTextureVertexColorGradient4(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
 }
