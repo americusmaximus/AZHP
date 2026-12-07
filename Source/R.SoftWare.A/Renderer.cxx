@@ -930,7 +930,7 @@ namespace RendererModule
                 State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16
                 ? DrawTriangleVertexColor16Bit : DrawTriangleVertexColor15Bit;
 
-            State.Renderer.Lambdas.Lambdas[1][1].Lambdas[7] = FUN_6001d670;
+            State.Renderer.Lambdas.Lambdas[1][1].Lambdas[7] = DrawTriangleTextureVertexColorGradient2;
             State.Renderer.Lambdas.Lambdas[1][2].Lambdas[7] = FUN_6001bc50;
             State.Renderer.Lambdas.Lambdas[1][4].Lambdas[7] = DrawTriangleTextureBlendColorMask7Version2;
         }
