@@ -16100,7 +16100,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
-        s
+        
         if (xLongAtMid <= vMid->XYZ.X)
         {
             s32 scaledDuDy = (s32)(du_dy * texWidth * 32768.0f);
