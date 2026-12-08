@@ -349,7 +349,7 @@ namespace RendererModule
 
         State.Lambdas.Lambdas.SelectInstance(NULL);
 
-        State.DX.Instance->Release();
+        //State.DX.Instance->Release();
         State.DX.Instance = NULL;
 
         SetEvent(State.Mutex);
@@ -411,7 +411,7 @@ namespace RendererModule
         {
             if (State.DX.Surfaces.Active[x] != NULL)
             {
-                if (State.DX.Surfaces.Active != (void*)0x1234) // TODO
+                if (State.DX.Surfaces.Active[x] != (void*)0x1234) // TODO
                 {
                     State.DX.Surfaces.Active[x]->Release();
                     State.DX.Surfaces.Active[x] = NULL;

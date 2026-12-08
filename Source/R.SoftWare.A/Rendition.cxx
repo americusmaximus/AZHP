@@ -16002,6 +16002,33 @@ namespace RendererModule
         }
     }
 
+    void CallDrawHorizontalLineTextureLambda(DrawTriangleStructure* params)
+    {
+        // NOTE. This is a hack. The game can pass arbitrary function pointer with WATCOM calling convention.
+        // I decided to suport it, for now, but it seems like the default handler is doing it's job just fine.
+#if WIN64
+#error "This function is not implemented for x64."
+#else
+        __asm
+        {
+            push eax;
+            push ebx;
+            push ecx;
+            push edx;
+            push edi;
+
+            mov eax, params;
+            call DrawHorizontalLineLambda;
+
+            pop edi;
+            pop edx;
+            pop ecx;
+            pop ebx;
+            pop eax;
+        }
+#endif
+    }
+
     // 0x60033af0
     void DrawTriangleTextureDefault(RTLVX* a, RTLVX* b, RTLVX* c)
     {
@@ -16123,7 +16150,9 @@ namespace RendererModule
                 DrawTriangleParams.StepU = step_u;
                 DrawTriangleParams.StepV = step_v;
 
-                DrawHorizontalLineLambda(&DrawTriangleParams);
+                DrawHorizontalLineLambda == DrawHorizontalLineTextureDefault
+                    ? DrawHorizontalLineLambda(&DrawTriangleParams)
+                    : CallDrawHorizontalLineTextureLambda(&DrawTriangleParams);
 
                 // Step edge interpolators and texture coordinates
                 xShortUpperMulti += dxdyShortUpperMulti;
@@ -16173,7 +16202,9 @@ namespace RendererModule
                 DrawTriangleParams.StepU = step_u;
                 DrawTriangleParams.StepV = step_v;
 
-                DrawHorizontalLineLambda(&DrawTriangleParams);
+                DrawHorizontalLineLambda == DrawHorizontalLineTextureDefault
+                    ? DrawHorizontalLineLambda(&DrawTriangleParams)
+                    : CallDrawHorizontalLineTextureLambda(&DrawTriangleParams);
 
                 // Step edge interpolators and texture coordinates
                 xShortLowerMulti += dxdyShortLowerMulti;
@@ -16211,7 +16242,9 @@ namespace RendererModule
                 DrawTriangleParams.StepU = step_u;
                 DrawTriangleParams.StepV = step_v;
 
-                DrawHorizontalLineLambda(&DrawTriangleParams);
+                DrawHorizontalLineLambda == DrawHorizontalLineTextureDefault
+                    ? DrawHorizontalLineLambda(&DrawTriangleParams)
+                    : CallDrawHorizontalLineTextureLambda(&DrawTriangleParams);
 
                 // Step edge interpolators and texture coordinates
                 xShortUpperMulti += dxdyShortUpperMulti;
@@ -16263,7 +16296,9 @@ namespace RendererModule
                 DrawTriangleParams.StepU = step_u;
                 DrawTriangleParams.StepV = step_v;
 
-                DrawHorizontalLineLambda(&DrawTriangleParams);
+                DrawHorizontalLineLambda == DrawHorizontalLineTextureDefault
+                    ? DrawHorizontalLineLambda(&DrawTriangleParams)
+                    : CallDrawHorizontalLineTextureLambda(&DrawTriangleParams);
 
                 // Step edge interpolators and texture coordinates
                 xShortLowerMulti += dxdyShortLowerMulti;

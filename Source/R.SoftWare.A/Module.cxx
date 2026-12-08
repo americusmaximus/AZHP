@@ -254,7 +254,7 @@ namespace RendererModule
     // a.k.a. THRASH_drawtri
     DLLAPI void STDCALLAPI DrawTriangle(RVX* a, RVX* b, RVX* c)
     {
-        if ((AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) == CullMode)
+        if ((AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) != CullMode)
         {
             RTLVX* va = (RTLVX*)a;
             RTLVX* vb = (RTLVX*)b;
@@ -497,7 +497,8 @@ namespace RendererModule
     // a.k.a. THRASH_setstate
     DLLAPI u32 STDCALLAPI SelectState(const u32 state, void* value)
     {
-        switch (state) {
+        switch (state)
+        {
         case RENDERER_MODULE_STATE_NONE:
         case RENDERER_MODULE_STATE_SELECT_DITHER_STATE:
         case RENDERER_MODULE_STATE_SELECT_TEXTURE_FILTER_STATE:
@@ -609,14 +610,10 @@ namespace RendererModule
 
             return RENDERER_MODULE_SUCCESS;
         }
-        case RENDERER_MODULE_STATE_701:
+        case RENDERER_MODULE_STATE_SELECT_DRAW_LINE_FUNCTION:
         {
             SetRendererDrawHorizontalLineDefaultFunction((DrawHorizontalLineParametrizedFunction)value);
             SetActiveRendererLambda(DrawTriangleTextureDefault);
-
-            // NOTE. If the function value is set to a function pointer from the executable,
-            // there is a clear need to wrap function calls to pass the parameter stored in register EAX.
-            DebugBreak();
 
             return RENDERER_MODULE_SUCCESS;
         }
@@ -723,12 +720,12 @@ namespace RendererModule
             case 1: { State.Textures.Selected.UnknownSize = 0; break; }
             case 2: { State.Textures.Selected.UnknownSize = 0x10000; break; }
             case 4: { State.Textures.Selected.UnknownSize = 0x60000; break; }
-            case 8: { State.Textures.Selected.UnknownSize = 0x1c0000; break; }
+            case 8: { State.Textures.Selected.UnknownSize = 0x1C0000; break; }
             case 16: { State.Textures.Selected.UnknownSize = 0x780000; break; }
-            case 32: { State.Textures.Selected.UnknownSize = 0x1f00000; break; }
-            case 64: { State.Textures.Selected.UnknownSize = 0x7e00000; break; }
-            case 128: { State.Textures.Selected.UnknownSize = 0x1fc00000; break; }
-            case 256: { State.Textures.Selected.UnknownSize = 0x7f800000; break; }
+            case 32: { State.Textures.Selected.UnknownSize = 0x1F00000; break; }
+            case 64: { State.Textures.Selected.UnknownSize = 0x7E00000; break; }
+            case 128: { State.Textures.Selected.UnknownSize = 0x1FC00000; break; }
+            case 256: { State.Textures.Selected.UnknownSize = 0x7F800000; break; }
             }
         }
 
