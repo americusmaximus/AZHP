@@ -55,6 +55,8 @@ namespace RendererModule
 {
     u32 VertexColorIncrement;
 
+    DrawTriangleStructure DrawTriangleParams;
+
     // 0x600012a2
     void DrawHorizontalLineTextureBlend4(u16* pixels, u32 count, u32 x0, u32 x1)
     {
@@ -15973,9 +15975,305 @@ namespace RendererModule
     }
 
     // 0x60033a80
-    void SetRendererUnknownFunction(void* lambda)
+    void SetRendererDrawHorizontalLineDefaultFunction(DrawHorizontalLineParametrizedFunction lambda)
     {
-        UnknownFunction = lambda;
+        DrawHorizontalLineLambda = lambda;
+    }
+
+    // 0x60033a90
+    void DrawHorizontalLineTextureDefault(DrawTriangleStructure* params)
+    {
+        u16* start = params->Start;
+        u16* end = params->End;
+
+        u32 currentU = params->CurrentU;
+        u32 currentV = params->CurrentV;
+        const u32 stepU = params->StepU;
+        const u32 stepV = params->StepV;
+
+        const u32 modifier = params->Modifier;
+        const u16* pixels = params->Pixels;
+
+        for (; start <= end; start++)
+        {
+            currentU += stepU;
+            currentV += stepV;
+            *start = pixels[((currentV & modifier) + currentU) >> 15];
+        }
+    }
+
+    // 0x60033af0
+    void DrawTriangleTextureDefault(RTLVX* a, RTLVX* b, RTLVX* c)
+    {
+        // Local vertex pointers for sorting (Top, Mid, Bottom)
+        RTLVX* vTop = a;
+        RTLVX* vMid = b;
+        RTLVX* vBottom = c;
+
+        // -------------------------------------------------------------
+        // STEP 1: Sort Vertices Vertically by Y-Coordinate (Ascending)
+        // -------------------------------------------------------------
+
+        if (vMid->XYZ.Y < vTop->XYZ.Y)
+        {
+            State.Vertexes.Start = vTop;
+            RTLVX* temp = vTop; vTop = vMid; vMid = temp;
+        }
+
+        if (vBottom->XYZ.Y < vTop->XYZ.Y)
+        {
+            State.Vertexes.Start = vTop;
+            RTLVX* temp = vTop; vTop = vBottom; vBottom = temp;
+        }
+
+        if (vBottom->XYZ.Y < vMid->XYZ.Y)
+        {
+            State.Vertexes.Start = vMid;
+            RTLVX* temp = vMid; vMid = vBottom; vBottom = temp;
+        }
+
+        if (vTop->UV.Y < State.Textures.Selected.WidthRatio1) { vTop->UV.Y = State.Textures.Selected.WidthRatio1; }
+        if (vMid->UV.Y < State.Textures.Selected.WidthRatio1) { vMid->UV.Y = State.Textures.Selected.WidthRatio1; }
+        if (vBottom->UV.Y < State.Textures.Selected.WidthRatio1) { vBottom->UV.Y = State.Textures.Selected.WidthRatio1; }
+
+        if (vTop->UV.X < State.Textures.Selected.WidthRatio1) { vTop->UV.X = State.Textures.Selected.WidthRatio1; }
+        if (vMid->UV.X < State.Textures.Selected.WidthRatio1) { vMid->UV.X = State.Textures.Selected.WidthRatio1; }
+        if (vBottom->UV.X < State.Textures.Selected.WidthRatio1) { vBottom->UV.X = State.Textures.Selected.WidthRatio1; }
+
+        // -------------------------------------------------------------
+        // STEP 2: Compute Edge Slopes and Total Heights
+        // -------------------------------------------------------------
+
+        f32 totalHeight = vBottom->XYZ.Y - vTop->XYZ.Y;
+        f32 invHeightTotal = 1.0f / totalHeight;
+
+        f32 dyTopMid = vMid->XYZ.Y - vTop->XYZ.Y;
+        f32 invDyTopMid = 1.0f / dyTopMid;
+
+        f32 invDyMidBottom = 1.0f / (vBottom->XYZ.Y - vMid->XYZ.Y);
+
+        f32 dxdyLong = (vBottom->XYZ.X - vTop->XYZ.X) * invHeightTotal;
+        f32 dxdyShortUpper = (vMid->XYZ.X - vTop->XYZ.X) * invDyTopMid;
+        f32 xLongAtMid = dxdyLong * dyTopMid + vTop->XYZ.X;
+
+        s32 dxdyShortUpperMulti = (s32)(dxdyShortUpper * 65536.0f);
+        s32 dxdyLongMulti = (s32)(dxdyLong * 65536.0f);
+
+        // -------------------------------------------------------------
+        // STEP 3: Y-Viewport Clipping & Scanline Range Setup
+        // -------------------------------------------------------------
+
+        s32 scanlineY = ADJUSTPIXELUP(vTop->XYZ.Y);
+        s32 scanlineMidY = ADJUSTPIXELDOWN(vMid->XYZ.Y);
+
+        if (vMid->XYZ.Y - (f32)scanlineMidY == 0.0f) { scanlineMidY--; }
+
+        if (scanlineY < State.ViewPort.Y0) { scanlineY = State.ViewPort.Y0; }
+        if (State.ViewPort.Y1 < scanlineMidY) { scanlineMidY = State.ViewPort.Y1; }
+
+        f32 yOffsetFromTop = (f32)scanlineY - vTop->XYZ.Y;
+
+        s32 xShortUpperMulti = (s32)((yOffsetFromTop * dxdyShortUpper + vTop->XYZ.X) * 65536.0f);
+        s32 xLongMulti = (s32)((yOffsetFromTop * dxdyLong + vTop->XYZ.X) * 65536.0f);
+
+        addr surface = (addr)State.Renderer.Surface.Surface + RendererSurfaceStride * scanlineY;
+
+        // -------------------------------------------------------------
+        // STEP 4: Texture UV Gradients Setup
+        // -------------------------------------------------------------
+
+        f32 du_dy = (vBottom->UV.X - vTop->UV.X) * invHeightTotal;
+        f32 dv_dy = (vBottom->UV.Y - vTop->UV.Y) * invHeightTotal;
+
+        f32 uAtMid = du_dy * dyTopMid + vTop->UV.X;
+        f32 vAtMid = dv_dy * dyTopMid + vTop->UV.Y;
+
+        f32 invDeltaX = 1.0f / (xLongAtMid - vMid->XYZ.X);
+
+        const f32 texWidth = State.Textures.Selected.WidthAsFloat;
+        const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
+
+        // Precompute texture gradient constants for span drawer
+        s32 step_u = (s32)((uAtMid - vMid->UV.X) * invDeltaX * texWidth * 32768.0f);
+        s32 step_v = (s32)((vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq * 32768.0f);
+
+        // -------------------------------------------------------------
+        // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
+        // -------------------------------------------------------------
+        s
+        if (xLongAtMid <= vMid->XYZ.X)
+        {
+            s32 scaledDuDy = (s32)(du_dy * texWidth * 32768.0f);
+            s32 scaledDvDy = (s32)(dv_dy * texWidthSq * 32768.0f);
+            s32 currentU = (s32)(yOffsetFromTop * du_dy + vTop->UV.X * texWidth * 32768.0f);
+            s32 currentV = (s32)(yOffsetFromTop * dv_dy + vTop->UV.Y * texWidthSq * 32768.0f);
+
+            for (; scanlineY <= scanlineMidY; scanlineY++)
+            {
+                DrawTriangleParams.Start = (u16*)(surface + ((xLongMulti + 0xFFFF) >> 16) * sizeof(u16));
+                DrawTriangleParams.End = (u16*)(surface + ((xShortUpperMulti - 1) >> 16) * sizeof(u16));
+
+                DrawTriangleParams.Pixels = State.Textures.Selected.Pixels;
+                DrawTriangleParams.Palette = State.Textures.Selected.Palette;
+                DrawTriangleParams.Modifier = State.Textures.Selected.UnknownSize;
+
+                DrawTriangleParams.CurrentU = currentU;
+                DrawTriangleParams.CurrentV = currentV;
+
+                DrawTriangleParams.StepU = step_u;
+                DrawTriangleParams.StepV = step_v;
+
+                DrawHorizontalLineLambda(&DrawTriangleParams);
+
+                // Step edge interpolators and texture coordinates
+                xShortUpperMulti += dxdyShortUpperMulti;
+                xLongMulti += dxdyLongMulti;
+                currentU += scaledDuDy;
+                currentV += scaledDvDy;
+
+                surface += State.Renderer.Settings.Width * sizeof(u16);
+            }
+
+            // -------------------------------------------------------------
+            // STEP 6: PHASE 2 - Lower Half Rasterization (Middle to Bottom)
+            // -------------------------------------------------------------
+
+            f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
+            f32 dxdyShortLower = (dyBottomMid != 0.0f) ? (vBottom->XYZ.X - vMid->XYZ.X) / dyBottomMid : 0.0f;
+            s32 dxdyShortLowerMulti = (s32)(dxdyShortLower * 65536.0f);
+
+            scanlineY = ADJUSTPIXELUP(vMid->XYZ.Y);
+            s32 scanlineBottomY = ADJUSTPIXELDOWN(vBottom->XYZ.Y);
+
+            if (vBottom->XYZ.Y - (f32)scanlineBottomY == 0.0f) { scanlineBottomY--; }
+
+            if (scanlineY < State.ViewPort.Y0) { scanlineY = State.ViewPort.Y0; }
+            if (State.ViewPort.Y1 < scanlineBottomY) { scanlineBottomY = State.ViewPort.Y1; }
+
+            f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
+            s32 xShortLowerMulti = (s32)((dyFromMid * dxdyShortLower + vMid->XYZ.X) * 65536.0f);
+
+            scaledDuDy = (s32)(du_dy * texWidth * 32768.0f);
+            scaledDvDy = (s32)(dv_dy * texWidthSq * 32768.0f);
+            currentU = (s32)((dyFromMid * du_dy + uAtMid) * texWidth * 32768.0f);
+            currentV = (s32)((dyFromMid * dv_dy + vAtMid) * texWidthSq * 32768.0f);
+
+            for (; scanlineY <= scanlineBottomY; scanlineY++)
+            {
+                DrawTriangleParams.Start = (u16*)(surface + ((xLongMulti + 0xFFFF) >> 16) * sizeof(u16));
+                DrawTriangleParams.End = (u16*)(surface + ((xShortLowerMulti - 1) >> 16) * sizeof(u16));
+
+                DrawTriangleParams.Pixels = State.Textures.Selected.Pixels;
+                DrawTriangleParams.Palette = State.Textures.Selected.Palette;
+                DrawTriangleParams.Modifier = State.Textures.Selected.UnknownSize;
+
+                DrawTriangleParams.CurrentU = currentU;
+                DrawTriangleParams.CurrentV = currentV;
+
+                DrawTriangleParams.StepU = step_u;
+                DrawTriangleParams.StepV = step_v;
+
+                DrawHorizontalLineLambda(&DrawTriangleParams);
+
+                // Step edge interpolators and texture coordinates
+                xShortLowerMulti += dxdyShortLowerMulti;
+                xLongMulti += dxdyLongMulti;
+                currentU += scaledDuDy;
+                currentV += scaledDvDy;
+
+                surface += State.Renderer.Settings.Width * sizeof(u16);
+            }
+        }
+        else
+        {
+            // --- Sub-case B: Short edge on left, Long edge on right (Alternate Orientation) ---
+            f32 du_dx_step = (vMid->UV.X - vTop->UV.X) * invDyTopMid;
+            f32 dv_dx_step = (vMid->UV.Y - vTop->UV.Y) * invDyTopMid;
+
+            s32 scaledDuDy = (s32)(du_dx_step * texWidth * 32768.0f);
+            s32 scaledDvDy = (s32)(dv_dx_step * texWidthSq * 32768.0f);
+
+            s32 currentU = (s32)((yOffsetFromTop * du_dx_step + vTop->UV.X) * texWidth * 32768.0f);
+            s32 currentV = (s32)((yOffsetFromTop * dv_dx_step + vTop->UV.Y) * texWidthSq * 32768.0f);
+
+            for (; scanlineY <= scanlineMidY; scanlineY++)
+            {
+                DrawTriangleParams.Start = (u16*)(surface + ((xShortUpperMulti + 0xFFFF) >> 16) * sizeof(u16));
+                DrawTriangleParams.End = (u16*)(surface + ((xLongMulti - 1) >> 16) * sizeof(u16));
+
+                DrawTriangleParams.Pixels = State.Textures.Selected.Pixels;
+                DrawTriangleParams.Palette = State.Textures.Selected.Palette;
+                DrawTriangleParams.Modifier = State.Textures.Selected.UnknownSize;
+
+                DrawTriangleParams.CurrentU = currentU;
+                DrawTriangleParams.CurrentV = currentV;
+
+                DrawTriangleParams.StepU = step_u;
+                DrawTriangleParams.StepV = step_v;
+
+                DrawHorizontalLineLambda(&DrawTriangleParams);
+
+                // Step edge interpolators and texture coordinates
+                xShortUpperMulti += dxdyShortUpperMulti;
+                xLongMulti += dxdyLongMulti;
+                currentU += scaledDuDy;
+                currentV += scaledDvDy;
+
+                surface += State.Renderer.Settings.Width * sizeof(u16);
+            }
+
+            // --- PHASE 2 (Sub-case B): Middle to Bottom ---
+            f32 dyBottomMid = vBottom->XYZ.Y - vMid->XYZ.Y;
+            f32 invDyBottomMid = (dyBottomMid != 0.0f) ? (1.0f / dyBottomMid) : 0.0f;
+            f32 dxdyShortLower = (vBottom->XYZ.X - vMid->XYZ.X) * invDyBottomMid;
+
+            s32 dxdyShortLowerMulti = (s32)(dxdyShortLower * 65536.0f);
+
+            f32 du_lower_step = (vBottom->UV.X - vMid->UV.X) * invDyBottomMid;
+            f32 dv_lower_step = (vBottom->UV.Y - vMid->UV.Y) * invDyBottomMid;
+
+            scanlineY = ADJUSTPIXELUP(vMid->XYZ.Y);
+            s32 scanlineBottomY = ADJUSTPIXELDOWN(vBottom->XYZ.Y);
+
+            if (vBottom->XYZ.Y - (f32)scanlineBottomY == 0.0f) { scanlineBottomY--; }
+            if (scanlineY < State.ViewPort.Y0) { scanlineY = State.ViewPort.Y0; }
+            if (State.ViewPort.Y1 < scanlineBottomY) { scanlineBottomY = State.ViewPort.Y1; }
+
+            f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
+            s32 xShortLowerMulti = (s32)((dyFromMid * dxdyShortLower + vMid->XYZ.X) * 65536.0f);
+
+            scaledDuDy = (s32)(du_lower_step * texWidth * 32768.0f);
+            scaledDvDy = (s32)(dv_lower_step * texWidthSq * 32768.0f);
+
+            currentU = (s32)((dyFromMid * du_lower_step + vMid->UV.X) * texWidth * 32768.0f);
+            currentV = (s32)((dyFromMid * dv_lower_step + vMid->UV.Y) * texWidthSq * 32768.0f);
+
+            for (; scanlineY <= scanlineBottomY; scanlineY++)
+            {
+                DrawTriangleParams.Start = (u16*)(surface + ((xShortLowerMulti + 0xFFFF) >> 16) * sizeof(u16));
+                DrawTriangleParams.End = (u16*)(surface + ((xLongMulti - 1) >> 16) * sizeof(u16));
+
+                DrawTriangleParams.Pixels = State.Textures.Selected.Pixels;
+                DrawTriangleParams.Palette = State.Textures.Selected.Palette;
+                DrawTriangleParams.Modifier = State.Textures.Selected.UnknownSize;
+
+                DrawTriangleParams.CurrentU = currentU;
+                DrawTriangleParams.CurrentV = currentV;
+
+                DrawTriangleParams.StepU = step_u;
+                DrawTriangleParams.StepV = step_v;
+
+                DrawHorizontalLineLambda(&DrawTriangleParams);
+
+                // Step edge interpolators and texture coordinates
+                xShortLowerMulti += dxdyShortLowerMulti;
+                xLongMulti += dxdyLongMulti;
+                currentU += scaledDuDy;
+                currentV += scaledDvDy;
+
+                surface += State.Renderer.Settings.Width * sizeof(u16);
+            }
+        }
     }
 
     // 0x600346c0

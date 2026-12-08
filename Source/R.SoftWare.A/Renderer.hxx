@@ -71,6 +71,21 @@ namespace Renderer
         s32 PaletteCount;               // 0x28
         RendererTexture* Previous;      // 0x2C
     };
+
+    struct DrawTriangleStructure
+    {
+        u16* Pixels;
+        void* Palette;
+        u32 Modifier;
+        u16* Start;
+        u16* End;
+        s32 CurrentU;
+        s32 CurrentV;
+        s32 StepU;
+        s32 StepV;
+    };
+
+    typedef void (*DrawHorizontalLineParametrizedFunction)(DrawTriangleStructure* params);
 }
 
 namespace RendererModule
@@ -268,6 +283,8 @@ namespace RendererModule
     };
 
     extern RendererModuleState State;
+    
+    extern Renderer::DrawTriangleStructure DrawTriangleParams;  // 600413b4
 
     void Message(const char* format, ...);
 
@@ -308,7 +325,7 @@ namespace RendererModule
     void SetRendererUnknownMode3(const u32 mode);
     void SetRendererUnknownMode4(const u32 mode, const u32 value);
     void SetActiveRendererLambda(RendererModuleRendererLambda lambda);
-    void SetRendererUnknownFunction(void* lambda); // TODO
+    void SetRendererDrawHorizontalLineDefaultFunction(Renderer::DrawHorizontalLineParametrizedFunction lambda);
 
     void DrawTriangleNone(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleVertexColor(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
@@ -393,4 +410,7 @@ namespace RendererModule
     void DrawTriangleTextureVertexColorGradient2(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleTextureVertexColorGradient3(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleTextureVertexColorGradient4(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
+
+    void DrawHorizontalLineTextureDefault(Renderer::DrawTriangleStructure* params);
+    void DrawTriangleTextureDefault(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
 }

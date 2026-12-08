@@ -611,8 +611,12 @@ namespace RendererModule
         }
         case RENDERER_MODULE_STATE_701:
         {
-            SetRendererUnknownFunction(value);
-            SetActiveRendererLambda(FUN_60033af0);
+            SetRendererDrawHorizontalLineDefaultFunction((DrawHorizontalLineParametrizedFunction)value);
+            SetActiveRendererLambda(DrawTriangleTextureDefault);
+
+            // NOTE. If the function value is set to a function pointer from the executable,
+            // there is a clear need to wrap function calls to pass the parameter stored in register EAX.
+            DebugBreak();
 
             return RENDERER_MODULE_SUCCESS;
         }
