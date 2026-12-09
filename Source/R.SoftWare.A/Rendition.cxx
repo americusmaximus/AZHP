@@ -49,7 +49,7 @@ using namespace RendererModuleValues;
 
 #define CALCULATE_WITH_206_158_430_208(RESULT, X)               \
     DrawTriangleValue = ((f64)(X) + VALUE_206_158_430_208);     \
-    RESULT = ((s32*)&DrawTriangleValue)[0];
+    RESULT = ((u32*)&DrawTriangleValue)[0];
 
 namespace RendererModule
 {
@@ -122,7 +122,7 @@ namespace RendererModule
     // 0x60006830
     void DrawHorizontalLineTextureBlendColorMask7(u16* start, const u16* end, u32 x0, u32 x1, u32 y0, u32 u, u32 v, u32 y1)
     {
-        for (; start <= end; start = start + 1, y0 += y1)
+        for (; start <= end; start++, y0 += y1)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -723,7 +723,7 @@ namespace RendererModule
     // 0x600083f0
     void DrawHorizontalLineTextureBlend3(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -1240,7 +1240,7 @@ namespace RendererModule
     // 0x60009950
     void DrawHorizontalLineTextureBlend2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -1755,7 +1755,7 @@ namespace RendererModule
     // 0x6000ae90
     void DrawHorizontalLineTextureBlend1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -1763,11 +1763,13 @@ namespace RendererModule
             x0 += u;
             x1 += v;
 
-            u16 tex = (State.Textures.Selected.Pixels[(m1 + m2) >> 15] >> 2) & (u16)State.Renderer.Colors.Unknown3[4];
+            const u16 tex =
+                (u16)((State.Textures.Selected.Pixels[(m1 + m2) >> 15] >> 2)
+                    & (u16)State.Renderer.Colors.Unknown3[4]);
 
             *start = tex
-                + ((*start >> 1) & (u16)State.Renderer.Colors.Unknown1[8])
-                + ((*start >> 2) & (u16)State.Renderer.Colors.Unknown3[4]);
+                + (u16)((*start >> 1) & (u16)State.Renderer.Colors.Unknown1[8])
+                + (u16)((*start >> 2) & (u16)State.Renderer.Colors.Unknown3[4]);
         }
     }
 
@@ -2272,7 +2274,7 @@ namespace RendererModule
     // 0x6000c3e0
     void DrawHorizontalLineTextureBlendTransparentBlack4(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -2787,7 +2789,7 @@ namespace RendererModule
     // 0x6000d900
     void DrawHorizontalLineTextureBlendTransparentBlack3(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -3307,7 +3309,7 @@ namespace RendererModule
     // 0x6000ee70
     void DrawHorizontalLineTextureBlendTransparentBlack2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -3826,7 +3828,7 @@ namespace RendererModule
     // 0x600103c0
     void DrawHorizontalLineTextureBlendTransparentBlack1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -4346,7 +4348,7 @@ namespace RendererModule
     // 0x60012e80
     void DrawHorizontalLinePaletteTextureVersion1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -4861,7 +4863,7 @@ namespace RendererModule
     // 0x600143a0
     void DrawHorizontalLinePaletteTextureBlendColorMask1Version1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -5391,7 +5393,7 @@ namespace RendererModule
     // 0x60016f10
     void DrawHorizontalLinePaletteTextureNoLastIndexVersion1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -5908,7 +5910,7 @@ namespace RendererModule
     // 0x600199f0
     void DrawHorizontalLinePaletteTextureBlendColorMask1Version2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -7522,7 +7524,7 @@ namespace RendererModule
     // 0x6001e400
     void DrawHorizontalLineTextureBlendColorMask5(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u32 m1 = State.Textures.Selected.WidthOffset & x0;
             u32 m2 = State.Textures.Selected.UnknownSize & x1;
@@ -8063,7 +8065,7 @@ namespace RendererModule
     // 0x6001f9b0
     void DrawHorizontalLineTextureBlendColorMask6(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -8599,7 +8601,7 @@ namespace RendererModule
     // 0x60020f50
     void DrawHorizontalLineTextureBlendColorMask4Version1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -9128,7 +9130,7 @@ namespace RendererModule
     // 0x600224f0
     void DrawHorizontalLineTextureBlendColorMask3Version1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -9658,7 +9660,7 @@ namespace RendererModule
     // 0x60023ab0
     void DrawHorizontalLineTextureBlendColorMask2Version1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -10187,7 +10189,7 @@ namespace RendererModule
     // 0x60025060
     void DrawHorizontalLineTextureBlendColorMask1Version1(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -10716,7 +10718,7 @@ namespace RendererModule
     // 0x60026610
     void DrawHorizontalLineTextureBlendColorMask4Version2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -11246,7 +11248,7 @@ namespace RendererModule
     // 0x60027bc0
     void DrawHorizontalLineTextureBlendColorMask3Version2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -11776,7 +11778,7 @@ namespace RendererModule
     // 0x60029180
     void DrawHorizontalLineTextureBlendColorMask2Version2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -12305,7 +12307,7 @@ namespace RendererModule
     // 0x6002a730
     void DrawHorizontalLineTextureBlendColorMask1Version2(u16* start, const u16* end, u32 x0, u32 x1, u32 u, u32 v)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             u16 pix = *start;
 
@@ -14343,7 +14345,7 @@ namespace RendererModule
     // 0x6002fcc0
     void DrawHorizontalLineCurrentVertexColor(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = VertexColor;
         }
@@ -14559,7 +14561,7 @@ namespace RendererModule
     // 0x60030200
     void DrawHorizontalLineUnknown2(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = ((u16)State.Renderer.Colors.Unknown1[8] & (u16)(*start >> 1)) + State.Renderer.Colors.UnknownValue1;
         }
@@ -14775,7 +14777,7 @@ namespace RendererModule
     // 0x60030760
     void DrawHorizontalLineUnknown3(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = ((u16)(*start >> 2) & (u16)State.Renderer.Colors.Unknown3[4]) +
                 ((u16)(*start >> 1) & (u16)State.Renderer.Colors.Unknown1[8]) + State.Renderer.Colors.UnknownValue2;
@@ -14992,7 +14994,7 @@ namespace RendererModule
     // 0x60030cc0
     void DrawHorizontalLineUnknown1(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = ((u16)State.Renderer.Colors.Unknown3[4] & (u16)(*start >> 2)) + State.Renderer.Colors.UnknownValue3;
         }
@@ -15208,7 +15210,7 @@ namespace RendererModule
     // 0x600319a0
     void DrawHorizontalLineVertexColor15Bit(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = (u16)(((State.Draw.Colors.Red >> 9) & 0x7C00)
                 | ((State.Draw.Colors.Green >> 14) & 0x3E0)
@@ -15223,7 +15225,7 @@ namespace RendererModule
     // 0x60031a30
     void DrawHorizontalLineVertexColor16Bit(u16* start, const u16* end)
     {
-        for (; start <= end; start = start + 1)
+        for (; start <= end; start++)
         {
             *start = (u16)(((State.Draw.Colors.Red >> 8) & 0xF800)
                 | ((State.Draw.Colors.Green >> 13) & 0x7E0)
