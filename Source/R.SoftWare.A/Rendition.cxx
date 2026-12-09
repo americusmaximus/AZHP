@@ -957,8 +957,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -1206,8 +1206,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -1472,8 +1472,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -1721,8 +1721,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -1991,8 +1991,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -2240,8 +2240,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -2506,8 +2506,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -2755,8 +2755,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -3026,8 +3026,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -3275,8 +3275,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -3545,8 +3545,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -3794,8 +3794,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -4065,8 +4065,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -4314,8 +4314,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -4580,8 +4580,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -4829,8 +4829,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -5110,8 +5110,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -5359,8 +5359,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -5627,8 +5627,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -5876,8 +5876,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -6157,8 +6157,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -6406,8 +6406,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -7781,8 +7781,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -8031,8 +8031,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -8318,8 +8318,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -8567,8 +8567,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -8847,8 +8847,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -9096,8 +9096,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -9377,8 +9377,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -9626,8 +9626,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -9906,8 +9906,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -10155,8 +10155,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -10435,8 +10435,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -10684,8 +10684,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -10965,8 +10965,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -11214,8 +11214,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -11495,8 +11495,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -11744,8 +11744,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -12024,8 +12024,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -12273,8 +12273,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -12553,8 +12553,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -12802,8 +12802,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -13048,8 +13048,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -13293,8 +13293,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -13555,8 +13555,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -13800,8 +13800,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -14064,8 +14064,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
@@ -14309,8 +14309,8 @@ namespace RendererModule
             f32 dyFromMid = (f32)scanlineY - vMid->XYZ.Y;
             f32 xShortLower = dyFromMid * dxdyShortLower + vMid->XYZ.X;
 
-            currentU = dyFromMid * du_lower_step + uAtMid * texWidth;
-            currentV = dyFromMid * dv_lower_step + vAtMid * texWidthSq;
+            currentU = dyFromMid * du_lower_step + vMid->UV.X * texWidth;
+            currentV = dyFromMid * dv_lower_step + vMid->UV.Y * texWidthSq;
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
