@@ -37,19 +37,19 @@ using namespace RendererModuleValues;
 
 #define CALCULATE_WITH_103_079_215_104(RESULT, X)               \
     DrawTriangleValue = ((f64)(X) + VALUE_103_079_215_104);     \
-    RESULT = ((u32*)&DrawTriangleValue)[0];
+    RESULT = ((s32*)&DrawTriangleValue)[0];
 
 #define CALCULATE_WITH_103_079_215_104_UP(RESULT, X)            \
     DrawTriangleValue = ((f64)(X) + VALUE_103_079_215_104);     \
-    RESULT = (((u32*)&DrawTriangleValue)[0] + 0xFFFF) >> 16;
+    RESULT = (((s32*)&DrawTriangleValue)[0] + 0xFFFF) >> 16;
 
 #define CALCULATE_WITH_103_079_215_104_DOWN(RESULT, X)          \
     DrawTriangleValue = ((f64)(X) + VALUE_103_079_215_104);     \
-    RESULT = (((u32*)&DrawTriangleValue)[0] - 1) >> 16;
+    RESULT = (((s32*)&DrawTriangleValue)[0] - 1) >> 16;
 
 #define CALCULATE_WITH_206_158_430_208(RESULT, X)               \
     DrawTriangleValue = ((f64)(X) + VALUE_206_158_430_208);     \
-    RESULT = ((u32*)&DrawTriangleValue)[0];
+    RESULT = ((s32*)&DrawTriangleValue)[0];
 
 namespace RendererModule
 {
