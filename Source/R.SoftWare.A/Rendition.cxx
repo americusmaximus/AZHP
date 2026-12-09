@@ -14409,10 +14409,10 @@ namespace RendererModule
         // Convert float Y coordinates to integer scanline boundaries (y0 to y1)
         // -------------------------------------------------------------
 
-        s32 y0 = (s32)(begin->XYZ.Y + 0.5f);
-        s32 y1 = (s32)(end->XYZ.Y - 0.5f);
+        s32 y0 = ADJUSTPIXELUP(begin->XYZ.Y);
+        s32 y1 = ADJUSTPIXELDOWN(end->XYZ.Y);
 
-        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
         // Clamp scanlines to viewport bounds
         if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
@@ -14459,10 +14459,10 @@ namespace RendererModule
 
             // --- Transition to Phase 2: Middle to Bottom Vertex ---
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X); // New lower short edge slope (b -> c)
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 + -1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -14522,10 +14522,10 @@ namespace RendererModule
 
             // Transition to lower half for right-side long edge
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X);
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -14625,10 +14625,10 @@ namespace RendererModule
         // Convert float Y coordinates to integer scanline boundaries (y0 to y1)
         // -------------------------------------------------------------
 
-        s32 y0 = (s32)(begin->XYZ.Y + 0.5f);
-        s32 y1 = (s32)(end->XYZ.Y - 0.5f);
+        s32 y0 = ADJUSTPIXELUP(begin->XYZ.Y);
+        s32 y1 = ADJUSTPIXELDOWN(end->XYZ.Y);
 
-        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
         // Clamp scanlines to viewport bounds
         if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
@@ -14678,7 +14678,7 @@ namespace RendererModule
             y0 = (s32)(end->XYZ.Y + 0.5f);
             y1 = (s32)(c->XYZ.Y - 0.5f);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 + -1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -14738,10 +14738,10 @@ namespace RendererModule
 
             // Transition to lower half for right-side long edge
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X);
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -14842,10 +14842,10 @@ namespace RendererModule
         // Convert float Y coordinates to integer scanline boundaries (y0 to y1)
         // -------------------------------------------------------------
 
-        s32 y0 = (s32)(begin->XYZ.Y + 0.5f);
-        s32 y1 = (s32)(end->XYZ.Y - 0.5f);
+        s32 y0 = ADJUSTPIXELUP(begin->XYZ.Y);
+        s32 y1 = ADJUSTPIXELDOWN(end->XYZ.Y);
 
-        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
         // Clamp scanlines to viewport bounds
         if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
@@ -14892,10 +14892,10 @@ namespace RendererModule
 
             // --- Transition to Phase 2: Middle to Bottom Vertex ---
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X); // New lower short edge slope (b -> c)
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 + -1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -14955,10 +14955,10 @@ namespace RendererModule
 
             // Transition to lower half for right-side long edge
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X);
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -15058,10 +15058,10 @@ namespace RendererModule
         // Convert float Y coordinates to integer scanline boundaries (y0 to y1)
         // -------------------------------------------------------------
 
-        s32 y0 = (s32)(begin->XYZ.Y + 0.5f);
-        s32 y1 = (s32)(end->XYZ.Y - 0.5f);
+        s32 y0 = ADJUSTPIXELUP(begin->XYZ.Y);
+        s32 y1 = ADJUSTPIXELDOWN(end->XYZ.Y);
 
-        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+        if (end->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
         // Clamp scanlines to viewport bounds
         if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
@@ -15108,10 +15108,10 @@ namespace RendererModule
 
             // --- Transition to Phase 2: Middle to Bottom Vertex ---
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X); // New lower short edge slope (b -> c)
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 + -1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
@@ -15171,10 +15171,10 @@ namespace RendererModule
 
             // Transition to lower half for right-side long edge
             shortEdgeSlope = (1.0f / (c->XYZ.Y - end->XYZ.Y)) * (c->XYZ.X - end->XYZ.X);
-            y0 = (s32)(end->XYZ.Y + 0.5f);
-            y1 = (s32)(c->XYZ.Y - 0.5f);
+            y0 = ADJUSTPIXELUP(end->XYZ.Y);
+            y1 = ADJUSTPIXELDOWN(c->XYZ.Y);
 
-            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1 = y1 - 1; }
+            if (c->XYZ.Y - (f32)y1 == 0.0f) { y1--; }
 
             if (y0 < State.ViewPort.Y0) { y0 = State.ViewPort.Y0; }
             if (State.ViewPort.Y1 < y1) { y1 = State.ViewPort.Y1; }
