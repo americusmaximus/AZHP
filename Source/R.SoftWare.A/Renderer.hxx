@@ -241,8 +241,8 @@ namespace RendererModule
             {
                 u16* Pixels;                // 0x6003e0d4
                 u16* Palette;               // 0x6003e0d8
-                u32 UnknownSize;            // 0x6003e0dc
-                u32 WidthOffset;            // 0x6003e0e0
+                u32 ModifierV;              // 0x6003e0dc
+                u32 ModifierU;              // 0x6003e0e0
 
                 f32 WidthRatio1;            // 0x60040100
 

@@ -693,7 +693,7 @@ namespace RendererModule
         if (tex == NULL)
         {
             State.Renderer.Lambdas.Index = 0;
-            State.Textures.Selected.UnknownSize = 0;
+            State.Textures.Selected.ModifierV = 0;
         }
         else
         {
@@ -710,22 +710,22 @@ namespace RendererModule
 
             State.Renderer.Lambdas.Index = tex->Format2;
 
-            State.Textures.Selected.WidthOffset =
+            State.Textures.Selected.ModifierU =
                 (State.Textures.Selected.Width == 0 || State.Textures.Selected.Width == 1)
                 ? 0
                 : ((State.Textures.Selected.Width - 1) * 0x8000);
 
             switch (State.Textures.Selected.Width)
             {
-            case 1: { State.Textures.Selected.UnknownSize = 0; break; }
-            case 2: { State.Textures.Selected.UnknownSize = 0x10000; break; }
-            case 4: { State.Textures.Selected.UnknownSize = 0x60000; break; }
-            case 8: { State.Textures.Selected.UnknownSize = 0x1C0000; break; }
-            case 16: { State.Textures.Selected.UnknownSize = 0x780000; break; }
-            case 32: { State.Textures.Selected.UnknownSize = 0x1F00000; break; }
-            case 64: { State.Textures.Selected.UnknownSize = 0x7E00000; break; }
-            case 128: { State.Textures.Selected.UnknownSize = 0x1FC00000; break; }
-            case 256: { State.Textures.Selected.UnknownSize = 0x7F800000; break; }
+            case 1: { State.Textures.Selected.ModifierV = 0; break; }
+            case 2: { State.Textures.Selected.ModifierV = 0x10000; break; }
+            case 4: { State.Textures.Selected.ModifierV = 0x60000; break; }
+            case 8: { State.Textures.Selected.ModifierV = 0x1C0000; break; }
+            case 16: { State.Textures.Selected.ModifierV = 0x780000; break; }
+            case 32: { State.Textures.Selected.ModifierV = 0x1F00000; break; }
+            case 64: { State.Textures.Selected.ModifierV = 0x7E00000; break; }
+            case 128: { State.Textures.Selected.ModifierV = 0x1FC00000; break; }
+            case 256: { State.Textures.Selected.ModifierV = 0x7F800000; break; }
             }
         }
 
