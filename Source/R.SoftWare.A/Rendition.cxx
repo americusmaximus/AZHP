@@ -229,8 +229,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 local_1c = (f32)(vTop->Color & 0xFF);
         f32 fVar15 = (f32)(vMid->Color & 0xFF);
@@ -266,8 +269,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -319,8 +325,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -361,8 +370,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper)* tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper)* tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -416,8 +428,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower)* tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower)* tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -513,8 +528,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 local_1c = (f32)(vTop->Color & 0xFF);
         f32 fVar15 = (f32)(vMid->Color & 0xFF);
@@ -550,8 +568,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -603,8 +624,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -645,8 +669,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -700,8 +727,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 CALCULATE_WITH_103_079_215_104(u32 baseVertexColor, local_1c);
 
@@ -816,8 +846,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -843,8 +876,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -891,8 +927,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -926,8 +965,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -973,8 +1015,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1065,8 +1110,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -1092,8 +1140,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1140,8 +1191,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1175,8 +1229,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1222,8 +1279,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1331,8 +1391,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -1358,8 +1421,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1406,8 +1472,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1441,8 +1510,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1488,8 +1560,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1580,8 +1655,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -1607,8 +1685,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1655,8 +1736,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1690,8 +1774,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1737,8 +1824,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1850,8 +1940,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -1877,8 +1970,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1925,8 +2021,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -1960,8 +2059,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2007,8 +2109,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2099,8 +2204,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -2126,8 +2234,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2174,8 +2285,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2209,8 +2323,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2256,8 +2373,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlend1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2365,8 +2485,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -2392,8 +2515,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2440,8 +2566,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2475,8 +2604,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2522,8 +2654,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2614,8 +2749,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -2641,8 +2779,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2689,8 +2830,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2724,8 +2868,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2771,8 +2918,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack4((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2885,8 +3035,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -2912,8 +3065,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2960,8 +3116,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -2995,8 +3154,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3042,8 +3204,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3134,8 +3299,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -3161,8 +3329,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3209,8 +3380,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3244,8 +3418,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3291,8 +3468,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack3((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3404,8 +3584,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -3431,8 +3614,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3479,8 +3665,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3514,8 +3703,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3561,8 +3753,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3653,8 +3848,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -3680,8 +3878,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3728,8 +3929,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3763,8 +3967,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3810,8 +4017,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3924,8 +4134,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -3951,8 +4164,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -3999,8 +4215,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4034,8 +4253,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4081,8 +4303,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4173,8 +4398,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -4200,8 +4428,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4248,8 +4479,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4283,8 +4517,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -4330,8 +4567,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendTransparentBlack1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7533,9 +7773,9 @@ namespace RendererModule
             v += dv;
 
             // BUG. This function has a bug. The index can go over 15.
-            
+
             //u32 pix = ((u32*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
-            
+
             //u32 indx = pix >> 16;
 
             u32 pix = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
@@ -7640,8 +7880,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -7667,8 +7910,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7715,8 +7961,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7750,8 +7999,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7797,8 +8049,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7890,8 +8145,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -7917,8 +8175,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -7965,8 +8226,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8000,8 +8264,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8047,8 +8314,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask5((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8177,8 +8447,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -8204,8 +8477,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask6((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8252,8 +8528,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask6((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8287,8 +8566,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask6((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8334,8 +8616,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask6((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8706,8 +8991,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -8733,8 +9021,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8781,8 +9072,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8816,8 +9110,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8863,8 +9160,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -8955,8 +9255,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -8982,8 +9285,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9030,8 +9336,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9065,8 +9374,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9112,8 +9424,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9158,7 +9473,7 @@ namespace RendererModule
             *start = (u16)r | (u16)g | (u16)b;
         }
     }
-    
+
     // 0x600225f0
     void DrawTriangleTextureBlendColorMask3Version1(RTLVX* a, RTLVX* b, RTLVX* c)
     {
@@ -9236,8 +9551,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -9263,8 +9581,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9311,8 +9632,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9346,8 +9670,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9393,8 +9720,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9485,8 +9815,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -9512,8 +9845,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9560,8 +9896,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9595,8 +9934,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9642,8 +9984,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9765,8 +10110,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -9792,8 +10140,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9840,8 +10191,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9875,8 +10229,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -9922,8 +10279,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10014,8 +10374,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -10041,8 +10404,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10089,8 +10455,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10124,8 +10493,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10171,8 +10543,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10294,8 +10669,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -10321,8 +10699,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10369,8 +10750,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10404,8 +10788,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10451,8 +10838,12 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
+
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10543,8 +10934,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -10570,8 +10964,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10618,8 +11015,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10653,8 +11053,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10700,8 +11103,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10824,8 +11230,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -10851,8 +11260,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10899,8 +11311,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10934,8 +11349,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -10981,8 +11399,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11073,8 +11494,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -11100,8 +11524,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11148,8 +11575,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11183,8 +11613,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11230,8 +11663,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask4Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11354,8 +11790,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -11381,8 +11820,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11429,8 +11871,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11464,8 +11909,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11511,8 +11959,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11603,8 +12054,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -11630,8 +12084,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11678,8 +12135,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11713,8 +12173,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11760,8 +12223,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask3Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11805,7 +12271,7 @@ namespace RendererModule
             *start = (u16)r | (u16)g | (u16)b;
         }
     }
-    
+
     // 0x60029270
     void DrawTriangleTextureBlendColorMask2Version3(RTLVX* a, RTLVX* b, RTLVX* c)
     {
@@ -11883,8 +12349,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -11910,8 +12379,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11958,8 +12430,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -11993,8 +12468,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12040,8 +12518,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12132,8 +12613,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -12159,8 +12643,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12207,8 +12694,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12242,8 +12732,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12289,8 +12782,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask2Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12412,8 +12908,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -12439,8 +12938,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12487,8 +12989,12 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
+
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12522,8 +13028,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12569,8 +13078,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12661,8 +13173,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -12688,8 +13203,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12736,8 +13254,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12771,8 +13292,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12818,8 +13342,11 @@ namespace RendererModule
                 const addr ls = surface + spanStartX * sizeof(u16);
                 const addr le = surface + spanEndX * sizeof(u16);
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 DrawHorizontalLineTextureBlendColorMask1Version2((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
@@ -12910,8 +13437,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -12933,8 +13463,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -12980,8 +13513,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13014,8 +13550,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13060,8 +13599,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13155,8 +13697,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
@@ -13178,8 +13723,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13225,8 +13773,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xLong) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13259,8 +13810,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortUpper) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -13305,8 +13859,11 @@ namespace RendererModule
                 if (spanStartX < State.ViewPort.X0) { spanStartX = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < spanEndX) { spanEndX = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
+
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
                 if (spanStartX < spanEndX)
                 {
@@ -14340,7 +14897,7 @@ namespace RendererModule
     }
 
     // 0x6002fcb0
-    void DrawTriangleNone(RTLVX* a, RTLVX* b, RTLVX* c) { }
+    void DrawTriangleNone(RTLVX* a, RTLVX* b, RTLVX* c) {}
 
     // 0x6002fcc0
     void DrawHorizontalLineCurrentVertexColor(u16* start, const u16* end)
@@ -14557,7 +15114,7 @@ namespace RendererModule
             }
         }
     }
-    
+
     // 0x60030200
     void DrawHorizontalLineUnknown2(u16* start, const u16* end)
     {
@@ -16129,7 +16686,7 @@ namespace RendererModule
         // -------------------------------------------------------------
         // STEP 5: PHASE 1 - Upper Half Rasterization (Top to Middle)
         // -------------------------------------------------------------
-        
+
         if (xLongAtMid <= vMid->XYZ.X)
         {
             s32 scaledDuDy = (s32)(du_dy * texWidth * 32768.0f);

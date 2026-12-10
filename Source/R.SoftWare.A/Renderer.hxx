@@ -237,6 +237,10 @@ namespace RendererModule
         {
             Renderer::RendererTexture* Current; // 0x6003e0d0
 
+            // NOTE. The *U and *V values below are inverted in the codebase.
+            // Meaning *U variables hold *V values and vice versa.
+            // It is too late to change this now...
+
             struct
             {
                 u16* Pixels;                // 0x6003e0d4
