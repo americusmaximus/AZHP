@@ -82,9 +82,9 @@ namespace RendererModule
             u32 m1 = State.Textures.Selected.ModifierU & u;
             u32 m2 = State.Textures.Selected.ModifierV & v;
 
-            u32 t = *(u8*)((addr)State.Textures.Selected.Pixels + ((m1 + m2) >> 15)) * sizeof(u32);
-            u32 p = ((u32)color >> 12 & 0x0F00) * sizeof(u32);
-            u32 pixel = *(u16*)((addr)State.Textures.Selected.Pixels - 0x4000 + t + p);
+            u32 t = *(u8*)((addr)State.Textures.Selected.Pixels + ((m1 + m2) >> 15));
+            u32 p = (color >> 12) & 0x0F00;
+            u32 pixel = *(u32*)((addr)State.Textures.Selected.Pixels - 0x4000 + (t + p) * sizeof(u32));
 
             if (pixel != 0x0000) { surface[x] = (u16)pixel; }
 
@@ -6753,8 +6753,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 topColor = (f32)(vTop->Color & 0xFF);
         f32 bottomColor = (f32)(vBottom->Color & 0xFF);
@@ -6762,9 +6765,6 @@ namespace RendererModule
 
         f32 midColor = (f32)(vMid->Color & 0xFF);
         f32 topMidColorStep = (midColor - topColor) * invDyTopMid;
-
-        f32 dxdysuAtTop = yOffsetFromTop * dxdyShortUpper + vTop->XYZ.X;
-        f32 dxdylAtTop = yOffsetFromTop * dxdyLong + vTop->XYZ.X;
 
         CALCULATE_WITH_103_079_215_104(VertexColorIncrement, ((topBottomColorStep * dyTopMid + topColor) - midColor) * invDeltaX);
 
@@ -6783,23 +6783,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdysuAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortUpper);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -6831,23 +6834,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
                 CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortLower);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -6869,23 +6875,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdysuAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortUpper);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortUpper) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortUpper) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dx_step;
                 currentV += dv_dx_step;
@@ -6922,22 +6931,25 @@ namespace RendererModule
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
                 CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortLower);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortLower) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortLower) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_lower_step;
                 currentV += dv_lower_step;
@@ -7024,8 +7036,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 topColor = (f32)(vTop->Color & 0xFF);
         f32 bottomColor = (f32)(vBottom->Color & 0xFF);
@@ -7033,9 +7048,6 @@ namespace RendererModule
 
         f32 midColor = (f32)(vMid->Color & 0xFF);
         f32 topMidColorStep = (midColor - topColor) * invDyTopMid;
-
-        f32 dxdysuAtTop = yOffsetFromTop * dxdyShortUpper + vTop->XYZ.X;
-        f32 dxdylAtTop = yOffsetFromTop * dxdyLong + vTop->XYZ.X;
 
         CALCULATE_WITH_103_079_215_104(VertexColorIncrement, ((topBottomColorStep * dyTopMid + topColor) - midColor) * invDeltaX);
 
@@ -7054,23 +7066,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdysuAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortUpper);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7102,23 +7117,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
                 CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortLower);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7140,23 +7158,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdysuAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortUpper);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortUpper) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortUpper) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dx_step;
                 currentV += dv_dx_step;
@@ -7193,22 +7214,25 @@ namespace RendererModule
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
                 CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortLower);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortLower) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortLower) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient2(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_lower_step;
                 currentV += dv_lower_step;
@@ -7295,8 +7319,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 topColor = (f32)(vTop->Color & 0xFF);
         f32 bottomColor = (f32)(vBottom->Color & 0xFF);
@@ -7304,9 +7331,6 @@ namespace RendererModule
 
         f32 midColor = (f32)(vMid->Color & 0xFF);
         f32 topMidColorStep = (midColor - topColor) * invDyTopMid;
-
-        f32 dxdysuAtTop = yOffsetFromTop * dxdyShortUpper + vTop->XYZ.X;
-        f32 dxdylAtTop = yOffsetFromTop * dxdyLong + vTop->XYZ.X;
 
         CALCULATE_WITH_103_079_215_104(VertexColorIncrement, ((topBottomColorStep * dyTopMid + topColor) - midColor) * invDeltaX);
 
@@ -7325,23 +7349,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdysuAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortUpper);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7373,23 +7400,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
                 CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortLower);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7411,23 +7441,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdysuAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortUpper);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortUpper) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortUpper) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dx_step;
                 currentV += dv_dx_step;
@@ -7464,22 +7497,25 @@ namespace RendererModule
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
                 CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortLower);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortLower) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortLower) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_lower_step;
                 currentV += dv_lower_step;
@@ -7566,8 +7602,11 @@ namespace RendererModule
         const f32 texWidthSq = State.Textures.Selected.WidthSquaredAsFloat;
 
         // Precompute texture gradient constants for span drawer
-        CALCULATE_WITH_206_158_430_208(State.Textures.U, (uAtMid - vMid->UV.X) * invDeltaX * texWidth);
-        CALCULATE_WITH_206_158_430_208(State.Textures.V, (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq);
+        f32 tex_u = (uAtMid - vMid->UV.X) * invDeltaX * texWidth;
+        f32 tex_v = (vAtMid - vMid->UV.Y) * invDeltaX * texWidthSq;
+
+        CALCULATE_WITH_206_158_430_208(State.Textures.U, tex_u);
+        CALCULATE_WITH_206_158_430_208(State.Textures.V, tex_v);
 
         f32 topColor = (f32)(vTop->Color & 0xFF);
         f32 bottomColor = (f32)(vBottom->Color & 0xFF);
@@ -7575,9 +7614,6 @@ namespace RendererModule
 
         f32 midColor = (f32)(vMid->Color & 0xFF);
         f32 topMidColorStep = (midColor - topColor) * invDyTopMid;
-
-        f32 dxdysuAtTop = yOffsetFromTop * dxdyShortUpper + vTop->XYZ.X;
-        f32 dxdylAtTop = yOffsetFromTop * dxdyLong + vTop->XYZ.X;
 
         CALCULATE_WITH_103_079_215_104(VertexColorIncrement, ((topBottomColorStep * dyTopMid + topColor) - midColor) * invDeltaX);
 
@@ -7596,23 +7632,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdysuAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortUpper);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7644,23 +7683,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xLong);
                 CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xShortLower);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xLong) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xLong) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xLong) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_dy;
                 currentV += dv_dy;
@@ -7682,23 +7724,26 @@ namespace RendererModule
 
             for (; scanlineY <= scanlineMidY; scanlineY++)
             {
-                CALCULATE_WITH_103_079_215_104_UP(s32 start, dxdysuAtTop);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortUpper);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortUpper) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortUpper) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortUpper) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
-                dxdysuAtTop += dxdyShortUpper;
-                dxdylAtTop += dxdyLong;
+                xShortUpper += dxdyShortUpper;
+                xLong += dxdyLong;
 
                 currentU += du_dx_step;
                 currentV += dv_dx_step;
@@ -7735,22 +7780,25 @@ namespace RendererModule
             for (; scanlineY <= scanlineBottomY; scanlineY++)
             {
                 CALCULATE_WITH_103_079_215_104_UP(s32 start, xShortLower);
-                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, dxdylAtTop);
+                CALCULATE_WITH_103_079_215_104_DOWN(s32 end, xLong);
 
                 if (start < State.ViewPort.X0) { start = State.ViewPort.X0; }
                 if (State.ViewPort.X1 < end) { end = State.ViewPort.X1; }
 
-                CALCULATE_WITH_206_158_430_208(u32 cx, currentU);
-                CALCULATE_WITH_206_158_430_208(u32 cy, currentV);
+                //CALCULATE_WITH_206_158_430_208(u32 x0, currentU);
+                //CALCULATE_WITH_206_158_430_208(u32 y0, currentV);
 
-                CALCULATE_WITH_103_079_215_104(u32 cc, currentColor);
+                CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)start - xShortLower) * tex_u + currentU));
+                CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)start - xShortLower) * tex_v + currentV));
+
+                CALCULATE_WITH_103_079_215_104(u32 cc, (((f32)start - xShortLower) * invDeltaX + currentColor));
 
                 u16* pixels = (u16*)(surface + start * sizeof(u16));
 
-                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), cx, cy); }
+                if (start <= end) { DrawHorizontalLineTextureVertexColorGradient1(pixels, cc, (u32)(end - start), x0, y0); }
 
                 xShortLower += dxdyShortLower;
-                dxdylAtTop += dxdyLong;
+                xLong += dxdyLong;
 
                 currentU += du_lower_step;
                 currentV += dv_lower_step;
