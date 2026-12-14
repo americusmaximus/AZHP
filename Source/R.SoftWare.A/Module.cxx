@@ -674,7 +674,7 @@ namespace RendererModule
 
             return RENDERER_MODULE_FAILURE;
         }
-        case RENDERER_MODULE_STATE_706:
+        case RENDERER_MODULE_STATE_SELECT_RENDERER_STATE:
         {
             State.Renderer.Lambdas.IndexGroup = ((u32)value) == 0 ? 0 : 1;
             SelectIndexedRendererLambdas();
