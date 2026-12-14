@@ -56,7 +56,11 @@ The original game had no DirectX 7 renderer, thus the one you see here is a rend
 
 #### Software Renderer
 The original game shipped with the software renderer on top of DirectDraw.
-The original software renderer `softtria.dll` was shiped with the game as well as with the demo, it was compiled with Watcom C/C++ compiler and had no identifiable version information. The original renderer re-implementation is project `SoftWare A`.
+
+The original software renderer `softtria.dll` was shiped with the game as well as with the demo version of the game. The renderer was compiled with Watcom C/C++ compiler and had no identifiable version information. The original renderer re-implementation is `SoftWare A`.
+
+The re-implementation contains various fixes for the correctness of triangle drawing. A separate note deserves the fact that the game can pass a function pointer to the renderer to switch the default function for drawing a horizontal line of pixels, which is bizzare.
+
 ![AutoZone Software Renderer](./Extras/SoftwareA.png)
 
 
