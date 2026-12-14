@@ -54,6 +54,11 @@ The original game had no DirectX 6 renderer, thus the one you see here is a rend
 #### DirectX 7
 The original game had no DirectX 7 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 7 A` renderer details for additional information.
 
+#### Software Renderer
+The original game shipped with the software renderer on top of DirectDraw.
+The original software renderer `softtria.dll` was shiped with the game as well as with the demo, it was compiled with Watcom C/C++ compiler and had no identifiable version information. The original renderer re-implementation is project `SoftWare A`.
+![AutoZone Software Renderer](./Extras/SoftwareA.png)
+
 
 ## Similar Projects
 ### Successors
@@ -72,6 +77,7 @@ The original game had no DirectX 7 renderer, thus the one you see here is a rend
 1. This is not a complete game. Please purchase software you like!
 2. The source code in this repository is mostly produced by reverse engineering the original binaries. There are a couple of exceptions for reverse engineering under DMCA -- documentation, interoperability, fair use. See goals section for the interoperability and fair use cases. The documentation is needed to support those. Also please see an article about [software preservation](https://en.wikipedia.org/wiki/Digital_preservation).
 3. Need For Speed, Need For Speed: High Stakes, DirectX, OpenGL, Vulkan, and others are trademarks of their respective owners.
+
 
 
 
