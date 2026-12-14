@@ -16518,7 +16518,7 @@ namespace RendererModule
     // 0x60033440
     void CalculateQuadColor(u32 color, u32 fallback)
     {
-        u32 calc = CalculateColor(color, fallback);
+        const u32 calc = CalculateColor(color, fallback);
 
         if (calc != State.Quad.Color)
         {
