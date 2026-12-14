@@ -30,18 +30,19 @@ SOFTWARE.
 
 #include "DirectDraw.hxx"
 
-#define DEFAULT_DEVICE_AVAIABLE_VIDEO_MEMORY (16 * 1024 * 1024) /* ORIGINAL: 0x200000 (2 MB) */
-#define DEFAULT_RENDERER_MODE (-1)
-#define DEFAULT_RENDERER_SURFACE_STRIDE (GRAPHICS_RESOLUTION_640 * sizeof(u16))
-#define MAX_ACTIVE_SURFACE_COUNT 8
-#define MAX_ACTIVE_UNKNOWN_COUNT 4
-#define MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT 9
-#define MAX_UNKNOWN_COLOR_ARRAY_COUNT 16
-#define MAX_UNKNOWN_COUNT (MAX_ACTIVE_UNKNOWN_COUNT + 2)
-#define MAX_USABLE_TEXTURE_FORMAT_COUNT (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
-#define MIN_DEVICE_AVAIABLE_VIDEO_MEMORY (16 * 1024 * 1024) /* ORIGINAL: 0x8000 (32 KB) */
-#define RENDERER_SURFACE_ALIGNMENT_MASK 0xFFFFFF00
-#define RENDERER_SURFACE_SIZE_MODIFIER 256
+#define DEFAULT_DEVICE_AVAIABLE_VIDEO_MEMORY    (16 * 1024 * 1024) /* ORIGINAL: 0x200000 (2 MB) */
+#define DEFAULT_RENDERER_MODE                   (-1)
+#define DEFAULT_RENDERER_SURFACE_STRIDE         (GRAPHICS_RESOLUTION_640 * sizeof(u16))
+#define MAX_ACTIVE_SURFACE_COUNT                8
+#define MAX_ACTIVE_UNKNOWN_COUNT                4
+#define MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT  9
+#define MAX_RENDERER_MATERIAL_COLOR_COUNT       2
+#define MAX_UNKNOWN_COLOR_ARRAY_COUNT           16
+#define MAX_UNKNOWN_COUNT                       (MAX_ACTIVE_UNKNOWN_COUNT + 2)
+#define MAX_USABLE_TEXTURE_FORMAT_COUNT         (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
+#define MIN_DEVICE_AVAIABLE_VIDEO_MEMORY        (16 * 1024 * 1024) /* ORIGINAL: 0x8000 (32 KB) */
+#define RENDERER_SURFACE_ALIGNMENT_MASK         0xFFFFFF00
+#define RENDERER_SURFACE_SIZE_MODIFIER          256
 #define RENDERER_PALETTE_COLOR_COUNT            256
 #define RENDERER_MAX_PALETTE_COUNT              16
 #define RENDERER_MAX_PALETTE_INDEX              15
@@ -74,15 +75,15 @@ namespace Renderer
 
     struct DrawTriangleStructure
     {
-        u16* Pixels;
-        void* Palette;
-        u32 Modifier;
-        u16* Start;
-        u16* End;
-        s32 CurrentU;
-        s32 CurrentV;
-        s32 StepU;
-        s32 StepV;
+        u16* Pixels;                    // 0x0
+        void* Palette;                  // 0x4
+        u32 Modifier;                   // 0x8
+        u16* Start;                     // 0xC
+        u16* End;                       // 0x10
+        s32 CurrentU;                   // 0x14
+        s32 CurrentV;                   // 0x18
+        s32 StepU;                      // 0x1C
+        s32 StepV;                      // 0x20
     };
 
     typedef void (*DrawHorizontalLineParametrizedFunction)(DrawTriangleStructure* params);
@@ -103,8 +104,8 @@ namespace RendererModule
     {
         struct
         {
-            GUID* ID;   // 0x6003e098
-            GUID Value; // 0x60040090
+            GUID* ID;       // 0x6003e098
+            GUID Value;     // 0x60040090
         } Device;
 
         struct
@@ -171,9 +172,11 @@ namespace RendererModule
                 void* Surface;      // 0x6003e114
             } Active;
 
-            u32 Material;           // 0x6003e11c   // Optimized (2 x 16-bit color)
+            // Contains doubled material color, example: (color << 16 | color)
+            u32 Material;           // 0x6003e11c
 
-            u32 Materials[2];       // 0x60041340
+            // Contains doubled material colors, example: (color << 16 | color)
+            u32 Materials[MAX_RENDERER_MATERIAL_COLOR_COUNT]; // 0x60041340
 
             struct
             {
@@ -195,17 +198,17 @@ namespace RendererModule
 
             struct
             {
-                u32 Length; // 0x6003e0f0
-                s32 Width;  // 0x6003e0f4
-                s32 Height; // 0x6003e0f8
+                u32 Length;         // 0x6003e0f0
+                s32 Width;          // 0x6003e0f4
+                s32 Height;         // 0x6003e0f8
             } Settings;
 
             struct
             {
                 RendererModuleRendererLambdaContainer* Active;  // 0x6003e12c
-                u32 IndexGroup; // 0x6003e130
+                u32 IndexGroup;     // 0x6003e130
 
-                u32 Index;      // 0x60040118
+                u32 Index;          // 0x60040118
 
                 RendererModuleRendererLambdaContainer Configuration;    // 0x60040120
 
@@ -223,15 +226,13 @@ namespace RendererModule
 
         struct
         {
-            s32 X0;     // 0x6003e0b8
-            s32 Y0;     // 0x6003e0bc
-            u32 Width;  // 0x6003e0c0
-            u32 Height; // 0x6003e0c4
-            s32 X1;     // 0x6003e0c8
-            s32 Y1;     // 0x6003e0cc
+            s32 X0;                 // 0x6003e0b8
+            s32 Y0;                 // 0x6003e0bc
+            u32 Width;              // 0x6003e0c0
+            u32 Height;             // 0x6003e0c4
+            s32 X1;                 // 0x6003e0c8
+            s32 Y1;                 // 0x6003e0cc
         } ViewPort;
-
-        // TODO Seems like viewport is signed - verify..
 
         struct
         {
@@ -276,13 +277,13 @@ namespace RendererModule
 
         struct
         {
-            u32 Width;  // 0x600400c4
-            u32 Height; // 0x600400c8
-            u32 Bits;   // 0x600400d0
+            u32 Width;                  // 0x600400c4
+            u32 Height;                 // 0x600400c8
+            u32 Bits;                   // 0x600400d0
 
-            u32 Stride; // 0x600400e0
+            u32 Stride;                 // 0x600400e0
 
-            HWND HWND;  // 0x6003e048
+            HWND HWND;                  // 0x6003e048
         } Window;
     };
 
