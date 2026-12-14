@@ -428,7 +428,7 @@ namespace RendererModule
                 const void* src = AcquireRendererSurface();
                 void* dst = desc.lpSurface;
 
-                for (u32 y = 0; y < State.Renderer.Settings.Height; y++)
+                for (s32 y = 0; y < State.Renderer.Settings.Height; y++)
                 {
                     CopyMemory(dst, src, RendererSurfaceStride);
 

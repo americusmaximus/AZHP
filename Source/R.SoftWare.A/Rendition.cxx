@@ -24,13 +24,15 @@ SOFTWARE.
 #include "Renderer.hxx"
 #include "RendererValues.hxx"
 
+#include <math.h>
+
 using namespace Renderer;
 using namespace RendererModuleValues;
 
 #define RENDERER_PALETTE_READ_OFFSET    (RENDERER_MAX_PALETTE_INDEX * RENDERER_PALETTE_COLOR_COUNT * sizeof(u32))   /* 0x3C00 */
 
-#define ADJUSTPIXELUP(X)    (s32)(X + 0.5f)
-#define ADJUSTPIXELDOWN(X)  (s32)(X - 0.5f)
+#define ADJUSTPIXELUP(X)    (s32)roundf(X + 0.5f)
+#define ADJUSTPIXELDOWN(X)  (s32)roundf(X - 0.5f)
 
 #define VALUE_103_079_215_104 (f64)+1.0307921510400000E+0011
 #define VALUE_206_158_430_208 (f64)+2.0615843020800000E+0011
@@ -7941,28 +7943,19 @@ namespace RendererModule
             u += du;
             v += dv;
 
-            // BUG. This function has a bug. The index can go over 15.
+            // This function is being used with 32-bit textures (format 7).
 
-            //u32 pix = ((u32*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
+            u32 pix = ((u32*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
 
-            //u32 indx = pix >> 16;
-
-            u32 pix = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
-
-            u32 indx = pix >> 20;
-            // END BUG
-
-            if (indx == 15) { break; }
-
-            u16 tex = (u16)pix;
+            u32 indx = pix >> 16;
 
             if (indx == 0)
             {
-                *start = tex;
+                *start = (u16)pix;
             }
-            else
+            else if (indx != 15)
             {
-                *start = tex
+                *start = (u16)pix
                     + ((*start >> 1) & (u16)State.Renderer.Colors.Unknown1[indx])
                     + ((*start >> 2) & (u16)State.Renderer.Colors.Unknown3[indx])
                     + ((*start >> 3) & (u16)State.Renderer.Colors.Unknown2[indx])
@@ -8514,14 +8507,9 @@ namespace RendererModule
             u += du;
             v += dv;
 
-            // BUG. This function should produce 2x density of texture, however
-            // this leads to reads after the alocated texture data.
+            // This function is being used with 32-bit textures (format 7).
 
-            //u32 tex = State.Textures.Selected.Pixels[2 * ((m1 + m2) >> 15)];
-
-            u32 tex = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
-
-            // END BUG
+            u32 tex = State.Textures.Selected.Pixels[2 * ((m1 + m2) >> 15)];
 
             u32 r = (tex & RedRendererColorMask) + (pix & RedRendererColorMask);
 
@@ -16566,58 +16554,51 @@ namespace RendererModule
 
         /* 1. Order/select reference vertices by Y and X */
 
-        RTLVX* points[4] = { a, b, c, d };
-
-        /* Sort all 4 vertices left-to-right by X, breaking ties by Y */
-        for (s32 i = 0; i < 3; )
+        RTLVX* v0 = c;
+        RTLVX* vTop = a;
+        if (c->XYZ.Y < a->XYZ.Y)
         {
-            if (points[i + 1]->XYZ.X < points[i]->XYZ.X
-                || (points[i + 1]->XYZ.X == points[i]->XYZ.X
-                    && points[i + 1]->XYZ.Y < points[i]->XYZ.Y))
-            {
-                RTLVX* temp = points[i];
-                points[i] = points[i + 1];
-                points[i + 1] = temp;
-
-                if (i > 0) { --i; }
-            }
-            else { i++; }
+            v0 = a; vTop = c;
+            State.Vertexes.Start = a;
         }
 
-        /* Order the left pair (points[0], points[1]) top-to-bottom by Y (+Y down) */
-        if (points[1]->XYZ.Y < points[0]->XYZ.Y)
+        RTLVX* v1 = b;
+        if (d->XYZ.Y < b->XYZ.Y)
         {
-            RTLVX* temp = points[0];
-            points[0] = points[1];
-            points[1] = temp;
+            v1 = d; d = b;
+            State.Vertexes.Start = b;
         }
 
-        /* Order the right pair (points[2], points[3]) top-to-bottom by Y (+Y down) */
-        if (points[3]->XYZ.Y < points[2]->XYZ.Y)
+        RTLVX* vRight = v1;
+        RTLVX* vOrigin = vTop;
+        if (v1->XYZ.X < vTop->XYZ.X)
         {
-            RTLVX* temp = points[2];
-            points[2] = points[3];
-            points[3] = temp;
+            vRight = vTop; vOrigin = v1;
+            State.Vertexes.Start = vTop;
         }
 
-        /* Left pair (points[0], points[1]): smaller Y is top-left, larger Y is bottom-left */
-        /* Right pair (points[2], points[3]): smaller Y is top-right, larger Y is bottom-right */
+        vTop = v0;
+        if (d->XYZ.X < v0->XYZ.X)
+        {
+            vTop = d;
+            State.Vertexes.Start = v0;
+        }
 
         /* 2. Compute Y and X spans and 15-bit fixed-point (32768.0) UV step deltas. */
 
-        f32 h = points[3]->XYZ.Y - points[0]->XYZ.Y;
-        f32 w = points[2]->XYZ.X - points[0]->XYZ.X;
+        f32 h = vTop->XYZ.Y - vOrigin->XYZ.Y;
+        f32 w = vRight->XYZ.X - vOrigin->XYZ.X;
 
-        s32 uStep = (s32)(((points[2]->UV.X - points[0]->UV.X) / w)
+        s32 uStep = (s32)(((vRight->UV.X - vOrigin->UV.X) / w)
             * State.Textures.Selected.WidthAsFloat * 32768.0f);
-        s32 vStep = (s32)(((points[3]->UV.Y - points[0]->UV.Y) / h)
+        s32 vStep = (s32)(((vTop->UV.Y - vOrigin->UV.Y) / h)
             * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
 
-        /* 3. Initialize starting fixed-point V coordinate and framebuffer row pointer. */
-        s32 vFixed = (s32)(points[0]->UV.Y * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
+        /* 3. Initialize starting fixed-point V coordinate. */
+        s32 vFixed = (s32)(vOrigin->UV.Y * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
 
         addr surface = (addr)State.Renderer.Surface.Surface
-            + RendererSurfaceStride * (s32)points[0]->XYZ.Y + (s32)points[0]->XYZ.X * sizeof(u16);
+            + RendererSurfaceStride * (s32)vOrigin->XYZ.Y + (s32)vOrigin->XYZ.X * sizeof(u16);
 
         s32 height = (s32)h - 1;
         s32 width = (s32)w - 1;
@@ -16626,15 +16607,17 @@ namespace RendererModule
         for (s32 y = 0; y < height; y++, vFixed += vStep)
         {
             u16* pixels = (u16*)surface;
-            s32 uFixed = (s32)(points[0]->UV.X * State.Textures.Selected.WidthAsFloat * 32768.0f);
+            s32 uFixed = (s32)(vOrigin->UV.X * State.Textures.Selected.WidthAsFloat * 32768.0f);
 
-            /* 6. Inner horizontal pixel loop across current scanline. */
+            /* 5. Inner horizontal pixel loop across current scanline. */
             for (s32 x = 0; x < width; x++, uFixed += uStep, pixels++)
             {
                 u32 m1 = State.Textures.Selected.ModifierU & uFixed;
                 u32 m2 = State.Textures.Selected.ModifierV & vFixed;
 
-                u32 indx = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
+                // This function is being used with 32-bit textures (format 7).
+
+                u16 indx = State.Textures.Selected.Pixels[(m1 + m2) >> 15];
 
                 if (indx != 0)
                 {
@@ -16668,58 +16651,50 @@ namespace RendererModule
         {
             /* 2. Order/select reference vertices by Y and X */
 
-            RTLVX* points[4] = { a, b, c, d };
-
-            /* Sort all 4 vertices left-to-right by X, breaking ties by Y */
-            for (s32 i = 0; i < 3; )
+            RTLVX* v0 = c;
+            RTLVX* vTop = a;
+            if (c->XYZ.Y < a->XYZ.Y)
             {
-                if (points[i + 1]->XYZ.X < points[i]->XYZ.X
-                    || (points[i + 1]->XYZ.X == points[i]->XYZ.X
-                        && points[i + 1]->XYZ.Y < points[i]->XYZ.Y))
-                {
-                    RTLVX* temp = points[i];
-                    points[i] = points[i + 1];
-                    points[i + 1] = temp;
-
-                    if (i > 0) { --i; }
-                }
-                else { i++; }
+                v0 = a; vTop = c;
+                State.Vertexes.Start = a;
             }
 
-            /* Order the left pair (points[0], points[1]) top-to-bottom by Y (+Y down) */
-            if (points[1]->XYZ.Y < points[0]->XYZ.Y)
-            {
-                RTLVX* temp = points[0];
-                points[0] = points[1];
-                points[1] = temp;
+            RTLVX* v1 = b;
+            if (d->XYZ.Y < b->XYZ.Y) {
+                v1 = d; d = b;
+                State.Vertexes.Start = b;
             }
 
-            /* Order the right pair (points[2], points[3]) top-to-bottom by Y (+Y down) */
-            if (points[3]->XYZ.Y < points[2]->XYZ.Y)
+            RTLVX* vRight = v1;
+            RTLVX* vOrigin = vTop;
+            if (v1->XYZ.X < vTop->XYZ.X)
             {
-                RTLVX* temp = points[2];
-                points[2] = points[3];
-                points[3] = temp;
+                vRight = vTop; vOrigin = v1;
+                State.Vertexes.Start = vTop;
             }
 
-            /* Left pair (points[0], points[1]): smaller Y is top-left, larger Y is bottom-left */
-            /* Right pair (points[2], points[3]): smaller Y is top-right, larger Y is bottom-right */
+            vTop = v0;
+            if (d->XYZ.X < v0->XYZ.X)
+            {
+                vTop = d;
+                State.Vertexes.Start = v0;
+            }
 
             /* 3. Compute Y and X spans and 15-bit fixed-point (32768.0) UV step deltas. */
 
-            f32 h = points[3]->XYZ.Y - points[0]->XYZ.Y;
-            f32 w = points[2]->XYZ.X - points[0]->XYZ.X;
+            f32 h = vTop->XYZ.Y - vOrigin->XYZ.Y;
+            f32 w = vRight->XYZ.X - vOrigin->XYZ.X;
 
-            s32 uStep = (s32)(((points[2]->UV.X - points[0]->UV.X) / w)
+            s32 uStep = (s32)(((vRight->UV.X - vOrigin->UV.X) / w)
                 * State.Textures.Selected.WidthAsFloat * 32768.0f);
-            s32 vStep = (s32)(((points[3]->UV.Y - points[0]->UV.Y) / h)
+            s32 vStep = (s32)(((vTop->UV.Y - vOrigin->UV.Y) / h)
                 * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
 
-            /* 4. Initialize starting fixed-point V coordinate and framebuffer row pointer. */
-            s32 vFixed = (s32)(points[0]->UV.Y * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
+            /* 4. Initialize starting fixed-point V coordinate. */
+            s32 vFixed = (s32)(vOrigin->UV.Y * State.Textures.Selected.WidthSquaredAsFloat * 32768.0f);
 
             addr surface = (addr)State.Renderer.Surface.Surface
-                + RendererSurfaceStride * (s32)points[0]->XYZ.Y + (s32)points[0]->XYZ.X * sizeof(u16);
+                + RendererSurfaceStride * (s32)vOrigin->XYZ.Y + (s32)vOrigin->XYZ.X * sizeof(u16);
 
             s32 height = (s32)h - 1;
             s32 width = (s32)w - 1;
@@ -16728,7 +16703,7 @@ namespace RendererModule
             for (s32 y = 0; y < height; y++, vFixed += vStep)
             {
                 u16* pixels = (u16*)surface;
-                s32 uFixed = (s32)(points[0]->UV.X * State.Textures.Selected.WidthAsFloat * 32768.0f);
+                s32 uFixed = (s32)(vOrigin->UV.X * State.Textures.Selected.WidthAsFloat * 32768.0f);
 
                 /* 6. Inner horizontal pixel loop across current scanline. */
                 for (s32 x = 0; x < width; x++, uFixed += uStep, pixels++)
@@ -16736,20 +16711,20 @@ namespace RendererModule
                     u32 m1 = State.Textures.Selected.ModifierU & uFixed;
                     u32 m2 = State.Textures.Selected.ModifierV & vFixed;
 
+                    // This function is being used with 32-bit textures (format 7).
+
                     u32 texel = ((u32*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
 
-                    // BUG. The index calculation is wrong. The original code doesn't work either.
                     u32 indx = texel >> 16;
-                    u16 tex = (u16)texel;
 
                     if (indx == 0)
                     {
-                        *pixels = tex;
+                        *pixels = (u16)texel;
                     }
                     else if (indx != 15)
                     {
                         u16 pix = ((u16*)surface)[0];
-                        *pixels = tex
+                        *pixels = (u16)texel
                             + (pix >> 1 & (u16)State.Renderer.Colors.Unknown1[indx])
                             + (pix >> 2 & (u16)State.Renderer.Colors.Unknown3[indx])
                             + (pix >> 3 & (u16)State.Renderer.Colors.Unknown2[indx])

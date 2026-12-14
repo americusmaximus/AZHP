@@ -196,8 +196,8 @@ namespace RendererModule
             struct
             {
                 u32 Length; // 0x6003e0f0
-                u32 Width;  // 0x6003e0f4
-                u32 Height; // 0x6003e0f8
+                s32 Width;  // 0x6003e0f4
+                s32 Height; // 0x6003e0f8
             } Settings;
 
             struct

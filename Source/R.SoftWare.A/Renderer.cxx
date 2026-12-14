@@ -521,8 +521,8 @@ namespace RendererModule
             const u16 color = src[x];
 
             s32 b = (color >> 12) + 1;
-            u32 r = (color >> 8 & 0xF) * b >> 4;
-            u32 g = (color >> 4 & 0xF) * b >> 4;
+            u32 r = ((color & 0x0F00) >> 8) * b >> 4;
+            u32 g = ((color & 0x00F0) >> 4) * b >> 4;
 
             if (State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16)
             {
@@ -535,7 +535,7 @@ namespace RendererModule
                 g = g << 6;
             }
 
-            dst[x] = (((color & 0xF) * b >> 4) << 1) | g | r | b * -0x10000 + 0x100000U;
+            dst[x] = (((color & 0xF) * b >> 4) << 1) | g | r | (16 - b) * 0x10000;
         }
     }
 
