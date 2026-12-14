@@ -755,7 +755,7 @@ namespace RendererModule
 
         SelectGameWindow(1); // TODO
 
-        RendererModuleWindowLock* lock = LockGameWindow();
+        const RendererModuleWindowLock* lock = LockGameWindow();
 
         if (lock != NULL)
         {
@@ -801,7 +801,8 @@ namespace RendererModule
 
             texture->PaletteCount = 0;
 
-            switch (format) {
+            switch (format)
+            {
             case RENDERER_PIXEL_FORMAT_P8:
             {
                 texture->Bits = GRAPHICS_BITS_PER_PIXEL_8;
@@ -899,10 +900,7 @@ namespace RendererModule
         case RENDERER_PIXEL_FORMAT_R5G5B5:
         case RENDERER_PIXEL_FORMAT_R5G6B5:
         {
-            if (pixels == NULL)
-            {
-                return NULL;
-            }
+            if (pixels == NULL) { return NULL; }
 
             if (State.DX.Surfaces.Bits == GRAPHICS_BITS_PER_PIXEL_16)
             {
