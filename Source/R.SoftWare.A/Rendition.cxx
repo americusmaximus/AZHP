@@ -16772,6 +16772,10 @@ namespace RendererModule
 #if WIN64
 #error "This function is not implemented for x64."
 #else
+
+#if defined(__WATCOMC__)
+		DrawHorizontalLineLambda(params);	
+#else
         __asm
         {
             push eax;
@@ -16789,6 +16793,7 @@ namespace RendererModule
             pop ebx;
             pop eax;
         }
+#endif
 #endif
     }
 
