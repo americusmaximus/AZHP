@@ -7949,17 +7949,20 @@ namespace RendererModule
 
             u32 indx = pix >> 16;
 
-            if (indx == 0)
+            if (indx != 15)
             {
-                *start = (u16)pix;
-            }
-            else if (indx != 15)
-            {
-                *start = (u16)pix
-                    + ((*start >> 1) & (u16)State.Renderer.Colors.Unknown1[indx])
-                    + ((*start >> 2) & (u16)State.Renderer.Colors.Unknown3[indx])
-                    + ((*start >> 3) & (u16)State.Renderer.Colors.Unknown2[indx])
-                    + ((*start >> 4) & (u16)State.Renderer.Colors.Unknown4[indx]);
+                if (indx == 0)
+                {
+                    *start = (u16)pix;
+                }
+                else
+                {
+                    *start = (u16)pix
+                        + ((*start >> 1) & (u16)State.Renderer.Colors.Unknown1[indx])
+                        + ((*start >> 2) & (u16)State.Renderer.Colors.Unknown3[indx])
+                        + ((*start >> 3) & (u16)State.Renderer.Colors.Unknown2[indx])
+                        + ((*start >> 4) & (u16)State.Renderer.Colors.Unknown4[indx]);
+                }
             }
         }
     }
@@ -16717,18 +16720,21 @@ namespace RendererModule
 
                     u32 indx = texel >> 16;
 
-                    if (indx == 0)
+                    if (indx != 15)
                     {
-                        *pixels = (u16)texel;
-                    }
-                    else if (indx != 15)
-                    {
-                        u16 pix = ((u16*)surface)[0];
-                        *pixels = (u16)texel
-                            + (pix >> 1 & (u16)State.Renderer.Colors.Unknown1[indx])
-                            + (pix >> 2 & (u16)State.Renderer.Colors.Unknown3[indx])
-                            + (pix >> 3 & (u16)State.Renderer.Colors.Unknown2[indx])
-                            + (pix >> 4 & (u16)State.Renderer.Colors.Unknown4[indx]);
+                        if (indx == 0)
+                        {
+                            *pixels = (u16)texel;
+                        }
+                        else
+                        {
+                            u16 pix = ((u16*)surface)[0];
+                            *pixels = (u16)texel
+                                + (pix >> 1 & (u16)State.Renderer.Colors.Unknown1[indx])
+                                + (pix >> 2 & (u16)State.Renderer.Colors.Unknown3[indx])
+                                + (pix >> 3 & (u16)State.Renderer.Colors.Unknown2[indx])
+                                + (pix >> 4 & (u16)State.Renderer.Colors.Unknown4[indx]);
+                        }
                     }
                 }
 
