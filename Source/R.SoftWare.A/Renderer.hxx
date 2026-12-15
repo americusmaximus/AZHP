@@ -316,9 +316,10 @@ namespace RendererModule
     void RendererSetTexturePixelsR5G6B5(u16* dst, const u16* src, const u32 count);
     BOOL RendererSetTexturePixelsR5G5B5(u16* dst, const u16* src, const u32 count);
 
-    void SelectIndexedRendererLambdas();
     inline u32 AcquireNormal(const f32x3* a, const f32x3* b, const f32x3* c) { const s32 value = (s32)((b->X - a->X) * (c->Y - a->Y) - (c->X - a->X) * (b->Y - a->Y)); return *(u32*)&value; }
-    void SelectRendererLambdas();
+
+    void SelectIndexedRendererLambdas(void);
+    void SelectRendererLambdas(void);
     void SelectRendererMaterial(const u32 value);
     void SetRendererShadeMode(const u32 mode);
     void SetRendererUnknownMode1(const u32 mode);

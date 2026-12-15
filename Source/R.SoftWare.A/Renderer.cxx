@@ -758,7 +758,7 @@ namespace RendererModule
     void SetRendererUnknownMode4(const u32 mode, const u32 value) { }
 
     // 0x600047f0
-    void SelectRendererLambdas()
+    void SelectRendererLambdas(void)
     {
         State.Renderer.Lambdas.Lambdas[0][0].Lambdas[0] = DrawTriangleNone;
         State.Renderer.Lambdas.Lambdas[0][0].Lambdas[1] = DrawTriangleUnknownMask3;
@@ -937,7 +937,7 @@ namespace RendererModule
     }
 
     // 0x60004b10
-    void SelectIndexedRendererLambdas()
+    void SelectIndexedRendererLambdas(void)
     {
         State.Renderer.Lambdas.Active =
             &State.Renderer.Lambdas.Lambdas[State.Renderer.Lambdas.IndexGroup][State.Renderer.Lambdas.Index];
