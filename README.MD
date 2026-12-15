@@ -44,9 +44,9 @@ The original game shipped with two DirectX 5 renderers with slightly different d
 I had to make some changes in the code so that, on my environment, a failure to create 24-bit depth surface leads to an attempt to create 16-bit surface. This change prevents the crash of the game. My test environment doesn't support 8-bit palletized textures, thus I am unable to validate the renderer.
 Having said all this, it is great that other renderers are available and do work. Here is the outline of DirectX 5 renderers:
 
-1. DirectX 5 3DS is a renderer based on the original unversioned file `d3da.dll` that came with the original game in 1998 and was located in `3dSetup` folder. Even though it was capable to render the game it was not intended to do so.
-2. DirectX 5 A is a renderer based on the original file `d3da.dll` version: 1998.08.10.1148 (6552.8.16.4424) that came with the original game in 1998.
-3. DirectX 5 M is a a renderer based on the DirectX 5 renderer `dx5a.dll` from the modern patch. Since the patch is a binary patch to the `DirectX 5 A`, I untangled it as well, for completeness.
+1. `DirectX 5 3DS` is a renderer based on the original unversioned file `d3da.dll` that came with the original game in 1998 and was located in `3dSetup` folder. Even though it was capable to render the game it was not intended to do so.
+2. `DirectX 5 A` is a renderer based on the original file `d3da.dll` version: 1998.08.10.1148 (6552.8.16.4424) that came with the original game in 1998.
+3. `DirectX 5 M` is a a renderer based on the DirectX 5 renderer `dx5a.dll` from the modern patch. Since the patch is a binary patch to the `DirectX 5 A`, I untangled it as well, for completeness.
 
 #### DirectX 6
 The original game had no DirectX 6 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 1999.01.15.1121 (6553.1.21.4385) that came with Need For Speed: High Stakes in 1999. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 6 3DS` renderer details for additional information.
@@ -55,13 +55,13 @@ The original game had no DirectX 6 renderer, thus the one you see here is a rend
 The original game had no DirectX 7 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 7 A` renderer details for additional information.
 
 #### Software Renderer
-The original game shipped with the software renderer on top of basic DirectDraw functionality.
+The original game was shipped with the software renderer on top of basic DirectDraw 2D graphics capabilities. The software rendering is the default renderer which is selected during the installation of the game from the CD, although the installer offers graphics capabilities test in order to select hardware-accelerated renderers.
 
-The original software renderer `softtria.dll` was shipped with the game as well as with the demo version of the game. The renderer was compiled with Watcom C/C++ compiler and had no identifiable version information. The original renderer re-implementation is `SoftWare A`.
-
-The re-implementation contains various fixes for the correctness of triangle drawing. A separate note deserves the fact that the game can pass a function pointer to the renderer to switch the default function for drawing a horizontal line of pixels, which is bizarre.
+1. `Software A` is re-implementation of the original unversioned software renderer `softtria.dll` that was shipped with the game as well as with the demo version of the game.
 
 ![AutoZone Software Renderer](./Extras/SoftwareA.png)
+
+The re-implementation renderers contain various fixes for the correctness of triangle drawing. A separate note deserves the fact that the game can pass a function pointer to the renderer to change the default function for drawing a horizontal line of pixels, which is bizarre, ignoring this capability doesn't seem to affect anything.
 
 
 ## Similar Projects
