@@ -57,11 +57,11 @@ The original game had no DirectX 7 renderer, thus the one you see here is a rend
 #### Software Renderer
 The original game was shipped with the software renderer on top of basic DirectDraw 2D graphics capabilities. The software rendering is the default renderer which is selected during the installation of the game from the CD, although the installer offers graphics capabilities test in order to select hardware-accelerated renderers.
 
+The re-implementation renderers contain various fixes for the correctness of triangle drawing. A separate note deserves the fact that the game can pass a function pointer to the renderer to change the default function for drawing a horizontal line of pixels, which is bizarre, ignoring this capability doesn't seem to affect anything. Moreover, it seems like software renderer `softtriz.dll` that was shipped with [Motor City Online](https://github.com/americusmaximus/AZMCO) is the predecessor to the original `softtria.dll` given it is smaller and simpler in its implementation.
+
 1. `Software A` is re-implementation of the original unversioned software renderer `softtria.dll` that was shipped with the game as well as with the demo version of the game.
 
 ![AutoZone Software Renderer](./Extras/SoftwareA.png)
-
-The re-implementation renderers contain various fixes for the correctness of triangle drawing. A separate note deserves the fact that the game can pass a function pointer to the renderer to change the default function for drawing a horizontal line of pixels, which is bizarre, ignoring this capability doesn't seem to affect anything.
 
 
 ## Similar Projects
