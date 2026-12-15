@@ -621,36 +621,11 @@ namespace RendererModule
         {
             switch ((u32)value)
             {
-            case 0: // TODO
-            {
-                SetRendererUnknownMode4(0, 0);
-
-                return RENDERER_MODULE_SUCCESS;
-            }
-            case 3: // TODO
-            {
-                SetRendererUnknownMode4(3, 1);
-
-                return RENDERER_MODULE_SUCCESS;
-            }
-            case 4: // TODO
-            {
-                SetRendererUnknownMode4(4, 1);
-
-                return RENDERER_MODULE_SUCCESS;
-            }
-            case 7: // TODO
-            {
-                SetRendererUnknownMode4(7, 1);
-
-                return RENDERER_MODULE_SUCCESS;
-            }
-            default:
-            {
-                SelectRendererLambdas();
-
-                return RENDERER_MODULE_SUCCESS;
-            }
+            case 0: { SetRendererUnknownMode4(0, 0); break; }
+            case 3: { SetRendererUnknownMode4(3, 1); break; }
+            case 4: { SetRendererUnknownMode4(4, 1); break; }
+            case 7: { SetRendererUnknownMode4(7, 1); break; }
+            default: { SelectRendererLambdas(); break; }
             }
 
             return RENDERER_MODULE_SUCCESS;
