@@ -108,9 +108,9 @@ namespace RendererModule
             u32 m1 = State.Textures.Selected.ModifierU & u;
             u32 m2 = State.Textures.Selected.ModifierV & v;
 
-            u32 t = *(u8*)((addr)State.Textures.Selected.Pixels + ((m1 + m2) >> 15)) * sizeof(u32);
-            u32 p = ((u32)color >> 12 & 0x0F00) * sizeof(u32);
-            u32 pixel = *(u16*)((addr)State.Textures.Selected.Pixels - 0x4000 + t + p);
+            u32 t = *(u8*)((addr)State.Textures.Selected.Pixels + ((m1 + m2) >> 15));
+            u32 p = (color >> 12) & 0x0F00;
+            u32 pixel = *(u16*)((addr)State.Textures.Selected.Pixels - 0x4000 + (t + p) * sizeof(u32));
 
             if (pixel != 0x0000) { surface[x] = (u16)pixel; }
 
