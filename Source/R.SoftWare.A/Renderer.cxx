@@ -467,7 +467,7 @@ namespace RendererModule
     }
 
     // 0x600038d0
-    BOOL RendererSetTexturePixelsA1R5G6B5(u16* dst, const u16* src, const u32 count)
+    BOOL RendererSetTexturePixelsA1R5G5B5(u16* dst, const u16* src, const u32 count)
     {
         BOOL match = FALSE;
 
