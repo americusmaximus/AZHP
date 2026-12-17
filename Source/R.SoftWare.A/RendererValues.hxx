@@ -61,10 +61,10 @@ namespace RendererModuleValues
     extern u32 PaletteAlphaIndex;           // 0x6003e124
     extern u32 DAT_6003e128;                // 0x6003e128   // TODO
 
-    extern u32 Unknown32BitColors1[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e13c
-    extern u32 Unknown32BitColors2[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e1bc
-    extern u32 Unknown32BitColors3[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e17c
-    extern u32 Unknown32BitColors4[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e1fc
+    extern u32 Unknown15BitColors1[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e13c
+    extern u32 Unknown15BitColors2[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e1bc
+    extern u32 Unknown15BitColors3[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e17c
+    extern u32 Unknown15BitColors4[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e1fc
 
     extern u32 Unknown16BitColors1[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e23c
     extern u32 Unknown16BitColors2[MAX_UNKNOWN_COLOR_ARRAY_COUNT];  // 0x6003e2bc
