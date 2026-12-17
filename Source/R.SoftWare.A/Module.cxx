@@ -552,11 +552,11 @@ namespace RendererModule
         }
         case RENDERER_MODULE_STATE_SELECT_SHADE_STATE:
         {
-            const u32 depth = (u32)value;
-            if (depth == RENDERER_MODULE_DEPTH_INACTIVE
-                || depth == RENDERER_MODULE_DEPTH_ACTIVE)
+            const u32 mode = (u32)value;
+            if (mode == RENDERER_MODULE_SHADE_FLAT
+                || mode == RENDERER_MODULE_SHADE_GOURAUD)
             {
-                SetRendererShadeMode(depth);
+                SetRendererShadeMode(mode);
             }
 
             return RENDERER_MODULE_SUCCESS;

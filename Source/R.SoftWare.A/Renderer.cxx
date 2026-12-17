@@ -904,7 +904,7 @@ namespace RendererModule
     // 0x600046f0
     void SetRendererShadeMode(const u32 mode)
     {
-        if (mode == RENDERER_MODULE_DEPTH_INACTIVE)
+        if (mode == RENDERER_MODULE_SHADE_FLAT)
         {
             State.Renderer.Lambdas.Lambdas[0][0].Lambdas[7] = DrawTriangleVertexColor;
             State.Renderer.Lambdas.Lambdas[0][1].Lambdas[7] = DrawTrianglePaletteTextureNoLastIndexVersion3;
