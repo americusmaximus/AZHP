@@ -55,8 +55,6 @@ using namespace RendererModuleValues;
 
 namespace RendererModule
 {
-    u32 VertexColorIncrement;
-
     DrawTriangleStructure DrawTriangleParams;
 
     // 0x600012a2
