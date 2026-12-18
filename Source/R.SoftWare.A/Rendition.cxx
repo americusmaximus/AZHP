@@ -16525,10 +16525,9 @@ namespace RendererModule
         {
             State.Quad.Color = calc;
 
-            State.Quad.Colors[12] = calc;
-            State.Quad.Colors[13] = calc;
-            State.Quad.Colors[14] = calc;
-            State.Quad.Colors[15] = calc;
+            State.Quad.Colors[0] = 0x00;
+            State.Quad.Colors[1] = 0x00;
+            State.Quad.Colors[2] = 0x00;
 
             State.Quad.Colors[3] = (u16)State.Renderer.Colors.Unknown3[4] & (u16)((calc & 0xFFFF) >> 2);
             State.Quad.Colors[4] = State.Quad.Colors[3];
@@ -16538,13 +16537,14 @@ namespace RendererModule
             State.Quad.Colors[7] = State.Quad.Colors[6];
             State.Quad.Colors[8] = State.Quad.Colors[6];
 
-            State.Quad.Colors[0] = 0;
-            State.Quad.Colors[1] = 0;
-            State.Quad.Colors[2] = 0;
-
             State.Quad.Colors[9] = State.Quad.Colors[3] + State.Quad.Colors[6];
             State.Quad.Colors[10] = State.Quad.Colors[9];
             State.Quad.Colors[11] = State.Quad.Colors[9];
+
+            State.Quad.Colors[12] = calc;
+            State.Quad.Colors[13] = calc;
+            State.Quad.Colors[14] = calc;
+            State.Quad.Colors[15] = calc;
         }
     }
 
