@@ -399,11 +399,11 @@ namespace RendererModule
     void DrawTriangleTextureBlendColorMask7Version1(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleTextureBlendColorMask7Version2(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
 
-    void DrawQuadVertexColor(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c, Renderer::RTLVX* d);
     void DrawQuadColorMask1(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c, Renderer::RTLVX* d);
-    void DrawQuadTextureDiagonal(Renderer::RTLVX* a, Renderer::RTLVX* c);
-    void DrawQuadViewPortTexture(Renderer::RTLVX* vertex);
     void DrawQuadColorMask2(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c, Renderer::RTLVX* d);
+    void DrawQuadTextureDiagonal(Renderer::RTLVX* a, Renderer::RTLVX* c);
+    void DrawQuadVertexColor(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c, Renderer::RTLVX* d);
+    void DrawQuadViewPortTexture(Renderer::RTLVX* vertex);
 
     void DrawTriangleVertexColor15Bit(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
     void DrawTriangleVertexColor16Bit(Renderer::RTLVX* a, Renderer::RTLVX* b, Renderer::RTLVX* c);
