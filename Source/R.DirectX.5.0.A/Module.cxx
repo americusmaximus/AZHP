@@ -804,9 +804,9 @@ namespace RendererModule
         tex->Width = width;
         tex->Height = height;
 
-        tex->UnknownFormatIndexValue = UnknownFormatValues[format];
+        tex->Bytes = PixelFormatByteCount[format];
         tex->FormatIndex = State.Textures.Formats.Indexes[format];
-        tex->FormatIndexValue = format;
+        tex->Format = format;
 
         tex->Is16Bit = (format == RENDERER_PIXEL_FORMAT_R5G5B5 || format == RENDERER_PIXEL_FORMAT_R4G4B4);
 

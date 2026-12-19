@@ -41,11 +41,10 @@ SOFTWARE.
 #define MAX_DEVICE_NAME_LENGTH 32
 #define MAX_FOG_ALPHA_COUNT 256
 #define MAX_LARGE_INDEX_COUNT 8100
-#define MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT 12
 #define MAX_TEXTURE_FORMAT_COUNT 128 /* ORIGINAL: 12 */
 #define MAX_TEXTURE_PALETTE_COLOR_COUNT 256
 #define MAX_UNKNOWN_COUNT (MAX_ACTIVE_UNKNOWN_COUNT + 2)
-#define MAX_USABLE_TEXTURE_FORMAT_COUNT (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
+#define MAX_USABLE_TEXTURE_FORMAT_COUNT 12
 #define MAX_VERTEX_COUNT 253
 
 namespace Renderer
@@ -54,9 +53,9 @@ namespace Renderer
     {
         u32 Width;                      // 0x00
         u32 Height;                     // 0x04
-        u32 UnknownFormatIndexValue;    // 0x08 // TODO
-        s32 FormatIndex;                // 0x0C // TODO
-        s32 FormatIndexValue;           // 0x10 // TODO
+        u32 Bytes;                      // 0x08
+        s32 FormatIndex;                // 0x0C
+        u32 Format;                     // 0x10
         u32 Options;                    // 0x14
         D3DTEXTUREHANDLE Handle;        // 0x18
         RendererTexture* Previous;      // 0x1C
@@ -217,8 +216,8 @@ namespace RendererModule
             {
                 u32 Count; // 0x6000fee0
 
-                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT]; // 0x60019960
-                s32 Indexes[MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT]; // 0x60019f90
+                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT];    // 0x60019960
+                s32 Indexes[MAX_USABLE_TEXTURE_FORMAT_COUNT];       // 0x60019f90
             } Formats;
         } Textures;
 

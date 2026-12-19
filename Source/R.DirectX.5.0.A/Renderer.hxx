@@ -49,7 +49,7 @@ SOFTWARE.
 #define MAX_TEXTURE_FORMAT_COUNT 128 /* ORIGINAL: 12 */
 #define MAX_TEXTURE_PALETTE_COLOR_COUNT 256
 #define MAX_UNKNOWN_COUNT (MAX_ACTIVE_UNKNOWN_COUNT + 2)
-#define MAX_USABLE_TEXTURE_FORMAT_COUNT (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
+#define MAX_USABLE_TEXTURE_FORMAT_COUNT 12
 #define MAX_VERTEX_COUNT 253
 #define MIN_DEVICE_AVAIABLE_VIDEO_MEMORY (16 * 1024 * 1024) /* ORIGINAL: 0x200000 (2 MB) */
 
@@ -59,9 +59,9 @@ namespace Renderer
     {
         u32 Width;                      // 0x00
         u32 Height;                     // 0x04
-        u32 UnknownFormatIndexValue;    // 0x08 // TODO
-        s32 FormatIndex;                // 0x0C // TODO
-        s32 FormatIndexValue;           // 0x10 // TODO
+        u32 Bytes;                      // 0x08
+        s32 FormatIndex;                // 0x0C
+        u32 Format;                     // 0x10
         u32 Options;                    // 0x14
         D3DTEXTUREHANDLE Handle;        // 0x18
         RendererTexture* Previous;      // 0x1C

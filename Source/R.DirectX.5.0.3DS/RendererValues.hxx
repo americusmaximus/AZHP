@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 - 2024 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -30,27 +30,27 @@ SOFTWARE.
 
 namespace RendererModuleValues
 {
-    extern s32 RendererDeviceIndex; // 0x6000fe3c
-    extern s32 RendererDeviceState; // 0x6000fe40
+    extern s32 RendererDeviceIndex;         // 0x6000fe3c
+    extern s32 RendererDeviceState;         // 0x6000fe40
 
-    extern u32 RendererFogColor; // 0x6000fe50
+    extern u32 RendererFogColor;            // 0x6000fe50
 
-    extern f32 RendererDepthBias; // 0x6000fe58
+    extern f32 RendererDepthBias;           // 0x6000fe58
 
-    extern s32 RendererDeviceType; // 0x6000fe68
+    extern s32 RendererDeviceType;          // 0x6000fe68
 
-    extern u32 MaximumRendererVertexCount; // 0x6000fea4
+    extern u32 MaximumRendererVertexCount;  // 0x6000fea4
 
-    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT]; // 0x6000fd88
+    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT];    // 0x6000fd88
 
-    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT]; // 0x6000fdb4 // TODO
+    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT];                               // 0x6000fdb4 // TODO
 
-    extern u32 UnknownFormatValues[MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT]; // 0x6000fee4
+    extern u32 PixelFormatByteCount[MAX_USABLE_TEXTURE_FORMAT_COUNT];           // 0x6000fee4
 
-    extern u8 RendererFogAlphas[MAX_FOG_ALPHA_COUNT]; // 0x60011760
+    extern u8 RendererFogAlphas[MAX_FOG_ALPHA_COUNT];                           // 0x60011760
 
-    extern Renderer::RendererTexture* CurrentRendererTexture; // 0x60011870
+    extern Renderer::RendererTexture* CurrentRendererTexture;                   // 0x60011870
 
-    extern RendererModule::RendererModuleDescriptor ModuleDescriptor; // 0x60011010
+    extern RendererModule::RendererModuleDescriptor ModuleDescriptor;           // 0x60011010
     extern RendererModule::RendererModuleDescriptorDeviceCapabilities ModuleDescriptorDeviceCapabilities[MAX_DEVICE_CAPABILITIES_COUNT]; // 0x60011090
 }
