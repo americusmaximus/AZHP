@@ -58,6 +58,8 @@ The original game had no DirectX 6 renderer, thus the one you see here is a rend
 #### DirectX 7
 The original game had no DirectX 7 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 7 A` renderer details for additional information.
 
+![AutoZone DirectX 7 Renderer](./Extras/DirectX7M.png)
+
 #### Software Renderer
 The original game was shipped with the software renderer on top of basic DirectDraw 2D graphics capabilities. The software rendering is the default renderer which is selected during the installation of the game from the CD, although the installer offers graphics capabilities test in order to select hardware-accelerated renderers.
 

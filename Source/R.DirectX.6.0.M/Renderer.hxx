@@ -80,7 +80,7 @@ namespace Renderer
         u32 Height;
         u32 Bytes;
         s32 FormatIndex;
-        s32 Format;
+        u32 Format;
         u32 Options;
         u32 MipMapCount;
         RendererTexture* Previous;

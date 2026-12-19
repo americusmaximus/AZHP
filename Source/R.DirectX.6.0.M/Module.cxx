@@ -1167,7 +1167,7 @@ namespace RendererModule
         tex->Is16Bit = (format == RENDERER_PIXEL_FORMAT_R5G5B5 || format == RENDERER_PIXEL_FORMAT_R4G4B4);
 
 #ifdef SUPPORT_PALETTE_TEXTURES
-        if (options != 0)
+        if (options != RENDERER_TEXTURE_OPTIONS_NONE)
         {
             tex->IsPalette = TRUE;
 

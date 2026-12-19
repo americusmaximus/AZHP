@@ -65,7 +65,6 @@ SOFTWARE.
 #define MAX_TEXTURE_STATE_STATE_COUNT 120
 #define MAX_UNKNOWN_COUNT (MAX_ACTIVE_UNKNOWN_COUNT + 2)
 #define MAX_USABLE_TEXTURE_FORMAT_COUNT (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
-#define MAX_USABLE_TEXTURE_FORMAT_INDEX_COUNT 32
 #define MAX_VERTEX_COUNT 32768
 #define MAX_WINDOW_COUNT 65536
 #define MIN_DEVICE_AVAIABLE_VIDEO_MEMORY (16 * 1024 * 1024) /* ORIGINAL: 0x200000 (2 MB) */
@@ -100,12 +99,12 @@ namespace Renderer
         s32 Unk00; // TODO
         u32 Width;
         u32 Height;
-        s32 FormatIndexValue; // TODO
+        u32 Format;
         u32 Options;
         s32 MipMapCount;
         u32 Stage;
         RendererTexture* Previous;
-        u32 UnknownFormatIndexValue; // TODO
+        u32 Bytes;
         s32 FormatIndex; // TODO
         u32 MemoryType;
         BOOL Is16Bit;
@@ -114,6 +113,13 @@ namespace Renderer
         IDirectDrawPalette* Palette;
         DDSURFACEDESC2 Descriptor;
         u32 Colors;
+
+#ifdef SUPPORT_PALETTE_TEXTURES
+        BOOL IsPalette;
+        PALETTEENTRY PaletteEntries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
+        u8* PalettePixels;
+        u16* Pixels;
+#endif
     };
 }
 
@@ -421,16 +427,16 @@ namespace RendererModule
 
             struct
             {
-                u32 Count; // 0x6005a840
+                u32 Count;      // 0x6005a840
 
-                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT]; // 0x60059440
-                s32 Indexes[MAX_USABLE_TEXTURE_FORMAT_INDEX_COUNT]; // 0x6005a860
+                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT];    // 0x60059440
+                s32 Indexes[MAX_USABLE_TEXTURE_FORMAT_COUNT];       // 0x6005a860
 
                 struct
                 {
-                    u32 Count; // 0x600186e8
+                    u32 Count;  // 0x600186e8
 
-                    u32 Formats[MAX_TEXTURE_DEPTH_FORMAT_COUNT]; // 0x6007b840
+                    u32 Formats[MAX_TEXTURE_DEPTH_FORMAT_COUNT];    // 0x6007b840
                 } Depth;
             } Formats;
         } Textures;

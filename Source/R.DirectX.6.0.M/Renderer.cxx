@@ -1318,15 +1318,20 @@ namespace RendererModule
             AcquireRendererDeviceTextureFormatIndex(0, 1, 5, 5, 5, FALSE);
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G6B5] =
             AcquireRendererDeviceTextureFormatIndex(0, 0, 5, 6, 5, FALSE);
-        State.Textures.Formats.Indexes[5] = AcquireRendererDeviceTextureFormatIndex(0, 0, 8, 8, 8, FALSE);
-        State.Textures.Formats.Indexes[6] = AcquireRendererDeviceTextureFormatIndex(0, 8, 8, 8, 8, FALSE);
-        State.Textures.Formats.Indexes[7] = AcquireRendererDeviceTextureFormatIndex(0, 4, 4, 4, 4, FALSE);
-        State.Textures.Formats.Indexes[12] = AcquireRendererDeviceTextureFormatIndex(0, 0, 0, 0, 0, TRUE);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R8G8B8] =
+            AcquireRendererDeviceTextureFormatIndex(0, 0, 8, 8, 8, FALSE);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_A8R8G8B8] =
+            AcquireRendererDeviceTextureFormatIndex(0, 8, 8, 8, 8, FALSE);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R4G4B4] =
+            AcquireRendererDeviceTextureFormatIndex(0, 4, 4, 4, 4, FALSE);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_DXT1] =
+            AcquireRendererDeviceTextureFormatIndex(0, 0, 0, 0, 0, TRUE);
 
 #ifdef SUPPORT_PALETTE_TEXTURES
-        if (State.Textures.Formats.Indexes[2] == INVALID_TEXTURE_FORMAT_INDEX)
+        if (State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P8] == INVALID_TEXTURE_FORMAT_INDEX)
         {
-            State.Textures.Formats.Indexes[2] = State.Textures.Formats.Indexes[3];
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P8] =
+                State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G5B5];
         }
 #endif
 
