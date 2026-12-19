@@ -3982,7 +3982,7 @@ namespace RendererModule
             RVX* c = (RVX*)((addr)vertexes + (addr)(RendererVertexSize * ic));
             RVX* d = (RVX*)((addr)vertexes + (addr)(RendererVertexSize * id));
 
-            if (State.Settings.Cull == RENDERER_CULL_MODE_NONE || ((u32)AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) != State.Settings.Cull) { RenderQuad(a, b, c, d); }
+            if (State.Settings.Cull == RENDERER_CULL_MODE_NONE || (AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) != State.Settings.Cull) { RenderQuad(a, b, c, d); }
         }
     }
 
@@ -4102,7 +4102,7 @@ namespace RendererModule
             RVX* b = (RVX*)((addr)vertexes + (addr)(RendererVertexSize * ib));
             RVX* c = (RVX*)((addr)vertexes + (addr)(RendererVertexSize * ic));
 
-            if (State.Settings.Cull == RENDERER_CULL_MODE_NONE || ((u32)AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) != State.Settings.Cull) { RenderTriangle(a, b, c); }
+            if (State.Settings.Cull == RENDERER_CULL_MODE_NONE || (AcquireNormal((f32x3*)a, (f32x3*)b, (f32x3*)c) & RENDERER_CULL_MODE_COUNTER_CLOCK_WISE) != State.Settings.Cull) { RenderTriangle(a, b, c); }
         }
     }
 
