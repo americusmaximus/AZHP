@@ -1038,31 +1038,46 @@ namespace RendererModule
         s32 count = INVALID_TEXTURE_FORMAT_COUNT;
         State.DX.Device->EnumTextureFormats(EnumerateRendererDeviceTextureFormats, &count);
 
-        State.Textures.Formats.Indexes[0] = INVALID_TEXTURE_FORMAT_INDEX;
-        State.Textures.Formats.Indexes[1] = AcquireRendererDeviceTextureFormatIndex(4, 0, 0, 0, 0);
-        State.Textures.Formats.Indexes[2] = AcquireRendererDeviceTextureFormatIndex(8, 0, 0, 0, 0);
-        State.Textures.Formats.Indexes[3] = AcquireRendererDeviceTextureFormatIndex(0, 1, 5, 5, 5);
-        State.Textures.Formats.Indexes[4] = AcquireRendererDeviceTextureFormatIndex(0, 0, 5, 6, 5);
-        State.Textures.Formats.Indexes[5] = AcquireRendererDeviceTextureFormatIndex(0, 0, 8, 8, 8);
-        State.Textures.Formats.Indexes[6] = AcquireRendererDeviceTextureFormatIndex(0, 8, 8, 8, 8);
-        State.Textures.Formats.Indexes[7] = AcquireRendererDeviceTextureFormatIndex(0, 4, 4, 4, 4);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_NONE] = INVALID_TEXTURE_FORMAT_INDEX;
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P4] =
+            AcquireRendererDeviceTextureFormatIndex(4, 0, 0, 0, 0);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P8] =
+            AcquireRendererDeviceTextureFormatIndex(8, 0, 0, 0, 0);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G5B5] =
+            AcquireRendererDeviceTextureFormatIndex(0, 1, 5, 5, 5);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G6B5] =
+            AcquireRendererDeviceTextureFormatIndex(0, 0, 5, 6, 5);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R8G8B8] =
+            AcquireRendererDeviceTextureFormatIndex(0, 0, 8, 8, 8);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_A8R8G8B8] =
+            AcquireRendererDeviceTextureFormatIndex(0, 8, 8, 8, 8);
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R4G4B4] =
+            AcquireRendererDeviceTextureFormatIndex(0, 4, 4, 4, 4);
 
-        RendererTextureFormatStates[0] = 0; // TODO
-        RendererTextureFormatStates[1] = State.Textures.Formats.Indexes[1] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[2] = State.Textures.Formats.Indexes[2] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[4] = State.Textures.Formats.Indexes[4] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[5] = State.Textures.Formats.Indexes[5] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[6] = State.Textures.Formats.Indexes[6] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[7] = State.Textures.Formats.Indexes[7] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_NONE] = 0; // TODO
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P4] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P4] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P8] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P8] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R5G6B5] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G6B5] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R8G8B8] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R8G8B8] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_A8R8G8B8] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_A8R8G8B8] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R4G4B4] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R4G4B4] != INVALID_TEXTURE_FORMAT_INDEX;
 
-        if (State.Textures.Formats.Indexes[3] == INVALID_TEXTURE_FORMAT_INDEX)
+        if (State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G5B5] == INVALID_TEXTURE_FORMAT_INDEX)
         {
-            State.Textures.Formats.Indexes[3] = AcquireRendererDeviceTextureFormatIndex(0, 0, 5, 5, 5);
-            RendererTextureFormatStates[3] = (State.Textures.Formats.Indexes[3] != INVALID_TEXTURE_FORMAT_INDEX) ? 5 : 0; // TODO
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G5B5] =
+                AcquireRendererDeviceTextureFormatIndex(0, 0, 5, 5, 5);
+            RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R5G5B5] =
+                (State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_R5G5B5] != INVALID_TEXTURE_FORMAT_INDEX) ? 5 : 0; // TODO
         }
         else
         {
-            RendererTextureFormatStates[3] = 1; // TODO
+            RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R5G5B5] = 1; // TODO
         }
     }
 
