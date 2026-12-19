@@ -3432,7 +3432,7 @@ namespace RendererModule
             tex->Descriptor.dwFlags = DDSD_LPSURFACE;
             tex->Descriptor.lpSurface =
                 (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
-                ? (void*)((addr)pixels + (addr)8) : (void*)pixels;
+                ? (void*)((addr)pixels + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : (void*)pixels;
 
             if (tex->Surface->SetSurfaceDesc(&tex->Descriptor, 0) != DD_OK) { return FALSE; }
 
@@ -3487,7 +3487,8 @@ namespace RendererModule
         desc.dwSize = sizeof(DDSURFACEDESC2);
 
         u32 offset = (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
-            || tex->Format == RENDERER_PIXEL_FORMAT_DXT3) ? 8 : 0; // TODO
+            || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+            ? RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET : 0;
 
         void* allocated = NULL;
         u32* data = NULL;
@@ -3657,7 +3658,7 @@ namespace RendererModule
             tex->Descriptor.dwFlags = DDSD_LPSURFACE;
             tex->Descriptor.lpSurface =
                 (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
-                ? (void*)((addr)pixels + (addr)8) : (void*)pixels;
+                ? (void*)((addr)pixels + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : (void*)pixels;
 
             if (tex->Descriptor.lPitch != stride)
             {
@@ -3668,7 +3669,7 @@ namespace RendererModule
 
                 tex->Descriptor.lpSurface = (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
                     || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
-                    ? (void*)((addr)allocated + (addr)8) : allocated;
+                    ? (void*)((addr)allocated + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : allocated;
 
                 for (u32 xx = 0; xx < height; xx++)
                 {
