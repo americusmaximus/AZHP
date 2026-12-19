@@ -2553,13 +2553,13 @@ namespace RendererModule
 
     // 0x60008e70
     // a.k.a. THRASH_talloc
-    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const BOOL palette, const u32 state)
+    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32 state)
     {
         if (State.DX.Active.Instance != NULL)
         {
             if (State.DX.Active.Instance->TestCooperativeLevel() == DD_OK)
             {
-                return AllocateRendererTexture(width, height, format, palette, state, FALSE);
+                return AllocateRendererTexture(width, height, format, options, state, FALSE);
             }
         }
 

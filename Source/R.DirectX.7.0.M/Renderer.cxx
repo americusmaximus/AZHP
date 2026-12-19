@@ -2702,7 +2702,7 @@ namespace RendererModule
     }
 
     // 0x60009080
-    RendererTexture* AllocateRendererTexture(const u32 width, const u32 height, const u32 format, const BOOL palette, const u32 state, const BOOL destination)
+    RendererTexture* AllocateRendererTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32 state, const BOOL destination)
     {
         if (State.DX.Active.Instance == NULL) { return NULL; }
         if (State.Textures.Illegal) { return NULL; }
@@ -2720,7 +2720,7 @@ namespace RendererModule
 
         tex->Is16Bit = (format == RENDERER_PIXEL_FORMAT_R5G5B5 || format == RENDERER_PIXEL_FORMAT_R4G4B4);
 
-        tex->IsPalette = palette;
+        tex->Options = options;
         tex->MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
 
         tex->Surface = NULL;
@@ -3298,7 +3298,7 @@ namespace RendererModule
             if (tex->Texture->Blt(NULL, tex->Surface, NULL, DDBLT_WAIT, NULL) != DD_OK) { return FALSE; }
         }
 
-        if (palette != NULL && tex->IsPalette)
+        if (palette != NULL && tex->Options != RENDERER_TEXTURE_OPTIONS_NONE)
         {
             PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
 
@@ -3478,7 +3478,7 @@ namespace RendererModule
             if (tex->Texture->Blt(&source, tex->Surface, &destination, DDBLT_WAIT, NULL) != DD_OK) { return FALSE; }
         }
 
-        if (palette != NULL && tex->IsPalette)
+        if (palette != NULL && tex->Options != RENDERER_TEXTURE_OPTIONS_NONE)
         {
             PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
 

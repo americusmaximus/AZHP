@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 - 2025 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -78,10 +78,10 @@ namespace Renderer
     {
         u32 Width;
         u32 Height;
-        u32 UnknownFormatIndexValue; // TODO
-        s32 FormatIndex; // TODO
-        s32 FormatIndexValue; // TODO
-        BOOL IsPalette;
+        u32 Bytes;
+        s32 FormatIndex;
+        s32 Format;
+        u32 Options;
         u32 MipMapCount;
         RendererTexture* Previous;
         u32 MemoryType;
@@ -93,6 +93,13 @@ namespace Renderer
         IDirectDrawPalette* Palette;
         DDSURFACEDESC2 Descriptor;
         u32 Colors;
+
+#ifdef SUPPORT_PALETTE_TEXTURES
+        BOOL IsPalette;
+        PALETTEENTRY PaletteEntries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
+        u8* PalettePixels;
+        u16* Pixels;
+#endif
     };
 }
 

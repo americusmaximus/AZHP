@@ -1149,7 +1149,7 @@ namespace RendererModule
 
     // 0x60004130
     // a.k.a. THRASH_talloc
-    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const BOOL palette, const u32)
+    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32)
     {
         if (State.Textures.Illegal) { return NULL; }
 
@@ -1158,15 +1158,53 @@ namespace RendererModule
         tex->Width = width;
         tex->Height = height;
 
-        tex->UnknownFormatIndexValue = UnknownFormatValues[format];
+        tex->Bytes = PixelFormatByteCount[format];
         tex->FormatIndex = State.Textures.Formats.Indexes[format];
-        tex->FormatIndexValue = format;
+        tex->Format = format;
 
         tex->MipMapCount = 1;
 
         tex->Is16Bit = (format == RENDERER_PIXEL_FORMAT_R5G5B5 || format == RENDERER_PIXEL_FORMAT_R4G4B4);
 
-        tex->IsPalette = palette;
+#ifdef SUPPORT_PALETTE_TEXTURES
+        if (options != 0)
+        {
+            tex->IsPalette = TRUE;
+
+            const u32 length = tex->Width * tex->Height;
+
+            tex->PalettePixels = (u8*)malloc(length);
+            if (tex->PalettePixels == NULL)
+            {
+                ReleaseRendererTexture(tex);
+                return NULL;
+            }
+
+            tex->Pixels = (u16*)malloc(length * sizeof(u16));
+
+            if (tex->Pixels == NULL)
+            {
+                ReleaseRendererTexture(tex);
+                return NULL;
+            }
+
+            ZeroMemory(tex->PalettePixels, length);
+            ZeroMemory(tex->Pixels, length * sizeof(u16));
+
+            tex->Options = RENDERER_TEXTURE_OPTIONS_NONE;
+        }
+        else
+        {
+            tex->IsPalette = FALSE;
+            tex->Pixels = NULL;
+            tex->PalettePixels = NULL;
+        }
+        
+        ZeroMemory(tex->PaletteEntries, MAX_TEXTURE_PALETTE_COLOR_COUNT * sizeof(PALETTEENTRY));
+#else
+        tex->Options = options;
+#endif
+
         tex->MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
 
         tex->Surface1 = NULL;

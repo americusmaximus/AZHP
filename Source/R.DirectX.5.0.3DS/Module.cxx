@@ -688,7 +688,7 @@ namespace RendererModule
 
     // 0x60002dd0
     // a.k.a. THRASH_talloc
-    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const BOOL palette, const u32 state)
+    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32 state)
     {
         if (State.Textures.Formats.Indexes[format] < 0)
         {
@@ -717,7 +717,7 @@ namespace RendererModule
         tex->Surface2 = NULL;
         tex->Texture2 = NULL;
         tex->Palette = NULL;
-        tex->IsPalette = palette;
+        tex->Options = options;
         tex->Colors = 0;
 
         if (InitializeRendererTextureDetails(tex))

@@ -62,7 +62,7 @@ namespace Renderer
         u32 UnknownFormatIndexValue;    // 0x08 // TODO
         s32 FormatIndex;                // 0x0C // TODO
         s32 FormatIndexValue;           // 0x10 // TODO
-        BOOL IsPalette;                 // 0x14
+        u32 Options;                    // 0x14
         D3DTEXTUREHANDLE Handle;        // 0x18
         RendererTexture* Previous;      // 0x1C
         u32 MemoryType;                 // 0x20

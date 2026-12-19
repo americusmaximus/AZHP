@@ -39,9 +39,11 @@ One more thing regarding the callbacks, some are required to be called during th
 ### Renderer Modules
 The renderer modules were implemented with minor changes, such as omission of write-only variables, making calls to functions when result is not used, as well as addition of configuration file and reading values from it, which is useful in a few cases.
 
+The majority of the game textures - the environmental textures - are 8-bit palette textures, which aren't supported by the modern software I have, therefore I added conversion of palette-based textures to regular ARBG textures.
+
 #### DirectX 5
 The original game shipped with two DirectX 5 renderers with slightly different design and capabilities. I added all of them as well as the patched version from the modern patch for completeness.
-I had to make some changes in the code so that, on my environment, a failure to create 24-bit depth surface leads to an attempt to create 16-bit surface. This change prevents the crash of the game. My test environment doesn't support 8-bit palletized textures, thus I am unable to validate the renderer.
+I had to make some changes in the code so that, on my environment, a failure to create 24-bit depth surface leads to an attempt to create 16-bit surface. This change prevents the crash of the game.
 Having said all this, it is great that other renderers are available and do work. Here is the outline of DirectX 5 renderers:
 
 1. `DirectX 5 3DS` is a renderer based on the original unversioned file `d3da.dll` that came with the original game in 1998 and was located in `3dSetup` folder. Even though it was capable to render the game it was not intended to do so.
@@ -50,6 +52,8 @@ Having said all this, it is great that other renderers are available and do work
 
 #### DirectX 6
 The original game had no DirectX 6 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 1999.01.15.1121 (6553.1.21.4385) that came with Need For Speed: High Stakes in 1999. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 6 3DS` renderer details for additional information.
+
+![AutoZone DirectX 6 Renderer](./Extras/DirectX6M.png)
 
 #### DirectX 7
 The original game had no DirectX 7 renderer, thus the one you see here is a renderer from the modern patch, which in its turn is based on file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 7 A` renderer details for additional information.
@@ -81,6 +85,7 @@ The re-implementation renderers contain various fixes for the correctness of tri
 1. This is not a complete game. Please purchase software you like!
 2. The source code in this repository is mostly produced by reverse engineering the original binaries. There are a couple of exceptions for reverse engineering under DMCA -- documentation, interoperability, fair use. See goals section for the interoperability and fair use cases. The documentation is needed to support those. Also please see an article about [software preservation](https://en.wikipedia.org/wiki/Digital_preservation).
 3. Need For Speed, Need For Speed: High Stakes, DirectX, OpenGL, Vulkan, and others are trademarks of their respective owners.
+
 
 
 

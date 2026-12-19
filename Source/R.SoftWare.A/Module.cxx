@@ -760,7 +760,7 @@ namespace RendererModule
 
     // 0x60003c50
     // a.k.a. THRASH_talloc
-    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const BOOL palette, const u32 state)
+    DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32 state)
     {
         RendererTexture* texture = (RendererTexture*)malloc(sizeof(RendererTexture));
 
@@ -861,7 +861,7 @@ namespace RendererModule
             {
                 if (RendererSetPaletteTexturePixels(tex, pixels))
                 {
-                    tex->Format2 = RENDERER_PIXEL_FORMAT_1;
+                    tex->Format2 = RENDERER_PIXEL_FORMAT_P4;
                 }
             }
 

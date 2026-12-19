@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 - 2025 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1721,21 +1721,22 @@ namespace RendererModule
             tex->Texture2->GetHandle(State.DX.Device, &tex->Handle);
         }
 
-        if (palette == NULL || !tex->IsPalette) { return TRUE; }
-
-        PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
-
-        for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
+        if (palette != NULL && tex->Options != RENDERER_TEXTURE_OPTIONS_NONE)
         {
-            entries[x].peRed = (u8)RGBA_GETRED(palette[x]);
-            entries[x].peGreen = (u8)RGBA_GETGREEN(palette[x]);
-            entries[x].peBlue = (u8)RGBA_GETBLUE(palette[x]);
-            entries[x].peFlags = 0;
+            PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
+
+            for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
+            {
+                entries[x].peRed = (u8)RGBA_GETRED(palette[x]);
+                entries[x].peGreen = (u8)RGBA_GETGREEN(palette[x]);
+                entries[x].peBlue = (u8)RGBA_GETBLUE(palette[x]);
+                entries[x].peFlags = 0;
+            }
+
+            if (tex->Palette->SetEntries(0, 0, tex->Colors, entries) != DD_OK) { return FALSE; }
+
+            if (tex->Texture2->PaletteChanged(0, tex->Colors) != DD_OK) { return FALSE; }
         }
-
-        if (tex->Palette->SetEntries(0, 0, tex->Colors, entries) != DD_OK) { return FALSE; }
-
-        if (tex->Texture2->PaletteChanged(0, tex->Colors) != DD_OK) { return FALSE; }
 
         return TRUE;
     }
