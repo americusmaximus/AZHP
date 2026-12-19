@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -39,7 +39,7 @@ namespace Settings
             RENDERER_MODULE_SETTINGS_ACCELERATE_GRAPHICS_PROPERTY_NAME, FALSE, RENDERER_MODULE_SETTINGS_FILE_NAME);
         SettingsState.FlatShading = GetPrivateProfileIntA(RENDERER_MODULE_SETTINGS_SECTION_DX6_NAME,
             RENDERER_MODULE_SETTINGS_FLAT_SHADING_PROPERTY_NAME, TRUE, RENDERER_MODULE_SETTINGS_FILE_NAME);
-        SettingsState.VertexOffset = GetPrivateProfileIntA(RENDERER_MODULE_SETTINGS_SECTION_DX7_NAME,
+        SettingsState.VertexOffset = GetPrivateProfileIntA(RENDERER_MODULE_SETTINGS_SECTION_DX6_NAME,
             RENDERER_MODULE_SETTINGS_VERTEX_OFFSET_PROPERTY_NAME, TRUE, RENDERER_MODULE_SETTINGS_FILE_NAME);
     }
 }

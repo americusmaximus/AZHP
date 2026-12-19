@@ -40,9 +40,9 @@ namespace RendererModule
     // a.k.a. THRASH_about
     DLLAPI RendererModuleDescriptor* STDCALLAPI AcquireDescriptor(void)
     {
+        ModuleDescriptor.Version = RendererVersion;
         ModuleDescriptor.Signature = RENDERER_MODULE_SIGNATURE_D3D7;
         ModuleDescriptor.Size = sizeof(RendererModuleDescriptor2);
-        ModuleDescriptor.Version = RendererVersion;
 
         if (State.Device.Capabilities.MinTextureWidth == 0)
         {
@@ -72,12 +72,13 @@ namespace RendererModule
             ModuleDescriptor.MaximumTextureHeight = State.Device.Capabilities.MaxTextureHeight;
             ModuleDescriptor.MultipleTextureWidth = State.Device.Capabilities.MultipleTextureWidth;
             ModuleDescriptor.MultipleTextureHeight = State.Device.Capabilities.MultipleTextureHeight;
-            ModuleDescriptor.MaximumSimultaneousTextures = State.Device.Capabilities.MaximumSimultaneousTextures;
 
             ModuleDescriptor.Caps = RENDERER_MODULE_CAPS_WINDOWED | ((State.DX.Active.IsSoft & 1) << 4)
                 | (State.Device.Capabilities.IsPowerOfTwoTexturesHeight & 1) << 3
                 | (State.Device.Capabilities.IsPowerOfTwoTexturesWidth & 1) << 2
                 | (State.Device.Capabilities.IsSquareOnlyTextures & 1) << 1 | RENDERER_MODULE_CAPS_LINE_WIDTH;
+
+            ModuleDescriptor.MaximumSimultaneousTextures = State.Device.Capabilities.MaximumSimultaneousTextures;
         }
 
         ModuleDescriptor.ClipAlign = 0;
