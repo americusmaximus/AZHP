@@ -1560,7 +1560,7 @@ namespace RendererModule
 
         for (u32 x = 0; x < count; x++)
         {
-            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].XYZ.Z * 255.0f)]) << 24;
+            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].RHW * 255.0f)]) << 24;
         }
 
         return State.DX.Device->DrawPrimitive(D3DPT_LINESTRIP, D3DVT_TLVERTEX,
@@ -1592,7 +1592,7 @@ namespace RendererModule
 
             CopyMemory(vertex, a, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->RHW * 255.0f)]) << 24;
         }
 
         // B
@@ -1601,7 +1601,7 @@ namespace RendererModule
 
             CopyMemory(vertex, b, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->RHW * 255.0f)]) << 24;
         }
 
         // C
@@ -1610,7 +1610,7 @@ namespace RendererModule
 
             CopyMemory(vertex, c, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->RHW * 255.0f)]) << 24;
         }
 
         // D
@@ -1619,7 +1619,7 @@ namespace RendererModule
 
             CopyMemory(vertex, d, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(d->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(d->RHW * 255.0f)]) << 24;
         }
 
         State.Data.Indexes.Indexes[State.Data.Indexes.Count + 0] = State.Data.Vertexes.Count + 0;
@@ -1660,7 +1660,7 @@ namespace RendererModule
 
             CopyMemory(vertex, a, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->RHW * 255.0f)]) << 24;
         }
 
         // B
@@ -1669,7 +1669,7 @@ namespace RendererModule
 
             CopyMemory(vertex, b, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->RHW * 255.0f)]) << 24;
         }
 
         // C
@@ -1678,7 +1678,7 @@ namespace RendererModule
 
             CopyMemory(vertex, c, sizeof(RTLVX));
 
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->XYZ.Z * 255.0f)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->RHW * 255.0f)]) << 24;
         }
 
         State.Data.Indexes.Count = State.Data.Indexes.Count + 3;

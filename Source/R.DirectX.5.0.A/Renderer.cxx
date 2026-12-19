@@ -1792,7 +1792,7 @@ namespace RendererModule
 
         for (u32 x = 0; x < count; x++)
         {
-            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].XYZ.Z * 255.0f)]) << 24;
+            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].RHW * 255.0f)]) << 24;
 
             vertexes[x].XYZ.Z = RendererDepthBias + vertexes[x].XYZ.Z;
         }
@@ -1833,7 +1833,7 @@ namespace RendererModule
             vertex->RHW = a->RHW;
 
             vertex->Color = a->Color;
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->XYZ.Z * 255.0)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(a->RHW * 255.0)]) << 24;
 
             vertex->UV.X = a->UV.X;
             vertex->UV.Y = a->UV.Y;
@@ -1850,7 +1850,7 @@ namespace RendererModule
             vertex->RHW = b->RHW;
 
             vertex->Color = b->Color;
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->XYZ.Z * 255.0)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(b->RHW * 255.0)]) << 24;
 
             vertex->UV.X = b->UV.X;
             vertex->UV.Y = b->UV.Y;
@@ -1867,7 +1867,7 @@ namespace RendererModule
             vertex->RHW = c->RHW;
 
             vertex->Color = c->Color;
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->XYZ.Z * 255.0)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(c->RHW * 255.0)]) << 24;
 
             vertex->UV.X = c->UV.X;
             vertex->UV.Y = c->UV.Y;
@@ -1884,7 +1884,7 @@ namespace RendererModule
             vertex->RHW = d->RHW;
 
             vertex->Color = d->Color;
-            vertex->Specular = ((u32)RendererFogAlphas[(u32)(d->XYZ.Z * 255.0)]) << 24;
+            vertex->Specular = ((u32)RendererFogAlphas[(u32)(d->RHW * 255.0)]) << 24;
 
             vertex->UV.X = d->UV.X;
             vertex->UV.Y = d->UV.Y;
@@ -2028,7 +2028,7 @@ namespace RendererModule
 
         for (u32 x = 0; x < count; x++)
         {
-            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].XYZ.Z * 255.0f)]) << 24;
+            vertexes[x].Specular = ((u32)RendererFogAlphas[(u32)(vertexes[x].RHW * 255.0f)]) << 24;
 
             vertexes[x].XYZ.Z = RendererDepthBias + vertexes[x].XYZ.Z;
         }

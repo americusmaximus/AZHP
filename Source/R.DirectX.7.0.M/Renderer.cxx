@@ -3733,7 +3733,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3753,7 +3753,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3795,7 +3795,7 @@ namespace RendererModule
 
                     if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                     {
-                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                     }
 
                     vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3819,7 +3819,7 @@ namespace RendererModule
 
                     if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                     {
-                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                     }
 
                     vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3849,7 +3849,7 @@ namespace RendererModule
 
             if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
             {
-                vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
             }
 
             vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3882,7 +3882,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3902,7 +3902,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3922,7 +3922,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -3942,7 +3942,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4007,7 +4007,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4027,7 +4027,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4047,7 +4047,7 @@ namespace RendererModule
 
                 if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                 {
-                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                    vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                 }
 
                 vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4131,7 +4131,7 @@ namespace RendererModule
 
                     if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                     {
-                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                     }
 
                     vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4153,7 +4153,7 @@ namespace RendererModule
 
                     if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                     {
-                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                     }
 
                     vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
@@ -4175,7 +4175,7 @@ namespace RendererModule
 
                     if (State.Settings.IsFogActive && State.Settings.FogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
                     {
-                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->XYZ.Z * 255.0f)]) << 24;
+                        vertex->Specular = ((u32)RendererFogAlphas[(u32)(vertex->RHW * 255.0f)]) << 24;
                     }
 
                     vertex->XYZ.Z = RendererDepthBias + vertex->XYZ.Z;
