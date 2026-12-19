@@ -42,14 +42,13 @@ SOFTWARE.
 #define MAX_DEVICE_NAME_LENGTH 32
 #define MAX_INPUT_FOG_ALPHA_COUNT 64
 #define MAX_LARGE_INDEX_COUNT 8096
-#define MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT 12
 #define MAX_OUTPUT_FOG_ALPHA_COUNT 256
 #define MAX_OUTPUT_FOG_ALPHA_VALUE 255
 #define MAX_SMALL_INDEX_COUNT 104
 #define MAX_TEXTURE_FORMAT_COUNT 128 /* ORIGINAL: 12 */
 #define MAX_TEXTURE_PALETTE_COLOR_COUNT 256
 #define MAX_UNKNOWN_COUNT (MAX_ACTIVE_UNKNOWN_COUNT + 2)
-#define MAX_USABLE_TEXTURE_FORMAT_COUNT (MAX_ACTIVE_USABLE_TEXTURE_FORMAT_COUNT + 2)
+#define MAX_USABLE_TEXTURE_FORMAT_COUNT 12
 #define MAX_VERTEX_COUNT 253
 #define MIN_DEVICE_AVAIABLE_VIDEO_MEMORY (16 * 1024 * 1024) /* ORIGINAL: 0x200000 (2 MB) */
 
@@ -59,9 +58,9 @@ namespace Renderer
     {
         u32 Width;                      // 0x00
         u32 Height;                     // 0x04
-        u32 UnknownFormatIndexValue;    // 0x08 // TODO
-        s32 FormatIndex;                // 0x0C // TODO
-        s32 FormatIndexValue;           // 0x10 // TODO
+        u32 Bytes;                      // 0x08
+        s32 FormatIndex;                // 0x0C
+        u32 Format;                     // 0x10
         u32 Options;                    // 0x14
         D3DTEXTUREHANDLE Handle;        // 0x18
         RendererTexture* Previous;      // 0x1C
@@ -220,14 +219,14 @@ namespace RendererModule
         struct
         {
             Renderer::RendererTexture* Current; // 0x60010f18
-            BOOL Illegal; // 0x60010f1c
+            BOOL Illegal;   // 0x60010f1c
 
             struct
             {
                 u32 Count; // 0x60010f94
 
-                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT]; // 0x60018ae8
-                s32 Indexes[MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT]; // 0x60019118
+                TextureFormat Formats[MAX_TEXTURE_FORMAT_COUNT];    // 0x60018ae8
+                s32 Indexes[MAX_USABLE_TEXTURE_FORMAT_COUNT];       // 0x60019118
             } Formats;
         } Textures;
 

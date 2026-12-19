@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 - 2024 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -29,26 +29,26 @@ SOFTWARE.
 
 namespace RendererModuleValues
 {
-    extern s32 RendererDeviceIndex; // 0x60010ef4
+    extern s32 RendererDeviceIndex;     // 0x60010ef4
 
-    extern u32 RendererFogColor; // 0x60010f08
-    extern f32 RendererFogDensity; // 0x60010f0c
-    extern f32 RendererDepthBias; // 0x60010f10
+    extern u32 RendererFogColor;        // 0x60010f08
+    extern f32 RendererFogDensity;      // 0x60010f0c
+    extern f32 RendererDepthBias;       // 0x60010f10
 
-    extern s32 RendererDeviceType; // 0x60010f20
+    extern s32 RendererDeviceType;      // 0x60010f20
 
-    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT]; // 0x60010e44
+    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT];    // 0x60010e44
 
-    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT]; // 0x60010e70 // TODO
+    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT];                               // 0x60010e70 // TODO
 
-    extern u32 UnknownFormatValues[MAX_OTHER_USABLE_TEXTURE_FORMAT_COUNT]; // 0x60010f98
+    extern u32 PixelFormatByteCount[MAX_USABLE_TEXTURE_FORMAT_COUNT];           // 0x60010f98
 
-    extern u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT]; // 0x600128b0
+    extern u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT];                    // 0x600128b0
 
-    extern Renderer::RendererTexture* CurrentRendererTexture; // 0x60012a00
+    extern Renderer::RendererTexture* CurrentRendererTexture;                   // 0x60012a00
 
-    extern u32 MaximumRendererVertexCount; // 0x60010f5c
+    extern u32 MaximumRendererVertexCount;                                      // 0x60010f5c
 
-    extern RendererModule::RendererModuleDescriptor ModuleDescriptor; // 0x60012010
+    extern RendererModule::RendererModuleDescriptor ModuleDescriptor;           // 0x60012010
     extern RendererModule::RendererModuleDescriptorDeviceCapabilities ModuleDescriptorDeviceCapabilities[MAX_DEVICE_CAPABILITIES_COUNT]; // 0x60019e00
 }
