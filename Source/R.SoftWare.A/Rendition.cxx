@@ -14588,9 +14588,10 @@ namespace RendererModule
 
             u8 tex = ((u8*)State.Textures.Selected.Pixels)[(m1 + m2) >> 15];
 
-            if (tex == 0xFF) { break; }
-
-            pixels[x] = *(u16*)((addr)State.Textures.Selected.Palette + RENDERER_PALETTE_READ_OFFSET + tex * sizeof(u32));
+            if (tex != 0xFF)
+            {
+                *pixels = *(u16*)((addr)State.Textures.Selected.Palette + RENDERER_PALETTE_READ_OFFSET + tex * sizeof(u32));
+            }
         }
     }
 
