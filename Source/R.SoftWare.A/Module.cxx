@@ -853,7 +853,7 @@ namespace RendererModule
     {
         tex->Format2 = tex->Format1;
 
-        switch (tex->Format1)
+        switch (tex->Format2)
         {
         case RENDERER_PIXEL_FORMAT_P8:
         {
@@ -885,12 +885,12 @@ namespace RendererModule
                 }
                 else
                 {
-                    if (RendererSetTexturePixelsA1R5G5B5(tex->Pixels, (u16*)pixels, tex->Size / sizeof(u16)))
-                    {
-                        tex->Format1 = RENDERER_PIXEL_FORMAT_R5G5B5;
+                    tex->Format2 =
+                        RendererSetTexturePixelsA1R5G5B5(tex->Pixels, (u16*)pixels, tex->Size / sizeof(u16))
+                        ? RENDERER_PIXEL_FORMAT_R5G5B5
+                        : RENDERER_PIXEL_FORMAT_R5G6B5;
 
-                        break;
-                    }
+                    break;
                 }
             }
             else if (tex->Format2 == RENDERER_PIXEL_FORMAT_R5G6B5)
@@ -902,15 +902,13 @@ namespace RendererModule
             }
             else
             {
-                if (RendererSetTexturePixelsR5G5B5(tex->Pixels, (u16*)pixels, tex->Size / sizeof(u16)))
-                {
-                    tex->Format1 = RENDERER_PIXEL_FORMAT_R5G5B5;
+                tex->Format2 =
+                    RendererSetTexturePixelsR5G5B5(tex->Pixels, (u16*)pixels, tex->Size / sizeof(u16))
+                    ? RENDERER_PIXEL_FORMAT_R5G5B5
+                    : RENDERER_PIXEL_FORMAT_R5G6B5;
 
-                    break;
-                }
+                break;
             }
-
-            tex->Format1 = RENDERER_PIXEL_FORMAT_R5G6B5;
 
             break;
         }
