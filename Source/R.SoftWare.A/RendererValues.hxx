@@ -29,9 +29,9 @@ SOFTWARE.
 
 namespace RendererModuleValues
 {
-    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT]; // 0x6003e004
+    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT];    // 0x6003e004
 
-    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT]; // 0x6003e030 // TODO
+    extern s32 UnknownArray06[MAX_UNKNOWN_COUNT];                               // 0x6003e030 // TODO
 
     extern s32 RendererDeviceIndex;         // 0x6003e094
 
