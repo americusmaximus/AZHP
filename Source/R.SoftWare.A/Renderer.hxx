@@ -284,7 +284,7 @@ namespace RendererModule
     };
 
     extern RendererModuleState State;
-    
+
     extern Renderer::DrawTriangleStructure DrawTriangleParams;  // 0x600413b4
 
     void Message(const char* format, ...);

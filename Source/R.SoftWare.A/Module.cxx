@@ -49,7 +49,7 @@ namespace RendererModule
         ModuleDescriptor.Caps = ModuleDescriptor.Caps
             | RENDERER_MODULE_CAPS_SOFTWARE | RENDERER_MODULE_CAPS_TEXTURE_HEIGHT_POW2
             | RENDERER_MODULE_CAPS_TEXTURE_WIDTH_POW2 | RENDERER_MODULE_CAPS_TEXTURE_SQUARE | RENDERER_MODULE_CAPS_LINE_WIDTH;
-        
+
         ModuleDescriptor.MinimumTextureHeight = 16;
         ModuleDescriptor.MaximumTextureHeight = 256;
         ModuleDescriptor.MultipleTextureHeight = 1;
@@ -64,7 +64,7 @@ namespace RendererModule
 
         ModuleDescriptor.UnknownValues = UnknownArray06;
         ModuleDescriptor.TextureFormatStates = RendererTextureFormatStates;
-        
+
         strcpy(ModuleDescriptor.Name, RENDERER_MODULE_NAME);
 
         ModuleDescriptor.SubType = 0;
