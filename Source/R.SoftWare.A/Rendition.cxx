@@ -11002,7 +11002,6 @@ namespace RendererModule
                 CALCULATE_WITH_206_158_430_208(u32 x0, (((f32)spanStartX - xShortLower) * tex_u + currentU));
                 CALCULATE_WITH_206_158_430_208(u32 y0, (((f32)spanStartX - xShortLower) * tex_v + currentV));
 
-
                 DrawHorizontalLineTextureBlendColorMask1Version1((u16*)ls, (u16*)le, x0, y0, State.Textures.U, State.Textures.V);
 
                 xShortLower += dxdyShortLower;
