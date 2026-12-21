@@ -53,14 +53,14 @@ Having said all this, it is great that other renderers are available and do work
 #### DirectX 6
 The original game had no DirectX 6 renderer, thus the one you see here is a renderer from the modern patch.
 
-1. `DirectX 6 M` is a renderer based is based on the original file `d3da.dll` version: 1999.01.15.1121 (6553.1.21.4385) that came with Need For Speed: High Stakes in 1999. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 6 3DS` renderer details for additional information.
+1. `DirectX 6 M` is a renderer based is based on the original file `d3da.dll` version: 1999.01.15.1121 (6553.1.21.4385) that came with Need For Speed: High Stakes in 1999. See [Need For Speed High Stakes](https://github.com/americusmaximus/AZHS) `DirectX 6 3DS` renderer details for additional information.
 
 ![AutoZone DirectX 6 Renderer](./Extras/DirectX6M.png)
 
 #### DirectX 7
 The original game had no DirectX 7 renderer, thus the one you see here is a renderer from the modern patch.
 
-1. `DirectX 7 M` is a renderer based is based on the original file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [AutoZone High Stakes](https://github.com/americusmaximus/AZHS) details for additional information.
+1. `DirectX 7 M` is a renderer based is based on the original file `d3da.dll` version: 2001.01.18.1651 (8193.1.24.5713) that came with Need For Speed: High Stakes in 2001 with the patch 4.50. See [Need For Speed High Stakes](https://github.com/americusmaximus/AZHS) details for additional information.
 
 ![AutoZone DirectX 7 Renderer](./Extras/DirectX7M.png)
 
@@ -75,8 +75,8 @@ The re-implementation renderers contain various fixes for the correctness of tri
 
 ## Similar Projects
 ### Successors
-1. [AutoZone High Stakes](https://github.com/americusmaximus/AZHS)
-2. [AutoZone Motor City Online](https://github.com/americusmaximus/AZMCO)
+1. [Need For Speed High Stakes](https://github.com/americusmaximus/AZHS)
+2. [Motor City Online](https://github.com/americusmaximus/AZMCO)
 
 ## Tools
 1. [Vivianne](https://github.com/TheXDS/Vivianne) - a tool for viewing car models from .viv files.
