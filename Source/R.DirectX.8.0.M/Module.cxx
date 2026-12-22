@@ -75,18 +75,42 @@ namespace RendererModule
     // a.k.a. THRASH_clearwindow
     DLLAPI u32 STDCALLAPI ClearGameWindow(void)
     {
-        // TODO NOT IMPLEMENTED
-
-        return RENDERER_MODULE_FAILURE;
+        return ClearRendererViewPort(State.ViewPort.X0,
+            State.ViewPort.Y0, State.ViewPort.X1, State.ViewPort.Y1, State.Window.IsWindow);
     }
 
     // 0x600013f0
     // a.k.a. THRASH_clip
     DLLAPI u32 STDCALLAPI ClipGameWindow(const s32 x0, const s32 y0, const s32 x1, const s32 y1)
     {
-        // TODO NOT IMPLEMENTED
+        State.ViewPort.X0 = x0;
+        State.ViewPort.Y0 = y0;
+        State.ViewPort.X1 = x1 - x0;
+        State.ViewPort.Y1 = y1 - y0;
 
-        return RENDERER_MODULE_FAILURE;
+        RenderPackets();
+        AttemptRenderPackets();
+
+        D3DVIEWPORT8 vp;
+        ZeroMemory(&vp, sizeof(D3DVIEWPORT8));
+
+        vp.X = x0;
+        vp.Y = y0;
+        vp.Width = x1 - x0;
+        vp.Height = y1 - y0;
+        vp.MinZ = 0.0f;
+        vp.MaxZ = 1.0f;
+
+        if (State.DX.Device->SetViewport(&vp) != D3D_OK)
+        {
+            BeginRendererScene();
+
+            return RENDERER_MODULE_FAILURE;
+        }
+
+        BeginRendererScene();
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60001630
@@ -163,7 +187,67 @@ namespace RendererModule
     // a.k.a. THRASH_drawquad
     DLLAPI void STDCALLAPI DrawQuad(RVX* a, RVX* b, RVX* c, RVX* d)
     {
-        // TODO NOT IMPLEMENTED
+        State.Data.Counters.Quads++;
+
+        if (AreRenderPacketsComplete(D3DPT_TRIANGLELIST, 6)) { RenderScene(); }
+
+        if (State.Data.Packets.Count == 0)
+        {
+            State.Data.Packets.Packets[0].Type = D3DPT_TRIANGLELIST;
+            State.Data.Packets.Packets[0].Count = 2;
+            State.Data.Packets.Packets[0].Size = 6;
+
+            State.Data.Packets.Count = 1;
+        }
+        else if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == D3DPT_TRIANGLELIST)
+        {
+            State.Data.Packets.Packets[State.Data.Packets.Count].Count += 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count].Size += 6;
+        }
+        else
+        {
+            State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_TRIANGLELIST;
+            State.Data.Packets.Packets[State.Data.Packets.Count].Count = 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count].Size = 6;
+
+            State.Data.Packets.Count++;
+        }
+
+        BYTE* lock = NULL;
+        State.Data.Vertexes.Buffer->Lock(State.Data.Vertexes.Count * RendererVertexSize,
+            RendererVertexSize * 6, &lock, D3DLOCK_NOOVERWRITE);
+
+        {
+            RTLVX* va = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 0));
+            RTLVX* vb = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 1));
+            RTLVX* vc = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 2));
+
+            CopyMemory(va, a, RendererVertexSize);
+            CopyMemory(vb, b, RendererVertexSize);
+            CopyMemory(vc, c, RendererVertexSize);
+
+            UpdateVertex(va);
+            UpdateVertex(vb);
+            UpdateVertex(vc);
+        }
+
+        {
+            RTLVX* va = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 3));
+            RTLVX* vc = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 4));
+            RTLVX* vd = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 5));
+
+            CopyMemory(va, a, RendererVertexSize);
+            CopyMemory(vc, c, RendererVertexSize);
+            CopyMemory(vc, d, RendererVertexSize);
+
+            UpdateVertex(va);
+            UpdateVertex(vc);
+            UpdateVertex(vd);
+        }
+
+        State.Data.Vertexes.Buffer->Unlock();
+
+        State.Data.Vertexes.Count += 6;
     }
 
     // 0x600029b0

@@ -26,11 +26,16 @@ SOFTWARE.
 
 namespace RendererModuleValues
 {
+    extern u32 RendererShadeMode;                                               // 0x6001c038
+    extern u32 RendererClearColor;                                              // 0x6001c03c
+
     extern BOOL RendererToggleState;                                            // 0x6001c040
 
     extern BOOL IsRendererInit;                                                 // 0x6001c07c
     extern u32 RendererVertexSize;                                              // 0x6001c080
     extern u32 RendererCurrentShader;                                           // 0x6001c084
+    extern f32 RendererClearDepth;                                              // 0x6001c088
+    extern u32 RendererFogState;                                                // 0x6001c08c
 
     extern u32 MaxRendererSimultaneousTextures;                                 // 0x6001c0ac
     extern u32 RendererVersion;                                                 // 0x6001c0b0

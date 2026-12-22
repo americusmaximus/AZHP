@@ -21,6 +21,7 @@ SOFTWARE.
 */
 
 #include "Graphics.Basic.hxx"
+#include "Mathematics.Basic.hxx"
 #include "Renderer.hxx"
 #include "RendererValues.hxx"
 
@@ -31,6 +32,8 @@ SOFTWARE.
 
 #define MAX_SETTINGS_BUFFER_LENGTH 80
 
+using namespace Mathematics;
+using namespace Renderer;
 using namespace RendererModuleValues;
 
 namespace RendererModule
@@ -99,6 +102,42 @@ namespace RendererModule
         return RENDERER_MODULE_SUCCESS;
     }
 
+    // 0x60001d00
+    u32 ClearRendererViewPort(const s32 x0, const s32 y0, const s32 x1, const s32 y1, const BOOL window)
+    {
+        DWORD options = (window == FALSE); // D3DCLEAR_TARGET
+
+        if (State.Device.Capabilities.IsDepthAvailable && State.DX.Surfaces.Bits != 0)
+        {
+            DWORD state = D3DZB_FALSE;
+
+            State.DX.Device->GetRenderState(D3DRS_ZENABLE, &state);
+
+            if (state != D3DZB_FALSE) { options = options | D3DCLEAR_ZBUFFER; }
+        }
+
+        if (State.Device.Capabilities.IsStencilBufferAvailable) { options = options | D3DCLEAR_STENCIL; }
+
+        D3DRECT rect;
+
+        if (x1 == 0)
+        {
+            rect.x1 = 0;
+            rect.y1 = 0;
+            rect.x2 = State.DX.Surfaces.Width;
+            rect.y2 = State.DX.Surfaces.Height;
+        }
+        else
+        {
+            rect.x1 = x0;
+            rect.x2 = x0 + x1;
+            rect.y1 = y0;
+            rect.y2 = y0 + y1;
+        }
+
+        return State.DX.Device->Clear(1, &rect, options, RendererClearColor, RendererClearDepth, 0) == D3D_OK;
+    }
+
     // 0x60001dd0
     void InitializeVertexBuffer(void)
     {
@@ -113,6 +152,53 @@ namespace RendererModule
             State.Data.Vertexes.Index = 0;
             State.Data.Vertexes.Count = 0;
         }
+    }
+
+    // 0x60001e10
+    BOOL AreRenderPacketsComplete(const D3DPRIMITIVETYPE type, const u32 count)
+    {
+        BOOL list = FALSE, result = FALSE;
+
+        if (State.Data.Packets.Count != 0)
+        {
+            if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == type)
+            {
+                switch (type)
+                {
+                case D3DPT_POINTLIST:
+                case D3DPT_LINELIST:
+                case D3DPT_TRIANGLELIST: { list = TRUE; break; }
+                case D3DPT_LINESTRIP:
+                case D3DPT_TRIANGLESTRIP:
+                case D3DPT_TRIANGLEFAN: { if (State.Data.Packets.Count + 1 >= MAX_RENDER_PACKET_COUNT) { result = TRUE; } break; }
+                }
+            }
+            else if (State.Data.Packets.Count + 1 >= MAX_RENDER_PACKET_COUNT) { result = TRUE; }
+        }
+
+        if (MAX_VERTEX_COUNT < State.Data.Vertexes.Count + count) { result = TRUE; }
+        if (MAX_VERTEX_COUNT < State.Data.Vertexes.Index + count) { return TRUE; }
+
+        if (!result)
+        {
+            u32 items = 0;
+
+            if (list) { items = State.Data.Packets.Packets[State.Data.Packets.Count].Count; }
+
+            switch (type)
+            {
+            case D3DPT_LINELIST: { items = items + count / 2; break; }
+            case D3DPT_LINESTRIP: { items = (items - 1) + count; break; }
+            case D3DPT_TRIANGLELIST: { items = items + (count / 3);  break; }
+            case D3DPT_POINTLIST: { items = items + count; break; }
+            case D3DPT_TRIANGLESTRIP:
+            case D3DPT_TRIANGLEFAN: { items = (items - 2) + count; break; }
+            }
+
+            if (State.Data.MaxPrimitiveCount < items) { return TRUE; }
+        }
+
+        return result;
     }
 
     // 0x60001f20
@@ -133,6 +219,32 @@ namespace RendererModule
         }
 
         State.Data.Packets.Count = 0;
+    }
+
+    // 0x60001fd0
+    void RenderScene(void)
+    {
+        RenderPackets();
+
+        State.Data.Packets.Count = 0;
+        State.Data.Vertexes.Index = 0;
+        State.Data.Vertexes.Count = 0;
+    }
+
+    // 0x60001ff0
+    void UpdateVertex(RTLVX* vertex)
+    {
+        vertex->XYZ.X = vertex->XYZ.X - 0.5f;
+        vertex->XYZ.Y = vertex->XYZ.Y - 0.5f;
+
+        if (RendererShadeMode == RENDERER_MODULE_SHADE_FLAT) { vertex->Color = GRAPCHICS_COLOR_WHITE; }
+
+        if (State.Settings.IsFogActive && RendererFogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
+        {
+            const s32 indx = (s32)roundf(((1.0f / vertex->RHW) / 65535.0f) * 255.0f);
+
+            vertex->Specular = RendererFogAlphas[Min(Max(0, indx), 255)] << 24;
+        }
     }
 
     // 0x60002200

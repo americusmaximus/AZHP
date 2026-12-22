@@ -28,11 +28,16 @@ using namespace RendererModule;
 
 namespace RendererModuleValues
 {
+    u32 RendererShadeMode = RENDERER_MODULE_SHADE_GOURAUD;
+    u32 RendererClearColor = GRAPCHICS_COLOR_WHITE;
+
     BOOL RendererToggleState = TRUE;
 
     BOOL IsRendererInit = TRUE;
     u32 RendererVertexSize = sizeof(RTLVX);
     u32 RendererCurrentShader = D3DFVF_TEX1 | D3DFVF_SPECULAR | D3DFVF_DIFFUSE | D3DFVF_XYZRHW;
+    f32 RendererClearDepth = CLEAR_DEPTH_VALUE;
+    u32 RendererFogState = RENDERER_MODULE_FOG_ACTIVE_LINEAR;
 
     u32 MaxRendererSimultaneousTextures = MIN_SIMULTANEOUS_TEXTURE_COUNT;
     u32 RendererVersion = RENDERER_MODULE_VERSION_115;

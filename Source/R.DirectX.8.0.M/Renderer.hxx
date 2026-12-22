@@ -25,6 +25,7 @@ SOFTWARE.
 #include "DirectX.hxx"
 #include "RendererModule.Export.hxx"
 
+#define CLEAR_DEPTH_VALUE                           (1.0f)
 #define DEFAULT_DEVICE_INDEX                        0
 #define ENVIRONMENT_SECTION_NAME                    "DX8"
 #define MAX_ACTIVE_SURFACE_COUNT                    8
@@ -41,6 +42,7 @@ SOFTWARE.
 #define MAX_RENDERER_SAVE_STATE_COUNT               120
 #define MAX_USABLE_TEXTURE_FORMAT_COUNT             34
 #define MAX_VERTEX_BUFFER_SIZE                      2621400
+#define MAX_VERTEX_COUNT                            65535
 #define MAX_WINDOW_COUNT                            256
 #define MIN_ACTUAL_DEVICE_CAPABILITIES_INDEX        2
 #define MIN_SIMULTANEOUS_TEXTURE_COUNT              1
@@ -264,6 +266,8 @@ namespace RendererModule
         {
             BOOL IsWindowMode;                              // 0x6001ed50
 
+            BOOL IsFogActive;                               // 0x6001edd0
+
             u32 Cull;                                       // 0x6001ef04
         } Settings;
 
@@ -284,6 +288,8 @@ namespace RendererModule
 
         struct
         {
+            BOOL IsWindow;                                  // 0x6001da84
+
             u32 Index;                                      // 0x6001da98
 
             u32 Count;                                      // 0x6001dab0
@@ -310,6 +316,7 @@ namespace RendererModule
     BOOL AcquireRendererDeviceDepthWindowFormat(u32* width, u32* height, u32* bits, D3DFORMAT* format);
     BOOL AcquireRendererDeviceScreenDepthFormat(u32* bits, D3DFORMAT* result);
     BOOL AcquireRendererDeviceScreenDepthFormatDetails(const u32 device, const D3DFORMAT adapter, const D3DFORMAT target, D3DFORMAT* result);
+    BOOL AreRenderPacketsComplete(const D3DPRIMITIVETYPE type, const u32 count);
     BOOL AttemptRenderPackets(void);
     BOOL BeginRendererScene(void);
     D3DFORMAT AcquireRendererTextureFormat(const u32 indx);
@@ -318,6 +325,7 @@ namespace RendererModule
     u32 AcquireRendererDeviceCount(void);
     u32 AcquireRendererDeviceFormat(const D3DFORMAT format);
     u32 AcquireRendererDeviceFormatSize(const D3DFORMAT format, const RendererDeviceFormatSize size);
+    u32 ClearRendererViewPort(const s32 x0, const s32 y0, const s32 x1, const s32 y1, const BOOL window);
     u32 SelectBasicRendererState(const u32 state, void* value);
     u32 SelectRendererTransforms(const f32 zNear, const f32 zFar);
     u32 STDCALLAPI InitializeRendererDeviceExecute(const void*, const HWND hwnd, const u32 msg, const u32 wp, const u32 lp, HRESULT* result);
@@ -335,5 +343,7 @@ namespace RendererModule
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);
     void RenderPackets(void);
+    void RenderScene(void);
     void SelectRendererStateValue(const u32 state, void* value);
+    void UpdateVertex(Renderer::RTLVX* vertex);
 }
