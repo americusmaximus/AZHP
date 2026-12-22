@@ -26,5 +26,23 @@ SOFTWARE.
 
 namespace RendererModuleValues
 {
+    extern BOOL RendererToggleState;                                            // 0x6001c040
 
+    extern BOOL IsRendererInit;                                                 // 0x6001c07c
+    extern u32 RendererVertexSize;                                              // 0x6001c080
+    extern u32 RendererCurrentShader;                                           // 0x6001c084
+
+    extern u32 MaxRendererSimultaneousTextures;                                 // 0x6001c0ac
+    extern u32 RendererVersion;                                                 // 0x6001c0b0
+
+    extern u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT];                    // 0x600208a0
+
+    extern RendererModule::RendererModuleDescriptor2 ModuleDescriptor;          // 0x600428c0
+    extern RendererModule::RendererModuleDescriptorDeviceCapabilities ModuleDescriptorDeviceCapabilities[MAX_DEVICE_CAPABILITIES_COUNT]; // 0x600429a0
+
+    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT];    // 0x6001d9e0
+
+    extern s32 UnknownArray06[MAX_ACTIVE_UNKNOWN_COUNT];                        // 0x6001c010 // TODO
+
+    extern RendererModule::RendererStateRange ActiveRendererStates[RENDERER_MAX_ALLOWED_STATE_RANGE_COUNT]; // 0x6001c04c
 }

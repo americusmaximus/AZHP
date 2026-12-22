@@ -37,9 +37,38 @@ namespace RendererModule
     // a.k.a. THRASH_about
     DLLAPI RendererModuleDescriptor* STDCALLAPI AcquireDescriptor(void)
     {
-        // TODO NOT IMPLEMENTED
+        ModuleDescriptor.Version = RendererVersion;
 
-        return RENDERER_MODULE_FAILURE;
+        ModuleDescriptor.Caps = RENDERER_MODULE_CAPS_UNKNOWN | RENDERER_MODULE_CAPS_WINDOWED | RENDERER_MODULE_CAPS_LINE_WIDTH
+            | (((State.Device.Capabilities.IsPowerOfTwoTexturesHeight & 1) << 3) | ((State.Device.Capabilities.IsPowerOfTwoTexturesWidth & 1) << 2) | ((State.Device.Capabilities.IsSquareOnlyTextures & 1) << 1));
+
+        ModuleDescriptor.MinimumTextureWidth = State.Device.Capabilities.MinTextureWidth;
+        ModuleDescriptor.MaximumTextureWidth = State.Device.Capabilities.MaxTextureWidth;
+        ModuleDescriptor.MultipleTextureWidth = State.Device.Capabilities.MultipleTextureWidth;
+        ModuleDescriptor.MinimumTextureHeight = State.Device.Capabilities.MinTextureHeight;
+        ModuleDescriptor.MaximumTextureHeight = State.Device.Capabilities.MaxTextureHeight;
+        ModuleDescriptor.MultipleTextureHeight = State.Device.Capabilities.MultipleTextureHeight;
+        ModuleDescriptor.MaximumSimultaneousTextures = State.Device.Capabilities.MaximumSimultaneousTextures;
+
+        ModuleDescriptor.SubType = State.Device.SubType;
+
+        ModuleDescriptor.Signature = RENDERER_MODULE_SIGNATURE_D3D8;
+
+        ModuleDescriptor.Size = sizeof(RendererModuleDescriptor2);
+        ModuleDescriptor.ClipAlign = 0;
+        ModuleDescriptor.DXV = RENDERER_MODULE_VERSION_DX8;
+        ModuleDescriptor.Author = RENDERER_MODULE_AUTHOR;
+        ModuleDescriptor.ActiveTextureFormatStatesCount = MAX_USABLE_TEXTURE_FORMAT_COUNT;
+        ModuleDescriptor.TextureFormatStates = RendererTextureFormatStates;
+        ModuleDescriptor.ActiveUnknownValuesCount = MAX_ACTIVE_UNKNOWN_COUNT;
+        ModuleDescriptor.UnknownValues = UnknownArray06;
+        ModuleDescriptor.Capabilities.Capabilities = ModuleDescriptorDeviceCapabilities;
+
+        strcpy(ModuleDescriptor.Name, RENDERER_MODULE_NAME);
+
+        AcquireRendererModuleDescriptor((RendererModuleDescriptor*)&ModuleDescriptor, ENVIRONMENT_SECTION_NAME);
+
+        return (RendererModuleDescriptor*)&ModuleDescriptor;
     }
 
     // 0x600012d0
@@ -206,27 +235,34 @@ namespace RendererModule
     // a.k.a. THRASH_flushwindow
     DLLAPI u32 STDCALLAPI FlushGameWindow(void)
     {
-        // TODO NOT IMPLEMENTED
+        if (!State.Scene.IsActive) { return RENDERER_MODULE_FAILURE; }
 
-        return RENDERER_MODULE_FAILURE;
+        if (State.DX.Device != NULL)
+        {
+            RenderPackets();
+            State.Scene.IsActive = State.DX.Device->EndScene() != D3D_OK;
+        }
+
+        return State.Scene.IsActive;
     }
     
     // 0x600030d0
     // a.k.a. THRASH_getstate
     DLLAPI u32 STDCALLAPI AcquireState(const u32 state)
     {
-        // TODO NOT IMPLEMENTED
+        const s32 indx = AcquireRendererStateIndex(state & RENDERER_MODULE_SELECT_STATE_MASK);
 
-        return RENDERER_MODULE_FAILURE;
+        return indx >= 0 ? State.Renderer.States[indx].Values[MAKETEXTURESTAGEVALUE(state)] : indx;
     }
 
     // 0x60001800
     // a.k.a. THRASH_getwindowtexture
     DLLAPI RendererTexture* STDCALLAPI AcquireGameWindowTexture(const u32 indx)
     {
-        // TODO NOT IMPLEMENTED
-
-        return NULL;
+        return (indx >= MIN_WINDOW_INDEX
+            || indx < (State.Window.Count + MIN_WINDOW_INDEX)
+            || State.Windows[indx].Texture == NULL)
+            ? NULL : &State.Windows[indx].Details;
     }
 
     // 0x60003060
@@ -247,15 +283,15 @@ namespace RendererModule
         }
 
         AcquireRendererDeviceCount();
-
         AcquireRendererDeviceFormats();
-
-        InitializeTextureStateStates();
+        InitializeRendererStates();
 
         if (State.Lambdas.Lambdas.Execute != NULL)
         {
-            State.Lambdas.Lambdas.Execute(RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_DEVICE, (RENDERERMODULEEXECUTECALLBACK)InitializeRendererDeviceExecute);
-            State.Lambdas.Lambdas.Execute(RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_SURFACES, (RENDERERMODULEEXECUTECALLBACK)InitializeRendererDeviceSurfacesExecute);
+            State.Lambdas.Lambdas.Execute(RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_DEVICE,
+                (RENDERERMODULEEXECUTECALLBACK)InitializeRendererDeviceExecute);
+            State.Lambdas.Lambdas.Execute(RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_SURFACES,
+                (RENDERERMODULEEXECUTECALLBACK)InitializeRendererDeviceSurfacesExecute);
         }
 
         atexit(ReleaseRendererModule);
@@ -270,7 +306,7 @@ namespace RendererModule
             State.Windows[x].Texture = NULL;
             State.Windows[x].Stencil = NULL;
 
-            ZeroMemory(&State.Windows[x].Details, sizeof(RendererModuleWindowDetail));
+            ZeroMemory(&State.Windows[x].Details, sizeof(RendererTexture));
         }
 
         State.DX.IsInit = TRUE;
@@ -289,7 +325,41 @@ namespace RendererModule
     // a.k.a. THRASH_lockwindow
     DLLAPI RendererModuleWindowLock* STDCALLAPI LockGameWindow(void)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.Window.Surface == NULL || State.Window.Index == 1
+            || State.Window.Index == 3 || MIN_WINDOW_INDEX <= State.Window.Index) {
+            return NULL;
+        }
+
+        if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
+
+        if (State.Scene.IsActive) { AttemptRenderPackets(); }
+
+        if (State.Lambdas.Lambdas.LockWindow != NULL) { State.Lambdas.Lambdas.LockWindow(TRUE); }
+
+        IDirect3DSurface8* surface = State.DX.Surfaces.Surfaces[State.Window.Index];
+
+        D3DLOCKED_RECT lock;
+        ZeroMemory(&lock, sizeof(D3DLOCKED_RECT));
+
+        if (surface->LockRect(&lock, NULL, D3DLOCK_NONE) == D3D_OK)
+        {
+            D3DSURFACE_DESC desc;
+            ZeroMemory(&desc, sizeof(D3DSURFACE_DESC));
+
+            surface->GetDesc(&desc);
+
+            State.Lock.State.Data = lock.pBits;
+            State.Lock.State.Stride = lock.Pitch;
+            State.Lock.State.Format = AcquireRendererDeviceFormat(desc.Format);
+            State.Lock.State.Width = desc.Width;
+            State.Lock.State.Height = desc.Height;
+
+            State.Lock.Surface = surface;
+
+            State.Lock.IsActive = TRUE;
+
+            return &State.Lock.State;
+        }
 
         return NULL;
     }
@@ -298,7 +368,20 @@ namespace RendererModule
     // a.k.a. THRASH_pageflip
     DLLAPI void STDCALLAPI ToggleGameWindow(void)
     {
-        // TODO NOT IMPLEMENTED
+        FlushGameWindow();
+
+        if (State.Lock.IsActive) { LOGERROR("pageflip called while buffer was locked\n"); }
+
+        ToggleRenderer();
+
+        State.Data.Counters.Triangles = 0;
+        State.Data.Counters.Quads = 0;
+        State.Data.Counters.Lines = 0;
+        State.Data.Counters.Strips = 0;
+        State.Data.Counters.Fans = 0;
+        State.Data.Counters.Points = 0;
+
+        BeginRendererScene();
     }
 
     // 0x60003070
@@ -369,7 +452,30 @@ namespace RendererModule
     // a.k.a. THRASH_sync
     DLLAPI u32 STDCALLAPI SyncGameWindow(const u32 type)
     {
-        // TODO NOT IMPLEMENTED
+        switch (type)
+        {
+        case RENDERER_MODULE_SYNC_NORMAL:
+        {
+            LockGameWindow();
+            UnlockGameWindow(NULL);
+            break;
+        }
+        case RENDERER_MODULE_SYNC_VBLANK:
+        {
+            if (State.DX.Device != NULL)
+            {
+                D3DRASTER_STATUS status;
+                ZeroMemory(&status, sizeof(D3DRASTER_STATUS));
+
+                while (State.DX.Device->GetRasterStatus(&status) == D3D_OK)
+                {
+                    if (status.InVBlank) { return RENDERER_MODULE_FAILURE; }
+                }
+            }
+
+            break;
+        }
+        }
 
         return RENDERER_MODULE_FAILURE;
     }
@@ -423,9 +529,22 @@ namespace RendererModule
     // a.k.a. THRASH_unlockwindow
     DLLAPI u32 STDCALLAPI UnlockGameWindow(const RendererModuleWindowLock* state)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.Lock.IsActive && State.Lock.Surface != NULL)
+        {
+            if (State.Lock.Surface->UnlockRect() != D3D_OK) { return RENDERER_MODULE_FAILURE; }
 
-        return RENDERER_MODULE_FAILURE;
+            ZeroMemory(&State.Lock.State, sizeof(RendererModuleWindowLock));
+
+            State.Lock.Surface = NULL;
+
+            State.Lock.IsActive = FALSE;
+
+            if (State.Lambdas.Lambdas.LockWindow != NULL) { State.Lambdas.Lambdas.LockWindow(FALSE); }
+
+            BeginRendererScene();
+        }
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60001160

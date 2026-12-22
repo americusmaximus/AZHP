@@ -28,5 +28,32 @@ using namespace RendererModule;
 
 namespace RendererModuleValues
 {
+    BOOL RendererToggleState = TRUE;
 
+    BOOL IsRendererInit = TRUE;
+    u32 RendererVertexSize = sizeof(RTLVX);
+    u32 RendererCurrentShader = D3DFVF_TEX1 | D3DFVF_SPECULAR | D3DFVF_DIFFUSE | D3DFVF_XYZRHW;
+
+    u32 MaxRendererSimultaneousTextures = MIN_SIMULTANEOUS_TEXTURE_COUNT;
+    u32 RendererVersion = RENDERER_MODULE_VERSION_115;
+
+    u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT];
+
+    RendererModuleDescriptor2 ModuleDescriptor;
+    RendererModuleDescriptorDeviceCapabilities ModuleDescriptorDeviceCapabilities[MAX_DEVICE_CAPABILITIES_COUNT];
+
+    s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT] =
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    }; // TODO
+
+    s32 UnknownArray06[MAX_ACTIVE_UNKNOWN_COUNT] =
+    {
+        0, 0, 0, 0, 4, 0, 0, 0, 0, 0
+    }; // TODO
+
+    RendererStateRange ActiveRendererStates[RENDERER_MAX_ALLOWED_STATE_RANGE_COUNT] =
+    {
+        { 0, 74 }, { 100, 110 }, { 200, 215 }, { 300, 315 }, { 400, 415 }, { 700, 715 }
+    };
 }
