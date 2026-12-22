@@ -289,7 +289,9 @@ namespace RendererModule
         struct
         {
             BOOL IsWindow;                                  // 0x6001da84
-
+            BOOL IsStencil;                                 // 0x6001da88
+            IDirect3DSurface8* Surface;                     // 0x6001da90
+            IDirect3DSurface8* Stencil;                     // 0x6001da94
             u32 Index;                                      // 0x6001da98
 
             u32 Count;                                      // 0x6001dab0
@@ -300,9 +302,6 @@ namespace RendererModule
             } Parent;
 
             HWND HWND;                                      // 0x6001ed4c
-
-            IDirect3DSurface8* Surface;                     // 0x6001da90
-            IDirect3DSurface8* Stencil;                     // 0x6001da94
         } Window;
 
         RendererModuleWindow Windows[MAX_WINDOW_COUNT];                 // 0x6003e4c0
@@ -320,6 +319,7 @@ namespace RendererModule
     BOOL AttemptRenderPackets(void);
     BOOL BeginRendererScene(void);
     D3DFORMAT AcquireRendererTextureFormat(const u32 indx);
+    inline u32 AcquireNormal(const f32x3* a, const f32x3* b, const f32x3* c) { const s32 value = (s32)((b->X - a->X) * (c->Y - a->Y) - (c->X - a->X) * (b->Y - a->Y)); return *(u32*)&value; }
     s32 AcquireRendererStateIndex(const u32 state);
     s32 AcquireSettingsValue(const s32 value, const char* section, const char* name);
     u32 AcquireRendererDeviceCount(void);
@@ -339,6 +339,7 @@ namespace RendererModule
     void InitializeRendererState(void);
     void InitializeRendererStates(void);
     void InitializeViewPort(void);
+    void ModifyRendererSurface(IDirect3DSurface8* surface, const u32 count);
     void ReleaseRendererModule(void);
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);

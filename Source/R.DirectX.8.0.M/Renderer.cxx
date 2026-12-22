@@ -63,6 +63,22 @@ namespace RendererModule
         State.Window.Count = 0;
     }
 
+    // 0x60001910
+    void ModifyRendererSurface(IDirect3DSurface8* surface, const u32 count)
+    {
+        if (surface == NULL) { return; }
+
+        u32 actual = surface->AddRef() - 1;
+
+        surface->Release();
+
+        if (actual != count)
+        {
+            while (actual < count) { actual = surface->AddRef(); }
+            while (count < actual) { actual = surface->Release(); }
+        }
+    }
+
     // 0x60001b70
     u32 ToggleRenderer(void)
     {
