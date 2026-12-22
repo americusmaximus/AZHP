@@ -407,18 +407,62 @@ namespace RendererModule
     // a.k.a. THRASH_restore
     DLLAPI u32 STDCALLAPI RestoreGameWindow(void)
     {
-        // TODO NOT IMPLEMENTED
+        if (!State.DX.IsInit) { return RENDERER_MODULE_FAILURE; }
 
-        return RENDERER_MODULE_FAILURE;
+        HWND hwnd = NULL;
+
+        if (State.Lambdas.Lambdas.Execute != NULL)
+        {
+            if (GetWindowThreadProcessId(State.Window.Parent.HWND, NULL) != GetCurrentThreadId())
+            {
+                hwnd = State.Lambdas.Lambdas.AcquireWindow();
+
+                State.Mutexes.Surface = CreateEventA(NULL, FALSE, FALSE, NULL);
+
+                SetForegroundWindow(hwnd);
+                PostMessageA(hwnd, RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_SURFACES, 0, 0);
+
+                if (WaitForSingleObject(State.Mutexes.Surface, 10000) == WAIT_OBJECT_0)
+                {
+                    State.DX.IsInit = FALSE;
+
+                    return RENDERER_MODULE_SUCCESS;
+                }
+            }
+        }
+
+        InitializeRendererDeviceSurfacesExecute(0, hwnd, RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_DEVICE, 0, 0, 0);
+
+        State.DX.IsInit = FALSE;
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60003800
     // a.k.a. THRASH_selectdisplay
     DLLAPI u32 STDCALLAPI SelectDevice(const s32 indx)
     {
-        // TODO NOT IMPLEMENTED
+        if (!State.Device.IsInit)
+        {
+            s32 actual = indx;
 
-        return RENDERER_MODULE_FAILURE;
+            if (State.Lambdas.Lambdas.AcquireWindow != NULL || State.Window.HWND != NULL)
+            {
+                const char* value = getenv(RENDERER_MODULE_DISPLAY_ENVIRONMENT_PROPERTY_NAME);
+
+                if (value != NULL) { actual = atoi(value); }
+            }
+
+            State.Device.Index = DEFAULT_DEVICE_INDEX;
+
+            if ((DEFAULT_DEVICE_INDEX - 1) < indx && indx < State.Devices.Count) { State.Device.Index = indx; }
+
+            strncpy(ModuleDescriptor.DeviceName, State.Devices.Enumeration.Names[indx], MAX_RENDERER_MODULE_DEVICE_LONG_NAME_LENGTH);
+
+            State.Device.IsInit = TRUE;
+        }
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60005490
@@ -443,9 +487,55 @@ namespace RendererModule
     // a.k.a. THRASH_setvideomode
     DLLAPI u32 STDCALLAPI SelectVideoMode(const s32 mode, const u32 pending, const u32 depth)
     {
-        // TODO NOT IMPLEMENTED
+        s32 actual = mode;
 
-        return RENDERER_MODULE_FAILURE;
+        if (actual < 0 || ModuleDescriptor.Capabilities.Count <= actual
+            || !ModuleDescriptor.Capabilities.Capabilities[actual].IsActive) {
+            actual = 1;
+        } // TODO
+
+        if (depth == 1) { State.DX.Surfaces.Bits = GRAPHICS_BITS_PER_PIXEL_16; } // TODO
+        else if (depth == 2) { State.DX.Surfaces.Bits = GRAPHICS_BITS_PER_PIXEL_32; } // TODO
+        else { State.DX.Surfaces.Bits = 0; }
+
+        u32 result = RENDERER_MODULE_FAILURE;
+
+        if (State.Lambdas.Lambdas.Execute != NULL)
+        {
+            if (GetWindowThreadProcessId(State.Window.Parent.HWND, NULL) != GetCurrentThreadId())
+            {
+                State.Window.HWND = NULL;
+                State.Window.HWND = State.Lambdas.Lambdas.AcquireWindow();
+
+                State.Mutexes.Device = CreateEventA(NULL, FALSE, FALSE, NULL);
+
+                SetForegroundWindow(State.Window.HWND);
+                PostMessageA(State.Window.HWND,
+                    RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_DEVICE, actual, pending);
+
+                result = WaitForSingleObject(State.Mutexes.Device, 10000) == WAIT_OBJECT_0;
+            }
+        }
+        else
+        {
+            InitializeRendererDeviceExecute(0, State.Window.HWND,
+                RENDERER_MODULE_WINDOW_MESSAGE_INITIALIZE_DEVICE, actual, pending, NULL);
+        }
+
+        BeginRendererScene();
+
+        InitializeRendererModuleState(actual, pending, depth, ENVIRONMENT_SECTION_NAME);
+        SelectBasicRendererState(RENDERER_MODULE_STATE_62, (void*)(DAT_6001eee0 + 1));
+
+        InitializeRendererState();
+
+        SelectGameWindow(2); // TODO
+
+        UnlockGameWindow(NULL);
+
+        SelectRendererStateValue(RENDERER_MODULE_STATE_SELECT_WINDOW_LOCK_STATE, LockGameWindow());
+
+        return result;
     }
 
     // 0x60001380

@@ -37,6 +37,8 @@ namespace RendererModuleValues
     u32 MaxRendererSimultaneousTextures = MIN_SIMULTANEOUS_TEXTURE_COUNT;
     u32 RendererVersion = RENDERER_MODULE_VERSION_115;
 
+    u32 RendererIndexSize = RENDERER_MODULE_INDEX_SIZE_4;
+
     u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT];
 
     RendererModuleDescriptor2 ModuleDescriptor;

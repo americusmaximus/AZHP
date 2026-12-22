@@ -90,6 +90,9 @@ namespace Renderer
 
 namespace RendererModule
 {
+    extern u32 DAT_6001eedc; // 0x6001eedc
+    extern u32 DAT_6001eee0; // 0x6001eee0
+
     struct RendererStateRange
     {
         u32 Min, Max;
@@ -197,6 +200,8 @@ namespace RendererModule
         {
             u32 Index;                                      // 0x6001ed60
 
+            BOOL IsInit;                                    // 0x6001ed6c
+
             u32 SubType;                                    // 0x6001eec4
 
             D3DPRESENT_PARAMETERS Presentation;             // 0x60020fa0
@@ -221,6 +226,10 @@ namespace RendererModule
             RENDERERMODULETOGGLERENDERERLAMBDA ToggleRenderer;          // 0x6001ede0
             RENDERERMODULETOGGLERENDERERWAITLAMBDA ToggleRendererWait;  // 0x6001ede4
             void* ToggleRendererWaitContext;                            // 0x6001ede8
+
+            RENDERERMODULESELECTSTATELAMBDA SelectState;                // 0x6001eef8
+            RENDERERMODULEALLOCATEMEMORYLAMBDA AllocateMemory;          // 0x6001eefc
+            RENDERERMODULERELEASEMEMORYLAMBDA ReleaseMemory;            // 0x6001ef00
 
             RendererModuleLambdaContainer Lambdas;                      // 0x60020fe0
         } Lambdas;
@@ -254,6 +263,8 @@ namespace RendererModule
         struct
         {
             BOOL IsWindowMode;                              // 0x6001ed50
+
+            u32 Cull;                                       // 0x6001ef04
         } Settings;
 
         struct
@@ -276,6 +287,11 @@ namespace RendererModule
             u32 Index;                                      // 0x6001da98
 
             u32 Count;                                      // 0x6001dab0
+
+            struct
+            {
+                HWND HWND;                                  // 0x6001eed8
+            } Parent;
 
             HWND HWND;                                      // 0x6001ed4c
 
@@ -302,6 +318,8 @@ namespace RendererModule
     u32 AcquireRendererDeviceCount(void);
     u32 AcquireRendererDeviceFormat(const D3DFORMAT format);
     u32 AcquireRendererDeviceFormatSize(const D3DFORMAT format, const RendererDeviceFormatSize size);
+    u32 SelectBasicRendererState(const u32 state, void* value);
+    u32 SelectRendererTransforms(const f32 zNear, const f32 zFar);
     u32 STDCALLAPI InitializeRendererDeviceExecute(const void*, const HWND hwnd, const u32 msg, const u32 wp, const u32 lp, HRESULT* result);
     u32 STDCALLAPI InitializeRendererDeviceSurfacesExecute(const void*, const HWND hwnd, const u32 msg, const u32 wp, const u32 lp, HRESULT* result);
     u32 ToggleRenderer(void);
@@ -309,10 +327,13 @@ namespace RendererModule
     void AcquireRendererDeviceMemorySize(void);
     void AcquireRendererModuleDescriptor(RendererModuleDescriptor* desc, const char* section);
     void AcquireRendererTextureFormats(const D3DFORMAT format);
+    void InitializeRendererModuleState(const u32 mode, const u32 pending, const u32 depth, const char* section);
+    void InitializeRendererState(void);
     void InitializeRendererStates(void);
     void InitializeViewPort(void);
     void ReleaseRendererModule(void);
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);
     void RenderPackets(void);
+    void SelectRendererStateValue(const u32 state, void* value);
 }
