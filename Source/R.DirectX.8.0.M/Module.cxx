@@ -20,10 +20,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
+#include "Graphics.Basic.hxx"
+#include "Mathematics.Basic.hxx"
 #include "Module.hxx"
 #include "RendererValues.hxx"
 #include "Settings.hxx"
 
+using namespace Mathematics;
 using namespace Renderer;
 using namespace RendererModuleValues;
 using namespace Settings;
@@ -34,38 +37,9 @@ namespace RendererModule
     // a.k.a. THRASH_about
     DLLAPI RendererModuleDescriptor* STDCALLAPI AcquireDescriptor(void)
     {
-        ModuleDescriptor.Version = RendererVersion;
+        // TODO NOT IMPLEMENTED
 
-        ModuleDescriptor.Caps = RENDERER_MODULE_CAPS_UNKNOWN | RENDERER_MODULE_CAPS_WINDOWED | RENDERER_MODULE_CAPS_LINE_WIDTH
-            | (((State.Device.Capabilities.IsPowerOfTwoTexturesHeight & 1) << 3) | ((State.Device.Capabilities.IsPowerOfTwoTexturesWidth & 1) << 2) | ((State.Device.Capabilities.IsSquareOnlyTextures & 1) << 1));
-
-        ModuleDescriptor.MinimumTextureWidth = State.Device.Capabilities.MinTextureWidth;
-        ModuleDescriptor.MaximumTextureWidth = State.Device.Capabilities.MaxTextureWidth;
-        ModuleDescriptor.MultipleTextureWidth = State.Device.Capabilities.MultipleTextureWidth;
-        ModuleDescriptor.MinimumTextureHeight = State.Device.Capabilities.MinTextureHeight;
-        ModuleDescriptor.MaximumTextureHeight = State.Device.Capabilities.MaxTextureHeight;
-        ModuleDescriptor.MultipleTextureHeight = State.Device.Capabilities.MultipleTextureHeight;
-        ModuleDescriptor.MaximumSimultaneousTextures = State.Device.Capabilities.MaximumSimultaneousTextures;
-
-        ModuleDescriptor.SubType = State.Device.SubType;
-
-        ModuleDescriptor.Signature = RENDERER_MODULE_SIGNATURE_D3D8;
-
-        ModuleDescriptor.Size = sizeof(RendererModuleDescriptor2);
-        ModuleDescriptor.ClipAlign = 0;
-        ModuleDescriptor.DXV = RENDERER_MODULE_VERSION_DX8;
-        ModuleDescriptor.Author = RENDERER_MODULE_AUTHOR;
-        ModuleDescriptor.ActiveTextureFormatStatesCount = MAX_USABLE_TEXTURE_FORMAT_COUNT;
-        ModuleDescriptor.TextureFormatStates = RendererTextureFormatStates;
-        ModuleDescriptor.ActiveUnknownValuesCount = MAX_ACTIVE_UNKNOWN_COUNT;
-        ModuleDescriptor.UnknownValues = UnknownArray06;
-        ModuleDescriptor.Capabilities.Capabilities = ModuleDescriptorDeviceCapabilities;
-
-        strcpy(ModuleDescriptor.Name, RENDERER_MODULE_NAME);
-
-        AcquireRendererModuleDescriptor((RendererModuleDescriptor*)&ModuleDescriptor, ENVIRONMENT_SECTION_NAME);
-
-        return (RendererModuleDescriptor*)&ModuleDescriptor;
+        return RENDERER_MODULE_FAILURE;
     }
 
     // 0x600012d0
