@@ -38,7 +38,13 @@ namespace RendererModuleValues
     u32 RendererCurrentShader = D3DFVF_TEX1 | D3DFVF_SPECULAR | D3DFVF_DIFFUSE | D3DFVF_XYZRHW;
     f32 RendererClearDepth = CLEAR_DEPTH_VALUE;
     u32 RendererFogState = RENDERER_MODULE_FOG_ACTIVE_LINEAR;
-
+    u32 RendererFogColor = DEFAULT_FOG_COLOR;
+    f32 RendererFogDensity = 0.0f;
+    f32 RendererFogStart = 0.0f;
+    f32 RendererFogEnd = DEFAULT_FOG_END;
+    D3DCMPFUNC RendererDepthFunction = D3DCMP_LESSEQUAL;
+    D3DCMPFUNC RendererAlphaFunction = D3DCMP_GREATER;
+    u32 VertexStreamStride = sizeof(RTLVX);
     u32 MaxRendererSimultaneousTextures = MIN_SIMULTANEOUS_TEXTURE_COUNT;
     u32 RendererVersion = RENDERER_MODULE_VERSION_115;
 

@@ -79,6 +79,24 @@ namespace RendererModule
         }
     }
 
+    // 0x60001b10
+    BOOL SelectRendererTextureStage(const u32 stage, const D3DTEXTURESTAGESTATETYPE type, const DWORD value)
+    {
+        BeginRendererScene();
+        RenderPackets();
+
+        return State.DX.Device->SetTextureStageState(stage, type, value) == D3D_OK;
+    }
+
+    // 0x60001b40
+    BOOL SelectRendererState(const D3DRENDERSTATETYPE type, const DWORD value)
+    {
+        BeginRendererScene();
+        RenderPackets();
+
+        return State.DX.Device->SetRenderState(type, value) == D3D_OK;
+    }
+
     // 0x60001b70
     u32 ToggleRenderer(void)
     {
@@ -116,6 +134,31 @@ namespace RendererModule
         State.DX.Device->Present(NULL, NULL, State.Window.HWND, NULL);
 
         return RENDERER_MODULE_SUCCESS;
+    }
+
+    // 0x60001c40
+    BOOL SelectRendererMaterial(const u32 color)
+    {
+        D3DMATERIAL8 material;
+        ZeroMemory(&material, sizeof(D3DMATERIAL8));
+
+        RendererClearColor = color;
+
+        const f32 red = RGBA_GETRED(color) / 255.0f;
+        const f32 green = RGBA_GETGREEN(color) / 255.0f;
+        const f32 blue = RGBA_GETBLUE(color) / 255.0f;
+
+        material.Diffuse.r = red;
+        material.Diffuse.g = green;
+        material.Diffuse.b = blue;
+
+        material.Ambient.r = red;
+        material.Ambient.g = green;
+        material.Ambient.b = blue;
+
+        State.DX.Device->SetMaterial(&material);
+
+        return TRUE;
     }
 
     // 0x60001d00
@@ -291,6 +334,21 @@ namespace RendererModule
         }
 
         return State.Scene.IsActive;
+    }
+
+    // 0x60002f30
+    BOOL RestoreRendererSurfaces(void)
+    {
+        for (u32 x = 0; x < 4; x++)
+        {
+            const HRESULT result = State.DX.Device->TestCooperativeLevel();
+
+            if (result == D3DERR_DEVICENOTRESET || result == D3D_OK) { return TRUE; }
+
+            Sleep(100);
+        }
+
+        return FALSE;
     }
 
     // 0x60003170
@@ -1209,6 +1267,23 @@ namespace RendererModule
         }
 
         return size == RendererDeviceFormatSizeBits ? bits : bytes;
+    }
+
+    // 0x600076f0
+    void SelectRendererFogAlphas(const u8* input, u8* output)
+    {
+        if (input == NULL || output == NULL) { return; }
+
+        for (u32 x = 0; x < MAX_INPUT_FOG_ALPHA_COUNT; x++)
+        {
+            u8 current = input[x];
+            u8 next = input[Clamp<u32>(x + 1, 0, MAX_INPUT_FOG_ALPHA_COUNT - 1)];
+
+            output[x * 4 + 0] = current;
+            output[x * 4 + 1] = (u8)((s32)current + (s32)(0.33f * (next - current)));
+            output[x * 4 + 2] = (u8)((s32)current + (s32)(0.67f * (next - current)));
+            output[x * 4 + 3] = next;
+        }
     }
 
     // 0x60007ea0
