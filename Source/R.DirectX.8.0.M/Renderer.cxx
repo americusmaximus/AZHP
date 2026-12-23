@@ -391,9 +391,7 @@ namespace RendererModule
         if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
 
         AttemptRenderPackets();
-
         ReleaseRendererWindows();
-
         ResetTextures();
 
         if (State.DX.Device != NULL)
@@ -417,12 +415,9 @@ namespace RendererModule
         State.DX.Surfaces.Surfaces[2] = NULL;
         State.DX.Surfaces.Surfaces[3] = NULL;
 
-        State.Device.Index = DEFAULT_DEVICE_INDEX;
-
-        State.Lambdas.Log = NULL;
-
         IsRendererInit = FALSE;
-
+        State.Device.Index = DEFAULT_DEVICE_INDEX;
+        State.Lambdas.Log = NULL;
         State.Window.HWND = NULL;
 
         if (result != NULL)
@@ -669,8 +664,7 @@ namespace RendererModule
         if (screen_width < target_width) { target_width = screen_width; }
         if (screen_height < target_height) { target_height = screen_height; }
 
-        D3DFORMAT adapter = D3DFMT_UNKNOWN;
-        D3DFORMAT target = D3DFMT_UNKNOWN;
+        D3DFORMAT adapter = D3DFMT_UNKNOWN, target = D3DFMT_UNKNOWN;
 
         if (screen_bits == GRAPHICS_BITS_PER_PIXEL_16) { adapter = D3DFMT_R5G6B5; target = D3DFMT_R5G6B5; }
         else if (screen_bits == GRAPHICS_BITS_PER_PIXEL_32) { adapter = D3DFMT_X8R8G8B8; target = D3DFMT_X8R8G8B8; }
@@ -778,7 +772,7 @@ namespace RendererModule
         u32 count = 0;
         for (u32 x = 0; x < State.Devices.Count; x++)
         {
-            BOOL found = TRUE;
+            BOOL found = FALSE;
 
             for (u32 xx = 0; xx < RENDERER_DEVICE_FORMAT_COUNT; xx++)
             {
@@ -1489,10 +1483,9 @@ namespace RendererModule
 
                 return RENDERER_MODULE_FAILURE;
             }
-            default: { return RENDERER_MODULE_FAILURE; }
             }
 
-            break;
+            return RENDERER_MODULE_FAILURE;
         }
         case RENDERER_MODULE_STATE_SELECT_WINDOW_MODE_STATE:
         case RENDERER_MODULE_STATE_SELECT_EXECUTE_LAMBDA:

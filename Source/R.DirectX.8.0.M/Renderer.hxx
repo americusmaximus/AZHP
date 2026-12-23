@@ -31,6 +31,7 @@ SOFTWARE.
 #define DEFAULT_FOG_END                             (1.0f)
 #define DEFAULT_TEXTURE_PALETTE_VALUE               0
 #define ENVIRONMENT_SECTION_NAME                    "DX8"
+#define INVALID_TEXTURE_PALETTE_VALUE               0xFFFF
 #define MAX_ACTIVE_SURFACE_COUNT                    8
 #define MAX_ACTIVE_UNKNOWN_COUNT                    10
 #define MAX_DEVICE_CAPABILITIES_COUNT               256

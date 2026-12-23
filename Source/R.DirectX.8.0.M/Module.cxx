@@ -118,9 +118,65 @@ namespace RendererModule
     // NOTE: Never being called by the application.
     DLLAPI u32 STDCALLAPI CreateGameWindow(const u32 width, const u32 height, const u32 format, const u32 options)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
+        if ((MAX_WINDOW_COUNT - 1) < State.Window.Count + MIN_WINDOW_INDEX) { return RENDERER_MODULE_FAILURE; }
+        if (State.Device.Capabilities.Unk32 == 0) { return RENDERER_MODULE_FAILURE; }
 
-        return RENDERER_MODULE_FAILURE;
+        D3DFORMAT target_format = State.Device.Presentation.BackBufferFormat;
+        D3DFORMAT texture_format = AcquireRendererTextureFormat(format);
+        D3DFORMAT pixel_format = (D3DFORMAT)format;
+        D3DFORMAT stencil_format = D3DFMT_D16;
+
+        if (options & 1) // TODO
+        {
+            pixel_format = (D3DFORMAT)AcquireRendererDeviceFormat(target_format);
+            texture_format = target_format;
+            stencil_format = State.Device.Presentation.AutoDepthStencilFormat;
+        }
+
+        if (options & 2) { stencil_format = D3DFMT_UNKNOWN; } // TODO
+
+        if (State.DX.Instance->CheckDeviceFormat(0, D3DDEVTYPE_HAL, target_format, D3DUSAGE_RENDERTARGET, D3DRTYPE_TEXTURE, texture_format) != D3D_OK) { return RENDERER_MODULE_FAILURE; }
+
+        if (stencil_format != D3DFMT_UNKNOWN)
+        {
+            if (State.DX.Instance->CheckDeviceFormat(0, D3DDEVTYPE_HAL, target_format, D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_SURFACE, stencil_format) != D3D_OK) { return RENDERER_MODULE_FAILURE; }
+        }
+
+        IDirect3DTexture8* tex = NULL;
+        if (State.DX.Device->CreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET, texture_format, D3DPOOL_DEFAULT, &tex) != D3D_OK) { return RENDERER_MODULE_FAILURE; }
+
+        const u32 indx = State.Window.Count + MIN_WINDOW_INDEX;
+
+        State.Window.Count = State.Window.Count + 1;
+
+        State.Windows[indx].Texture = tex;
+
+        if (stencil_format != D3DFMT_UNKNOWN)
+        {
+            IDirect3DSurface8* stencil = NULL;
+            if (State.DX.Device->CreateDepthStencilSurface(width, height, stencil_format, D3DMULTISAMPLE_NONE, &stencil) != D3D_OK)
+            {
+                DestroyGameWindow(indx);
+
+                return RENDERER_MODULE_FAILURE;
+            }
+
+            State.Windows[indx].Stencil = stencil;
+        }
+
+        ZeroMemory(&State.Windows[indx].Details, sizeof(RendererTexture));
+
+        State.Windows[indx].Details.Width = width;
+        State.Windows[indx].Details.Height = height;
+        State.Windows[indx].Details.PixelFormat = pixel_format;
+        State.Windows[indx].Details.PixelSize =
+            AcquireRendererDeviceFormatSize(texture_format, RendererDeviceFormatSizeBytes);
+        State.Windows[indx].Details.TextureFormat = texture_format;
+        State.Windows[indx].Details.Texture = State.Windows[indx].Texture;
+        State.Windows[indx].Details.Palette = INVALID_TEXTURE_PALETTE_VALUE;
+
+        return indx;
     }
 
     // 0x60001840
@@ -128,7 +184,26 @@ namespace RendererModule
     // NOTE: Never being called by the application.
     DLLAPI u32 STDCALLAPI DestroyGameWindow(const u32 indx)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.DX.Device != NULL && (MIN_WINDOW_INDEX - 1) < indx && indx < (State.Window.Count + MIN_WINDOW_INDEX))
+        {
+            if (State.Windows[indx].Stencil != NULL)
+            {
+                while (State.Windows[indx].Stencil->Release() != D3D_OK) {}
+
+                State.Windows[indx].Stencil = NULL;
+            }
+
+            if (State.Windows[indx].Texture != NULL)
+            {
+                while (State.Windows[indx].Texture->Release() != D3D_OK) {}
+
+                State.Windows[indx].Texture = NULL;
+
+                ZeroMemory(&State.Windows[indx].Details, sizeof(RendererTexture));
+            }
+
+            return RENDERER_MODULE_SUCCESS;
+        }
 
         return RENDERER_MODULE_FAILURE;
     }
@@ -2407,9 +2482,52 @@ namespace RendererModule
     // a.k.a. THRASH_settexture
     DLLAPI u32 STDCALLAPI SelectTexture(RendererTexture* tex)
     {
-        // TODO NOT IMPLEMENTED
+        RendererTexture* current =
+            (RendererTexture*)AcquireState(RENDERER_MODULE_STATE_SELECT_TEXTURE);
 
-        return RENDERER_MODULE_FAILURE;
+        BeginRendererScene();
+        RenderPackets();
+
+        u32 palette = DEFAULT_TEXTURE_PALETTE_VALUE;
+
+        if (tex == NULL)
+        {
+            for (u32 x = 0; x < State.Device.Capabilities.MaximumSimultaneousTextures; x++)
+            {
+                State.DX.Device->SetTexture(x, NULL);
+            }
+        }
+        else
+        {
+            if ((u32)tex < 16) // TODO
+            {
+                State.DX.Device->SetTexture((u32)tex - 1, NULL);
+
+                SelectRendererStateValue(RENDERER_MODULE_STATE_SELECT_TEXTURE, tex);
+
+                return RENDERER_MODULE_SUCCESS;
+            }
+
+            if (current == tex)
+            {
+                SelectRendererStateValue(RENDERER_MODULE_STATE_SELECT_TEXTURE, tex);
+
+                return RENDERER_MODULE_SUCCESS;
+            }
+
+            State.DX.Device->SetTexture(tex->Stage, tex->Texture);
+
+            palette = tex->Palette;
+        }
+
+        if (palette != INVALID_TEXTURE_PALETTE_VALUE)
+        {
+            State.DX.Device->SetCurrentTexturePalette(palette);
+        }
+
+        SelectRendererStateValue(RENDERER_MODULE_STATE_SELECT_TEXTURE, tex);
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x600038b0
@@ -2457,11 +2575,8 @@ namespace RendererModule
         SelectBasicRendererState(RENDERER_MODULE_STATE_62, (void*)(DAT_6001eee0 + 1));
 
         InitializeRendererState();
-
         SelectGameWindow(2); // TODO
-
         UnlockGameWindow(NULL);
-
         SelectRendererStateValue(RENDERER_MODULE_STATE_SELECT_WINDOW_LOCK_STATE, LockGameWindow());
 
         return result;
@@ -2555,7 +2670,6 @@ namespace RendererModule
             ZeroMemory(&State.Lock.State, sizeof(RendererModuleWindowLock));
 
             State.Lock.Surface = NULL;
-
             State.Lock.IsActive = FALSE;
 
             if (State.Lambdas.Lambdas.LockWindow != NULL) { State.Lambdas.Lambdas.LockWindow(FALSE); }
