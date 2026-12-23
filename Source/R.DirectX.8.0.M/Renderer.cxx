@@ -220,7 +220,7 @@ namespace RendererModule
 
         if (State.Data.Packets.Count != 0)
         {
-            if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == type)
+            if (State.Data.Packets.Packets[State.Data.Packets.Count - 1].Type == type)
             {
                 switch (type)
                 {
@@ -240,9 +240,8 @@ namespace RendererModule
 
         if (!result)
         {
-            u32 items = 0;
-
-            if (list) { items = State.Data.Packets.Packets[State.Data.Packets.Count].Count; }
+            u32 items = list
+                ? State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount : 0;
 
             switch (type)
             {
@@ -272,9 +271,9 @@ namespace RendererModule
         {
             const RendererPacket* packet = &State.Data.Packets.Packets[x];
 
-            State.DX.Device->DrawPrimitive(packet->Type, State.Data.Vertexes.Index, packet->Count);
+            State.DX.Device->DrawPrimitive(packet->Type, State.Data.Vertexes.Index, packet->PrimitiveCount);
 
-            State.Data.Vertexes.Index = State.Data.Vertexes.Index + packet->Size;
+            State.Data.Vertexes.Index += packet->VertexCount;
         }
 
         State.Data.Packets.Count = 0;

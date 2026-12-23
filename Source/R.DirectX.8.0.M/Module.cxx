@@ -144,21 +144,21 @@ namespace RendererModule
         if (State.Data.Packets.Count == 0)
         {
             State.Data.Packets.Packets[0].Type = D3DPT_LINELIST;
-            State.Data.Packets.Packets[0].Count = 1;
-            State.Data.Packets.Packets[0].Size = 2;
+            State.Data.Packets.Packets[0].PrimitiveCount = 1;
+            State.Data.Packets.Packets[0].VertexCount = 2;
 
             State.Data.Packets.Count = 1;
         }
-        else if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == D3DPT_LINELIST)
+        else if (State.Data.Packets.Packets[State.Data.Packets.Count - 1].Type == D3DPT_LINELIST)
         {
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count++;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size += 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].PrimitiveCount++;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].VertexCount += 2;
         }
         else
         {
             State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_LINELIST;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count = 1;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size = 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = 1;
+            State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = 2;
 
             State.Data.Packets.Count++;
         }
@@ -177,7 +177,6 @@ namespace RendererModule
         UpdateVertex(vb);
 
         State.Data.Vertexes.Buffer->Unlock();
-
         State.Data.Vertexes.Count += 2;
     }
 
@@ -227,7 +226,7 @@ namespace RendererModule
     // a.k.a. THRASH_drawlinestrip
     DLLAPI void STDCALLAPI DrawLineStrip(const u32 count, RVX* vertexes)
     {
-        RTLVX* points = (RTLVX*)vertexes;
+       RTLVX* points = (RTLVX*)vertexes;
 
         for (u32 x = 0; x < count; x++) { DrawLine((RVX*)&points[x + 0], (RVX*)&points[x + 1]); }
     }
@@ -246,8 +245,8 @@ namespace RendererModule
             if (AreRenderPacketsComplete(D3DPT_LINESTRIP, count + 1)) { RenderScene(); }
 
             State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_LINESTRIP;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count = count;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size = count + 1;
+            State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = count;
+            State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = count + 1;
 
             State.Data.Packets.Count++;
 
@@ -279,7 +278,6 @@ namespace RendererModule
             }
 
             State.Data.Vertexes.Buffer->Unlock();
-
             State.Data.Vertexes.Count += count + 1;
         }
     }
@@ -295,21 +293,21 @@ namespace RendererModule
         if (State.Data.Packets.Count == 0)
         {
             State.Data.Packets.Packets[0].Type = D3DPT_POINTLIST;
-            State.Data.Packets.Packets[0].Count = 1;
-            State.Data.Packets.Packets[0].Size = 1;
+            State.Data.Packets.Packets[0].PrimitiveCount = 1;
+            State.Data.Packets.Packets[0].VertexCount = 1;
 
             State.Data.Packets.Count = 1;
         }
-        else if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == D3DPT_POINTLIST)
+        else if (State.Data.Packets.Packets[State.Data.Packets.Count - 1].Type == D3DPT_POINTLIST)
         {
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count++;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size++;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].PrimitiveCount++;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].VertexCount++;
         }
         else
         {
             State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_POINTLIST;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count = 1;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size = 1;
+            State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = 1;
+            State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = 1;
 
             State.Data.Packets.Count = State.Data.Packets.Count + 1;
         }
@@ -323,7 +321,6 @@ namespace RendererModule
         UpdateVertex((RTLVX*)lock);
 
         State.Data.Vertexes.Buffer->Unlock();
-
         State.Data.Vertexes.Count++;
     }
 
@@ -373,21 +370,21 @@ namespace RendererModule
         if (State.Data.Packets.Count == 0)
         {
             State.Data.Packets.Packets[0].Type = D3DPT_TRIANGLELIST;
-            State.Data.Packets.Packets[0].Count = 2;
-            State.Data.Packets.Packets[0].Size = 6;
+            State.Data.Packets.Packets[0].PrimitiveCount = 2;
+            State.Data.Packets.Packets[0].VertexCount = 6;
 
             State.Data.Packets.Count = 1;
         }
-        else if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == D3DPT_TRIANGLELIST)
+        else if (State.Data.Packets.Packets[State.Data.Packets.Count - 1].Type == D3DPT_TRIANGLELIST)
         {
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count += 2;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size += 6;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].PrimitiveCount += 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count - 1].VertexCount += 6;
         }
         else
         {
             State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_TRIANGLELIST;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Count = 2;
-            State.Data.Packets.Packets[State.Data.Packets.Count].Size = 6;
+            State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = 2;
+            State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = 6;
 
             State.Data.Packets.Count++;
         }
@@ -414,18 +411,17 @@ namespace RendererModule
             RTLVX* va = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 3));
             RTLVX* vc = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 4));
             RTLVX* vd = (RTLVX*)((addr)lock + (addr)(RendererVertexSize * 5));
-
+        
             CopyMemory(va, a, RendererVertexSize);
             CopyMemory(vc, c, RendererVertexSize);
-            CopyMemory(vc, d, RendererVertexSize);
-
+            CopyMemory(vd, d, RendererVertexSize);
+        
             UpdateVertex(va);
             UpdateVertex(vc);
             UpdateVertex(vd);
         }
 
         State.Data.Vertexes.Buffer->Unlock();
-
         State.Data.Vertexes.Count += 6;
     }
 
@@ -549,21 +545,21 @@ namespace RendererModule
             if (State.Data.Packets.Count == 0)
             {
                 State.Data.Packets.Packets[0].Type = D3DPT_TRIANGLELIST;
-                State.Data.Packets.Packets[0].Count = 1;
-                State.Data.Packets.Packets[0].Size = 3;
+                State.Data.Packets.Packets[0].PrimitiveCount = 1;
+                State.Data.Packets.Packets[0].VertexCount = 3;
 
                 State.Data.Packets.Count = 1;
             }
-            else if (State.Data.Packets.Packets[State.Data.Packets.Count].Type == D3DPT_TRIANGLELIST)
+            else if (State.Data.Packets.Packets[State.Data.Packets.Count - 1].Type == D3DPT_TRIANGLELIST)
             {
-                State.Data.Packets.Packets[State.Data.Packets.Count].Count++;
-                State.Data.Packets.Packets[State.Data.Packets.Count].Size += 3;
+                State.Data.Packets.Packets[State.Data.Packets.Count - 1].PrimitiveCount++;
+                State.Data.Packets.Packets[State.Data.Packets.Count - 1].VertexCount += 3;
             }
             else
             {
                 State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_TRIANGLELIST;
-                State.Data.Packets.Packets[State.Data.Packets.Count].Count = 1;
-                State.Data.Packets.Packets[State.Data.Packets.Count].Size = 3;
+                State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = 1;
+                State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = 3;
 
                 State.Data.Packets.Count++;
             }
@@ -585,7 +581,6 @@ namespace RendererModule
             UpdateVertex(vc);
 
             State.Data.Vertexes.Buffer->Unlock();
-
             State.Data.Vertexes.Count += 3;
         }
     }
@@ -608,8 +603,8 @@ namespace RendererModule
         if (AreRenderPacketsComplete(D3DPT_TRIANGLEFAN, count + 2)) { RenderScene(); }
 
         State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_TRIANGLEFAN;
-        State.Data.Packets.Packets[State.Data.Packets.Count].Count = count;
-        State.Data.Packets.Packets[State.Data.Packets.Count].Size = count + 2;
+        State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = count;
+        State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = count + 2;
 
         State.Data.Packets.Count++;
 
@@ -641,7 +636,6 @@ namespace RendererModule
         }
 
         State.Data.Vertexes.Buffer->Unlock();
-
         State.Data.Vertexes.Count += count + 2;
     }
 
@@ -696,7 +690,6 @@ namespace RendererModule
     DLLAPI void STDCALLAPI DrawTriangleStrip(const u32 count, RVX* vertexes)
     {
         u32 offset = 0;
-
         for (u32 x = 0; x < count; x += 2)
         {
             {
@@ -730,8 +723,8 @@ namespace RendererModule
         if (AreRenderPacketsComplete(D3DPT_TRIANGLESTRIP, count + 2)) { RenderScene(); }
 
         State.Data.Packets.Packets[State.Data.Packets.Count].Type = D3DPT_TRIANGLESTRIP;
-        State.Data.Packets.Packets[State.Data.Packets.Count].Count = count;
-        State.Data.Packets.Packets[State.Data.Packets.Count].Size = count + 2;
+        State.Data.Packets.Packets[State.Data.Packets.Count].PrimitiveCount = count;
+        State.Data.Packets.Packets[State.Data.Packets.Count].VertexCount = count + 2;
 
         State.Data.Packets.Count++;
 
@@ -2402,7 +2395,7 @@ namespace RendererModule
 
         if (result != RENDERER_MODULE_SUCCESS)
         {
-            if (SelectBasicRendererState(actual, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
+            if (SelectBasicRendererState(state, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
 
             result = RENDERER_MODULE_SUCCESS;
         }

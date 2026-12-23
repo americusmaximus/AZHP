@@ -120,7 +120,7 @@ namespace RendererModule
     struct RendererPacket
     {
         D3DPRIMITIVETYPE Type;
-        u32 Count, Size;
+        u32 PrimitiveCount, VertexCount;
     };
 
     struct TextureStage
