@@ -1221,61 +1221,6 @@ namespace RendererModule
 
             result = RENDERER_MODULE_SUCCESS; break;
         }
-        case RENDERER_MODULE_STATE_SELECT_ANTI_ALIAS_STATE:
-        case RENDERER_MODULE_STATE_SELECT_LOG_LAMBDA:
-        case RENDERER_MODULE_STATE_SELECT_EXECUTE_LAMBDA:
-        case RENDERER_MODULE_STATE_SELECT_LOCK_WINDOW_LAMBDA:
-        case RENDERER_MODULE_STATE_SELECT_WINDOW_LOCK_STATE:
-        case RENDERER_MODULE_STATE_SELECT_LINE_VERTEX_SIZE:
-        case RENDERER_MODULE_STATE_SELECT_VERSION:
-        case RENDERER_MODULE_STATE_SELECT_MEMORY_ALLOCATE_LAMBDA:
-        case RENDERER_MODULE_STATE_SELECT_MEMORY_RELEASE_LAMBDA:
-        case RENDERER_MODULE_STATE_34:
-        case RENDERER_MODULE_STATE_37:
-        case RENDERER_MODULE_STATE_ACQUIRE_RENDERER_INSTANCE:
-        case RENDERER_MODULE_STATE_SELECT_SELECT_STATE_LAMBDA:
-        case RENDERER_MODULE_STATE_SELECT_BACK_BUFFER_STATE:
-        case RENDERER_MODULE_STATE_SELECT_PALETTE:
-        case RENDERER_MODULE_STATE_45:
-        case RENDERER_MODULE_STATE_55:
-        case RENDERER_MODULE_STATE_SELECT_DISPLAY_STATE:
-        case RENDERER_MODULE_STATE_SELECT_GAME_WINDOW_INDEX:
-        case RENDERER_MODULE_STATE_SELECT_SHAMELESS_PLUG_STATE:
-        case RENDERER_MODULE_STATE_62:
-        case RENDERER_MODULE_STATE_SELECT_WINDOW_MODE_ACTIVE_STATE:
-        case RENDERER_MODULE_STATE_INDEX_SIZE:
-        case RENDERER_MODULE_STATE_SELECT_LOG_STATE:
-        case RENDERER_MODULE_STATE_72:
-        case RENDERER_MODULE_STATE_77:
-        case RENDERER_MODULE_STATE_78:
-        case RENDERER_MODULE_STATE_79:
-        case RENDERER_MODULE_STATE_80:
-        case RENDERER_MODULE_STATE_81:
-        case RENDERER_MODULE_STATE_82:
-        case RENDERER_MODULE_STATE_83:
-        case RENDERER_MODULE_STATE_84:
-        case RENDERER_MODULE_STATE_85:
-        case RENDERER_MODULE_STATE_86:
-        case RENDERER_MODULE_STATE_87:
-        case RENDERER_MODULE_STATE_88:
-        case RENDERER_MODULE_STATE_89:
-        case RENDERER_MODULE_STATE_90:
-        case RENDERER_MODULE_STATE_91:
-        case RENDERER_MODULE_STATE_92:
-        case RENDERER_MODULE_STATE_93:
-        case RENDERER_MODULE_STATE_94:
-        case RENDERER_MODULE_STATE_95:
-        case RENDERER_MODULE_STATE_96:
-        case RENDERER_MODULE_STATE_97:
-        case RENDERER_MODULE_STATE_98:
-        case RENDERER_MODULE_STATE_99:
-        case RENDERER_MODULE_STATE_100:
-        case RENDERER_MODULE_STATE_SELECT_TOGGLE_STATE_ALTERNATIVE:
-        {
-            if (SelectBasicRendererState(RENDERER_MODULE_STATE_SELECT_WINDOW, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
-
-            result = RENDERER_MODULE_SUCCESS; break;
-        }
         case RENDERER_MODULE_STATE_SELECT_ALPHA_BLEND_STATE:
         {
             switch ((u32)value)
@@ -1308,10 +1253,6 @@ namespace RendererModule
 
             result = RENDERER_MODULE_SUCCESS; break;
         }
-        case RENDERER_MODULE_STATE_SELECT_CHROMATIC_COLOR:
-        case RENDERER_MODULE_STATE_SELECT_LINE_WIDTH:
-        case RENDERER_MODULE_STATE_SELECT_FLAT_FANS_STATE:
-        case RENDERER_MODULE_STATE_SELECT_TOGGLE_STATE: { result = RENDERER_MODULE_SUCCESS; break; }
         case RENDERER_MODULE_STATE_SELECT_TEXTURE_ADDRESS_STATE:
         {
             switch ((u32)value)
@@ -2184,6 +2125,14 @@ namespace RendererModule
 
             result = RENDERER_MODULE_SUCCESS; break;
         }
+        case RENDERER_MODULE_STATE_ACQUIRE_DEVICE_CAPABILITIES_DX8:
+        {
+            if (value == NULL) { return NULL; }
+
+            CopyMemory(value, &State.Device.Capabilities, sizeof(RendererModuleDeviceCapabilities8));
+
+            return (addr)value;
+        }
         case RENDERER_MODULE_STATE_SELECT_SOURCE_BLEND_STATE_DX8:
         {
             switch ((u32)value)
@@ -2340,84 +2289,6 @@ namespace RendererModule
 
             result = RENDERER_MODULE_SUCCESS; break;
         }
-        case RENDERER_MODULE_STATE_ACQUIRE_BACK_RENDERER_SURFACE:
-        case RENDERER_MODULE_STATE_414:
-        case RENDERER_MODULE_STATE_SELECT_BUMP_MAPPING_MATRIX:
-        case RENDERER_MODULE_STATE_SELECT_BUMP_MAPPING_LUMINANCE_SCALE:
-        case RENDERER_MODULE_STATE_SELECT_BUMP_MAPPING_LUMINANCE_OFFSET:
-        case RENDERER_MODULE_STATE_SELECT_TOGGLE_ACTIVE_STATE:
-        case RENDERER_MODULE_STATE_TEST_COOPERATIVE_LEVEL:
-        case RENDERER_MODULE_STATE_SELECT_TRANSFORM_PROJECTION:
-        case RENDERER_MODULE_STATE_SELECT_TRANSFORM_MULTIPLY_WORLD:
-        case RENDERER_MODULE_STATE_SELECT_TRANSFORM_MULTIPLY_VIEW:
-        case RENDERER_MODULE_STATE_SELECT_TRANSFORM_MULTIPLY_PROJECTION:
-        case RENDERER_MODULE_STATE_ACQUIRE_TRANSFORM_WORLD:
-        case RENDERER_MODULE_STATE_ACQUIRE_TRANSFORM_VIEW:
-        case RENDERER_MODULE_STATE_ACQUIRE_TRANSFORM_PROJECTION:
-        case RENDERER_MODULE_STATE_SELECT_CLIPPING_STATE:
-        case RENDERER_MODULE_STATE_SELECT_LIGHTING_STATE:
-        case 0x1ba:
-        case 0x1bb:
-        case 0x1bc:
-        case 0x1bd:
-        case 0x1be:
-        case 0x1bf:
-        case 0x1c0:
-        case 0x1c1:
-        case 0x1c2:
-        case 0x1c3:
-        case 0x1c4:
-        case 0x1c5:
-        case 0x1c6:
-        case 0x1c7:
-        case 0x1c8:
-        case 0x1c9:
-        case 0x1ca:
-        case 0x1cb:
-        case 0x1cc:
-        case 0x1cd:
-        case 0x1ce:
-        case 0x1cf:
-        case 0x1d0:
-        case 0x1d1:
-        case 0x1d2:
-        case 0x1d3:
-        case 0x1d4:
-        case 0x1d5:
-        case 0x1d6:
-        case 0x1d7:
-        case 0x1d8:
-        case 0x1d9:
-        case 0x1da:
-        case 0x1db:
-        case 0x1dc:
-        case 0x1dd:
-        case 0x1de:
-        case 0x1df:
-        case 0x1e0:
-        case 0x1e1:
-        case 0x1e2:
-        case 0x1e3:
-        case 0x1e4:
-        case 0x1e5:
-        case 0x1e6:
-        case 0x1e7:
-        case 0x1e8:
-        case 0x1e9:
-        case 0x1ea:
-        case 0x1eb:
-        case 0x1ec:
-        case RENDERER_MODULE_STATE_493:
-        case RENDERER_MODULE_STATE_494:
-        case RENDERER_MODULE_STATE_495:
-        case RENDERER_MODULE_STATE_496:
-        case RENDERER_MODULE_STATE_497:
-        case RENDERER_MODULE_STATE_498:
-        {
-            if (SelectBasicRendererState(actual, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
-
-            result = RENDERER_MODULE_SUCCESS; break;
-        }
         case RENDERER_MODULE_STATE_SELECT_TOGGLE_RENDERER_LAMBDA_DX8:
         {
             if (value != NULL) { State.Lambdas.ToggleRenderer = (RENDERERMODULETOGGLERENDERERLAMBDA)value; }
@@ -2527,17 +2398,14 @@ namespace RendererModule
 
             result = RENDERER_MODULE_SUCCESS; break;
         }
-        default:
+        }
+
+        if (result != RENDERER_MODULE_SUCCESS)
         {
-            if (value == NULL) { return NULL; }
+            if (SelectBasicRendererState(actual, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
 
-            CopyMemory(value, &State.Device.Capabilities, sizeof(RendererModuleDeviceCapabilities8));
-
-            return (addr)value;
+            result = RENDERER_MODULE_SUCCESS;
         }
-        }
-
-        SelectRendererStateValue(state, value);
 
         return result;
     }
