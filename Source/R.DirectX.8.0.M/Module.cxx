@@ -2464,6 +2464,8 @@ namespace RendererModule
 
             State.DX.Device->SetRenderState(D3DRS_CLIPPING, (DWORD)value);
 
+            SelectBasicRendererState(state, value);
+
             result = RENDERER_MODULE_SUCCESS; break;
         }
         }
