@@ -301,7 +301,7 @@ namespace RendererModule
 
         if (RendererShadeMode == RENDERER_MODULE_SHADE_FLAT) { vertex->Color = GRAPCHICS_COLOR_WHITE; }
 
-        if (State.Settings.IsFogActive && RendererFogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
+        if (State.Settings.IsFogStateActive && RendererFogState == RENDERER_MODULE_FOG_ACTIVE_ALPHAS)
         {
             const s32 indx = (s32)roundf(((1.0f / vertex->RHW) / 65535.0f) * 255.0f);
 

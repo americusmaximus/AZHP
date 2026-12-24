@@ -1411,7 +1411,7 @@ namespace RendererModule
             {
                 SelectRendererState(D3DRS_FOGENABLE, FALSE);
 
-                State.Settings.IsFogActive = FALSE;
+                State.Settings.IsFogStateActive = FALSE;
 
                 break;
             }
@@ -1419,7 +1419,7 @@ namespace RendererModule
             {
                 SelectRendererState(D3DRS_FOGENABLE, TRUE);
 
-                State.Settings.IsFogActive = TRUE;
+                State.Settings.IsFogStateActive = TRUE;
 
                 break;
             }
@@ -1431,7 +1431,7 @@ namespace RendererModule
                 SelectRendererState(D3DRS_FOGVERTEXMODE, D3DFOG_NONE);
                 SelectRendererState(D3DRS_FOGCOLOR, RendererFogColor);
 
-                RendererFogState = (u32)value;
+                RendererFogState = RENDERER_MODULE_FOG_ACTIVE_LINEAR;
 
                 break;
             }
@@ -1442,7 +1442,7 @@ namespace RendererModule
                 SelectRendererState(D3DRS_FOGVERTEXMODE, D3DFOG_NONE);
                 SelectRendererState(D3DRS_FOGCOLOR, RendererFogColor);
 
-                RendererFogState = (u32)value;
+                RendererFogState = RENDERER_MODULE_FOG_ACTIVE_EXP;
 
                 break;
             }
@@ -1453,7 +1453,7 @@ namespace RendererModule
                 SelectRendererState(D3DRS_FOGVERTEXMODE, D3DFOG_NONE);
                 SelectRendererState(D3DRS_FOGCOLOR, RendererFogColor);
 
-                RendererFogState = (u32)value;
+                RendererFogState = RENDERER_MODULE_FOG_ACTIVE_EXP2;
 
                 break;
             }

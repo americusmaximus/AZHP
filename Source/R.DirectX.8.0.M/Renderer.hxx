@@ -63,9 +63,9 @@ SOFTWARE.
 #define MAKEPIXELFORMAT(x) (x & 0xFF)
 
 #if !defined(__WATCOMC__) && _MSC_VER <= 1200
-inline void LOGERROR(...) {}
-inline void LOGWARNING(...) {}
-inline void LOGMESSAGE(...) {}
+inline void LOGERROR(...) { }
+inline void LOGWARNING(...) { }
+inline void LOGMESSAGE(...) { }
 #else
 #define LOGERROR(...) Message(RENDERER_MODULE_MESSAGE_SEVERITY_ERROR, __VA_ARGS__)
 #define LOGWARNING(...) Message(RENDERER_MODULE_MESSAGE_SEVERITY_WARNING, __VA_ARGS__)
@@ -270,7 +270,7 @@ namespace RendererModule
         {
             BOOL IsWindowMode;                              // 0x6001ed50
 
-            BOOL IsFogActive;                               // 0x6001edd0
+            BOOL IsFogStateActive;                               // 0x6001edd0
 
             u32 Cull;                                       // 0x6001ef04
         } Settings;
