@@ -346,11 +346,9 @@ namespace RendererModule
         {
             const HRESULT result = State.DX.Device->TestCooperativeLevel();
 
-            if (result == D3DERR_DEVICENOTRESET || result == D3D_OK)
-            {
-                return TRUE;
-            }
-            else { Sleep(100); }
+            if (result == D3DERR_DEVICENOTRESET || result == D3D_OK) { return TRUE; }
+
+            Sleep(100);
         }
 
         return FALSE;
@@ -692,8 +690,8 @@ namespace RendererModule
     // 0x60004140
     BOOL AcquireRendererDeviceScreenDepthFormat(u32* bits, D3DFORMAT* result)
     {
-        const D3DFORMAT x16[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_R5G6B5 };
-        const D3DFORMAT x32[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_X8R8G8B8, D3DFMT_X8R8G8B8 };
+        const D3DFORMAT x16[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_X8R8G8B8 };
+        const D3DFORMAT x32[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_X8R8G8B8, D3DFMT_R5G6B5 };
 
         if (State.DX.Instance != NULL)
         {
@@ -709,8 +707,9 @@ namespace RendererModule
                     {
                         if (AcquireRendererDeviceScreenDepthFormatDetails(State.Device.Index, formats[x], formats[x], result))
                         {
-                            if (formats[x] == D3DFMT_R5G6B5) { *bits = GRAPHICS_BITS_PER_PIXEL_16; }
-                            else if (formats[x] == D3DFMT_X8R8G8B8) { *bits = GRAPHICS_BITS_PER_PIXEL_32; }
+                            *bits = formats[x] == D3DFMT_R5G6B5
+                                ? GRAPHICS_BITS_PER_PIXEL_16
+                                : GRAPHICS_BITS_PER_PIXEL_32;
 
                             return TRUE;
                         }
