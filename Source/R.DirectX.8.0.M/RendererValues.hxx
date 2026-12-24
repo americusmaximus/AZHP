@@ -53,7 +53,7 @@ namespace RendererModuleValues
     extern RendererModule::RendererModuleDescriptor2 ModuleDescriptor;          // 0x600428c0
     extern RendererModule::RendererModuleDescriptorDeviceCapabilities ModuleDescriptorDeviceCapabilities[MAX_DEVICE_CAPABILITIES_COUNT]; // 0x600429a0
 
-    extern s32 RendererTextureFormatStates[MAX_USABLE_TEXTURE_FORMAT_COUNT];    // 0x6001d9e0
+    extern s32 RendererTextureFormatStates[MAX_TEXTURE_FORMAT_COUNT];           // 0x6001d9e0
 
     extern s32 UnknownArray06[MAX_ACTIVE_UNKNOWN_COUNT];                        // 0x6001c010 // TODO
 

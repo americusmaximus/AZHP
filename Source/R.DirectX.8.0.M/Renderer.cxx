@@ -64,18 +64,18 @@ namespace RendererModule
     }
 
     // 0x60001910
-    void ModifyRendererSurface(IDirect3DSurface8* surface, const u32 count)
+    void SelectObjectReferenceCount(IUnknown* object, const u32 count)
     {
-        if (surface == NULL) { return; }
+        if (object == NULL) { return; }
 
-        u32 actual = surface->AddRef() - 1;
+        u32 actual = object->AddRef() - 1;
 
-        surface->Release();
+        object->Release();
 
         if (actual != count)
         {
-            while (actual < count) { actual = surface->AddRef(); }
-            while (count < actual) { actual = surface->Release(); }
+            while (actual < count) { actual = object->AddRef(); }
+            while (count < actual) { actual = object->Release(); }
         }
     }
 
@@ -1090,7 +1090,7 @@ namespace RendererModule
             }
         }
 
-        for (u32 x = 0; x < MAX_USABLE_TEXTURE_FORMAT_COUNT; x++)
+        for (u32 x = 0; x < MAX_TEXTURE_FORMAT_COUNT; x++)
         {
             RendererTextureFormatStates[x] = State.Textures.Formats[x] != D3DFMT_UNKNOWN;
         }

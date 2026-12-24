@@ -44,10 +44,8 @@ SOFTWARE.
 #define MAX_TEXTURE_PALETTE_COLOR_COUNT             256
 #define MAX_RENDERER_DEVICE_DEPTH_FORMAT_COUNT      5
 #define MAX_RENDERER_DEVICE_FORMAT_COUNT            2
-#define MAX_TEXTURE_FORMAT_COUNT                    34
 #define MAX_TEXTURE_STAGE_COUNT                     8
 #define MAX_RENDERER_SAVE_STATE_COUNT               256 /* ORIGINAL: 120 */
-#define MAX_USABLE_TEXTURE_FORMAT_COUNT             34
 #define MAX_VERTEX_BUFFER_SIZE                      2621400
 #define MAX_VERTEX_COUNT                            65535
 #define MAX_WINDOW_COUNT                            256
@@ -83,7 +81,7 @@ namespace Renderer
         u32 Width;                      // 0x4
         u32 Height;                     // 0x8
         u32 PixelFormat;                // 0xC
-        u32 PaletteMode;                // 0x10
+        u32 Options;                    // 0x10
         u32 MipMapCount;                // 0x14
         u32 Stage;                      // 0x18
         RendererTexture* Previous;      // 0x1C
@@ -350,12 +348,12 @@ namespace RendererModule
     void InitializeRendererState(void);
     void InitializeRendererStates(void);
     void InitializeViewPort(void);
-    void ModifyRendererSurface(IDirect3DSurface8* surface, const u32 count);
     void ReleaseRendererModule(void);
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);
     void RenderPackets(void);
     void RenderScene(void);
+    void SelectObjectReferenceCount(IUnknown* object, const u32 count);
     void SelectRendererFogAlphas(const u8* input, u8* output);
     void SelectRendererStateValue(const u32 state, void* value);
     void UpdateVertex(Renderer::RTLVX* vertex);
