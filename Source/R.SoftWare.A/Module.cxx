@@ -54,8 +54,8 @@ namespace RendererModule
         ModuleDescriptor.MaximumTextureHeight = 256;
         ModuleDescriptor.MultipleTextureHeight = 1;
 
-        ModuleDescriptor.VideoMemorySize = 0;
-        ModuleDescriptor.TotalMemorySize = MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+        ModuleDescriptor.MemorySize = 0;
+        ModuleDescriptor.MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_UNKNOWN;
 
         ModuleDescriptor.ClipAlign = 0;
 

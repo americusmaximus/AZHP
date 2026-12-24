@@ -28,7 +28,6 @@ namespace RendererModuleValues
 {
     extern u32 RendererShadeMode;                                               // 0x6001c038
     extern u32 RendererClearColor;                                              // 0x6001c03c
-
     extern BOOL RendererToggleState;                                            // 0x6001c040
 
     extern BOOL IsRendererInit;                                                 // 0x6001c07c

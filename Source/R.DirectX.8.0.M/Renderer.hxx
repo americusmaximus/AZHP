@@ -53,7 +53,6 @@ SOFTWARE.
 #define MIN_SIMULTANEOUS_TEXTURE_COUNT              1
 #define MIN_WINDOW_INDEX                            8
 #define RENDERER_DEVICE_DEPTH_FORMAT_COUNT          5
-#define RENDERER_DEVICE_FORMAT_COUNT                2
 
 #define RENDERER_MAX_ALLOWED_STATE_RANGE_COUNT      6
 
@@ -327,7 +326,7 @@ namespace RendererModule
     BOOL SelectRendererMaterial(const u32 color);
     BOOL SelectRendererState(const D3DRENDERSTATETYPE type, const DWORD value);
     BOOL SelectRendererTextureStage(const u32 stage, const D3DTEXTURESTAGESTATETYPE type, const DWORD value);
-    D3DFORMAT AcquireRendererTextureFormat(const u32 indx);
+    D3DFORMAT AcquireRendererTextureFormat(const u32 format);
     inline u32 AcquireNormal(const f32x3* a, const f32x3* b, const f32x3* c) { const s32 value = (s32)((b->X - a->X) * (c->Y - a->Y) - (c->X - a->X) * (b->Y - a->Y)); return *(u32*)&value; }
     s32 AcquireRendererStateIndex(const u32 state);
     s32 AcquireSettingsValue(const s32 value, const char* section, const char* name);

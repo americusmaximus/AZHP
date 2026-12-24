@@ -514,11 +514,11 @@ namespace RendererModule
 
                         caps.dwCaps = DDSCAPS_LOCALVIDMEM | DDSCAPS_VIDEOMEMORY | DDSCAPS_TEXTURE;
 
-                        ModuleDescriptor.VideoMemorySize = 0;
+                        ModuleDescriptor.MemorySize = 0;
 
                         if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
                         {
-                            ModuleDescriptor.VideoMemorySize = free;
+                            ModuleDescriptor.MemorySize = free;
                         }
                     }
 
@@ -528,12 +528,9 @@ namespace RendererModule
 
                         caps.dwCaps = DDSCAPS_NONLOCALVIDMEM | DDSCAPS_VIDEOMEMORY | DDSCAPS_TEXTURE;
 
-                        ModuleDescriptor.TotalMemorySize = 0;
+                        const HRESULT result = State.DX.Instance->GetAvailableVidMem(&caps, &total, &free);
 
-                        if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
-                        {
-                            ModuleDescriptor.TotalMemorySize = free;
-                        }
+                        ModuleDescriptor.MemoryType = result == DD_OK ? free : 0;
                     }
                 }
 

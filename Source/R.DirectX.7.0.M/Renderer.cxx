@@ -410,15 +410,17 @@ namespace RendererModule
                 {
                     State.Settings.MaxAvailableMemory = total;
 
-                    ModuleDescriptor.VideoMemorySize = total;
-                    ModuleDescriptor.TotalMemorySize = 3; // TODO
+                    ModuleDescriptor.MemorySize = total;
+                    ModuleDescriptor.MemoryType =
+                        RENDERER_MODULE_TEXTURE_LOCATION_NON_LOCAL_VIDEO_MEMORY
+                        | RENDERER_MODULE_TEXTURE_LOCATION_LOCAL_VIDEO_MEMORY;
                 }
                 else
                 {
-                    State.Settings.MaxAvailableMemory = MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+                    State.Settings.MaxAvailableMemory = MIN_DEVICE_AVAILABLE_VIDEO_MEMORY;
 
-                    ModuleDescriptor.VideoMemorySize = 0;
-                    ModuleDescriptor.TotalMemorySize = 0; // TODO
+                    ModuleDescriptor.MemorySize = 0;
+                    ModuleDescriptor.MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
                 }
             }
 
@@ -432,7 +434,7 @@ namespace RendererModule
 
                 State.Settings.MaxAvailableMemory = result == DD_OK
                     ? height * pitch + total
-                    : MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+                    : MIN_DEVICE_AVAILABLE_VIDEO_MEMORY;
             }
 
             {
@@ -443,7 +445,7 @@ namespace RendererModule
 
                 if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
                 {
-                    if (total != 0) { ModuleDescriptor.TotalMemorySize = ModuleDescriptor.TotalMemorySize | 0x8000; } // TODO
+                    if (total != 0) { ModuleDescriptor.MemoryType |= RENDERER_MODULE_TEXTURE_LOCATION_UNKNOWN; }
                 }
             }
         }
@@ -704,15 +706,17 @@ namespace RendererModule
                         {
                             State.Settings.MaxAvailableMemory = total;
 
-                            ModuleDescriptor.VideoMemorySize = total;
-                            ModuleDescriptor.TotalMemorySize = 3; // TODO
+                            ModuleDescriptor.MemorySize = total;
+                            ModuleDescriptor.MemoryType =
+                                RENDERER_MODULE_TEXTURE_LOCATION_NON_LOCAL_VIDEO_MEMORY
+                                | RENDERER_MODULE_TEXTURE_LOCATION_LOCAL_VIDEO_MEMORY;
                         }
                         else
                         {
-                            State.Settings.MaxAvailableMemory = MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+                            State.Settings.MaxAvailableMemory = MIN_DEVICE_AVAILABLE_VIDEO_MEMORY;
 
-                            ModuleDescriptor.VideoMemorySize = 0;
-                            ModuleDescriptor.TotalMemorySize = 0; // TODO
+                            ModuleDescriptor.MemorySize = 0;
+                            ModuleDescriptor.MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
                         }
                     }
 
@@ -726,9 +730,9 @@ namespace RendererModule
 
                         State.Settings.MaxAvailableMemory = result == DD_OK
                             ? height * pitch + total
-                            : MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+                            : MIN_DEVICE_AVAILABLE_VIDEO_MEMORY;
 
-                        ModuleDescriptor.VideoMemorySize = State.Settings.MaxAvailableMemory;
+                        ModuleDescriptor.MemorySize = State.Settings.MaxAvailableMemory;
                     }
 
                     {
@@ -739,7 +743,7 @@ namespace RendererModule
 
                         if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
                         {
-                            if (total != 0) { ModuleDescriptor.TotalMemorySize = ModuleDescriptor.TotalMemorySize | 0x8000; } // TODO
+                            if (total != 0) { ModuleDescriptor.MemoryType |= RENDERER_MODULE_TEXTURE_LOCATION_UNKNOWN; }
                         }
                     }
                 }
@@ -1049,7 +1053,7 @@ namespace RendererModule
 
         if (caps.dwDevCaps & D3DDEVCAPS_SEPARATETEXTUREMEMORIES)
         {
-            ModuleDescriptor.VideoMemorySize = ModuleDescriptor.VideoMemorySize / caps.wMaxSimultaneousTextures;
+            ModuleDescriptor.MemorySize /= caps.wMaxSimultaneousTextures;
         }
 
         State.Device.Capabilities.IsTransformLightBufferSystemMemoryAvailable = (caps.dwDevCaps & D3DDEVCAPS_TLVERTEXSYSTEMMEMORY) != 0;
@@ -1766,7 +1770,7 @@ namespace RendererModule
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_DXT5] = INVALID_TEXTURE_FORMAT_INDEX;
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_15] = INVALID_TEXTURE_FORMAT_INDEX;
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_V8U8] = INVALID_TEXTURE_FORMAT_INDEX;
-        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_17] = INVALID_TEXTURE_FORMAT_INDEX;
+        State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_X8L8V8U8] = INVALID_TEXTURE_FORMAT_INDEX;
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_BUMPDUDV_1] =
             AcquireRendererDeviceTextureFormatIndex(0, 0, 8, 8, 0, 0, 1);
         State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_BUMPDUDV_2] =
@@ -1805,8 +1809,8 @@ namespace RendererModule
             State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_15] != INVALID_TEXTURE_FORMAT_INDEX;
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_V8U8] =
             State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_V8U8] != INVALID_TEXTURE_FORMAT_INDEX;
-        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_17] =
-            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_17] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_X8L8V8U8] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_X8L8V8U8] != INVALID_TEXTURE_FORMAT_INDEX;
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_BUMPDUDV_1] =
             State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_BUMPDUDV_1] != INVALID_TEXTURE_FORMAT_INDEX;
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_BUMPDUDV_2] =
@@ -2203,8 +2207,8 @@ namespace RendererModule
         desc->ClipAlign = AcquireSettingsValue(desc->ClipAlign, section, "clipalign");
         desc->MaximumSimultaneousTextures = AcquireSettingsValue(desc->MaximumSimultaneousTextures, section, "numstages");
         desc->SubType = AcquireSettingsValue(desc->SubType, section, "subtype");
-        desc->VideoMemorySize = AcquireSettingsValue(desc->VideoMemorySize, section, "textureramsize");
-        desc->TotalMemorySize = AcquireSettingsValue(desc->TotalMemorySize, section, "textureramtype");
+        desc->MemorySize = AcquireSettingsValue(desc->MemorySize, section, "textureramsize");
+        desc->MemoryType = AcquireSettingsValue(desc->MemoryType, section, "textureramtype");
         desc->DXV = AcquireSettingsValue(desc->DXV, section, "dxversion");
     }
 

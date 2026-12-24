@@ -166,7 +166,7 @@ namespace RendererModule
 
                                 const HRESULT result = State.DX.Instance->GetAvailableVidMem(&caps, &total, &free);
 
-                                ModuleDescriptor.VideoMemorySize = result == DD_OK ? free : 0;
+                                ModuleDescriptor.MemorySize = result == DD_OK ? free : 0;
                             }
 
                             {
@@ -178,7 +178,8 @@ namespace RendererModule
 
                                 const HRESULT result = State.DX.Instance->GetAvailableVidMem(&caps, &total, &free);
 
-                                ModuleDescriptor.TotalMemorySize = result == DD_OK ? total : 0; // TODO
+                                ModuleDescriptor.MemoryType =
+                                    result == DD_OK ? total : RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
                             }
                         }
 
@@ -401,7 +402,7 @@ namespace RendererModule
 
                         State.Settings.MaxAvailableMemory = result == DD_OK
                             ? height * pitch + total
-                            : MIN_DEVICE_AVAIABLE_VIDEO_MEMORY;
+                            : MIN_DEVICE_AVAILABLE_VIDEO_MEMORY;
                     }
 
                     {
@@ -412,13 +413,15 @@ namespace RendererModule
 
                         if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
                         {
-                            ModuleDescriptor.TotalMemorySize = 3; // TODO
-                            ModuleDescriptor.VideoMemorySize = total;
+                            ModuleDescriptor.MemoryType =
+                                RENDERER_MODULE_TEXTURE_LOCATION_NON_LOCAL_VIDEO_MEMORY
+                                | RENDERER_MODULE_TEXTURE_LOCATION_LOCAL_VIDEO_MEMORY;
+                            ModuleDescriptor.MemorySize = total;
                         }
                         else
                         {
-                            ModuleDescriptor.TotalMemorySize = 0; // TODO
-                            ModuleDescriptor.VideoMemorySize = 0;
+                            ModuleDescriptor.MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
+                            ModuleDescriptor.MemorySize = 0;
                         }
                     }
 
@@ -430,7 +433,7 @@ namespace RendererModule
 
                         if (State.DX.Instance->GetAvailableVidMem(&caps, &total, &free) == DD_OK)
                         {
-                            if (total != 0) { ModuleDescriptor.TotalMemorySize = ModuleDescriptor.TotalMemorySize | 0x8000; } // TODO
+                            if (total != 0) { ModuleDescriptor.MemoryType |= RENDERER_MODULE_TEXTURE_LOCATION_UNKNOWN; }
                         }
                     }
                 }

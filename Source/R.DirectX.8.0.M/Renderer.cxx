@@ -100,7 +100,13 @@ namespace RendererModule
     // 0x60001b70
     u32 ToggleRenderer(void)
     {
-        if (State.DX.Device->TestCooperativeLevel() != D3D_OK)
+        if (State.DX.Device->TestCooperativeLevel() == D3D_OK)
+        {
+            State.DX.Device->Present(NULL, NULL, State.Window.HWND, NULL);
+
+            return RENDERER_MODULE_SUCCESS;
+        }
+        else
         {
             if (RendererToggleState)
             {
@@ -118,11 +124,11 @@ namespace RendererModule
                     if (State.DX.Device->Reset(&State.Device.Presentation) == D3D_OK)
                     {
                         if (State.Lambdas.ToggleRenderer != NULL) { State.Lambdas.ToggleRenderer(TRUE); }
+
+                        RendererToggleState = TRUE;
+
+                        return RENDERER_MODULE_SUCCESS;
                     }
-
-                    RendererToggleState = TRUE;
-
-                    return RENDERER_MODULE_SUCCESS;
                 }
 
                 if (State.Lambdas.ToggleRendererWait != NULL) { State.Lambdas.ToggleRendererWait(State.Lambdas.ToggleRendererWaitContext); }
@@ -130,10 +136,6 @@ namespace RendererModule
                 Sleep(10);
             }
         }
-
-        State.DX.Device->Present(NULL, NULL, State.Window.HWND, NULL);
-
-        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60001c40
@@ -229,7 +231,9 @@ namespace RendererModule
                 case D3DPT_TRIANGLELIST: { list = TRUE; break; }
                 case D3DPT_LINESTRIP:
                 case D3DPT_TRIANGLESTRIP:
-                case D3DPT_TRIANGLEFAN: { if (State.Data.Packets.Count + 1 >= MAX_RENDER_PACKET_COUNT) { result = TRUE; } break; }
+                case D3DPT_TRIANGLEFAN:
+                {
+                    if (State.Data.Packets.Count + 1 >= MAX_RENDER_PACKET_COUNT) { result = TRUE; } break; }
                 }
             }
             else if (State.Data.Packets.Count + 1 >= MAX_RENDER_PACKET_COUNT) { result = TRUE; }
@@ -245,7 +249,7 @@ namespace RendererModule
 
             switch (type)
             {
-            case D3DPT_LINELIST: { items = items + count / 2; break; }
+            case D3DPT_LINELIST: { items = items + (count / 2); break; }
             case D3DPT_LINESTRIP: { items = (items - 1) + count; break; }
             case D3DPT_TRIANGLELIST: { items = items + (count / 3);  break; }
             case D3DPT_POINTLIST: { items = items + count; break; }
@@ -338,13 +342,15 @@ namespace RendererModule
     // 0x60002f30
     BOOL RestoreRendererSurfaces(void)
     {
-        for (u32 x = 0; x < 4; x++)
+        for (u32 x = 0; x < 5; x++)
         {
             const HRESULT result = State.DX.Device->TestCooperativeLevel();
 
-            if (result == D3DERR_DEVICENOTRESET || result == D3D_OK) { return TRUE; }
-
-            Sleep(100);
+            if (result == D3DERR_DEVICENOTRESET || result == D3D_OK)
+            {
+                return TRUE;
+            }
+            else { Sleep(100); }
         }
 
         return FALSE;
@@ -500,7 +506,7 @@ namespace RendererModule
             if (State.Scene.IsActive)
             {
                 ToggleGameWindow();
-                SyncGameWindow(0);
+                SyncGameWindow(RENDERER_MODULE_SYNC_NORMAL);
             }
 
             ResetTextures();
@@ -552,8 +558,7 @@ namespace RendererModule
 
                     if (State.Device.Presentation.EnableAutoDepthStencil)
                     {
-                        ModuleDescriptor.Capabilities.Capabilities[x].Unk03 =
-                            ModuleDescriptor.Capabilities.Capabilities[x].Unk03 + 1;
+                        ModuleDescriptor.Capabilities.Capabilities[x].Unk03++;
                     }
                 }
             }
@@ -687,21 +692,28 @@ namespace RendererModule
     // 0x60004140
     BOOL AcquireRendererDeviceScreenDepthFormat(u32* bits, D3DFORMAT* result)
     {
-        const D3DFORMAT x16[RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_X8R8G8B8 };
-        const D3DFORMAT x32[RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_X8R8G8B8, D3DFMT_R5G6B5 };
+        const D3DFORMAT x16[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_R5G6B5 };
+        const D3DFORMAT x32[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_X8R8G8B8, D3DFMT_X8R8G8B8 };
 
         if (State.DX.Instance != NULL)
         {
             const D3DFORMAT* formats = (*bits == GRAPHICS_BITS_PER_PIXEL_32) ? x32 : x16;
 
-            for (u32 x = 0; x < RENDERER_DEVICE_FORMAT_COUNT; x++)
+            for (u32 x = 0; x < MAX_RENDERER_DEVICE_FORMAT_COUNT; x++)
             {
-                if (State.DX.Instance->CheckDeviceType(State.Device.Index, D3DDEVTYPE_HAL, formats[x], formats[x], FALSE) == D3D_OK)
+                if (State.DX.Instance->CheckDeviceType(State.Device.Index,
+                    D3DDEVTYPE_HAL, formats[x], formats[x], FALSE) == D3D_OK)
                 {
-                    if (State.DX.Instance->CheckDeviceFormat(State.Device.Index, D3DDEVTYPE_HAL, formats[x],
-                        D3DUSAGE_RENDERTARGET, D3DRTYPE_SURFACE, formats[x]) == D3D_OK)
+                    if (State.DX.Instance->CheckDeviceFormat(State.Device.Index,
+                        D3DDEVTYPE_HAL, formats[x], D3DUSAGE_RENDERTARGET, D3DRTYPE_SURFACE, formats[x]) == D3D_OK)
                     {
-                        if (AcquireRendererDeviceScreenDepthFormatDetails(State.Device.Index, formats[x], formats[x], result)) { return TRUE; }
+                        if (AcquireRendererDeviceScreenDepthFormatDetails(State.Device.Index, formats[x], formats[x], result))
+                        {
+                            if (formats[x] == D3DFMT_R5G6B5) { *bits = GRAPHICS_BITS_PER_PIXEL_16; }
+                            else if (formats[x] == D3DFMT_X8R8G8B8) { *bits = GRAPHICS_BITS_PER_PIXEL_32; }
+
+                            return TRUE;
+                        }
                     }
                 }
             }
@@ -713,12 +725,12 @@ namespace RendererModule
     // 0x60004210
     void AcquireRendererDeviceMemorySize(void)
     {
-        ModuleDescriptor.TotalMemorySize = 0;
-        ModuleDescriptor.VideoMemorySize = State.DX.Device->GetAvailableTextureMem();
+        ModuleDescriptor.MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
+        ModuleDescriptor.MemorySize = State.DX.Device->GetAvailableTextureMem();
 
         if (MIN_SIMULTANEOUS_TEXTURE_COUNT < MaxRendererSimultaneousTextures)
         {
-            ModuleDescriptor.VideoMemorySize /= MaxRendererSimultaneousTextures;
+            ModuleDescriptor.MemorySize /= MaxRendererSimultaneousTextures;
         }
     }
 
@@ -767,14 +779,14 @@ namespace RendererModule
 
         if (State.Devices.Count == 0) { return State.Devices.Count; }
 
-        const static D3DFORMAT formats[RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_X1R5G5B5 };
+        const static D3DFORMAT formats[MAX_RENDERER_DEVICE_FORMAT_COUNT] = { D3DFMT_R5G6B5, D3DFMT_X1R5G5B5 };
 
         u32 count = 0;
         for (u32 x = 0; x < State.Devices.Count; x++)
         {
             BOOL found = FALSE;
 
-            for (u32 xx = 0; xx < RENDERER_DEVICE_FORMAT_COUNT; xx++)
+            for (u32 xx = 0; xx < MAX_RENDERER_DEVICE_FORMAT_COUNT; xx++)
             {
                 if (State.DX.Instance->CheckDeviceType(x, D3DDEVTYPE_HAL, formats[xx], formats[xx], FALSE) == D3D_OK) { found = TRUE; break; }
             }
@@ -799,9 +811,9 @@ namespace RendererModule
     // 0x600043e0
     BOOL AcquireRendererDeviceScreenDepthFormatDetails(const u32 device, const D3DFORMAT adapter, const D3DFORMAT target, D3DFORMAT* result)
     {
-        const D3DFORMAT x16[RENDERER_DEVICE_DEPTH_FORMAT_COUNT] =
+        const D3DFORMAT x16[MAX_RENDERER_DEVICE_DEPTH_FORMAT_COUNT] =
         { D3DFMT_D16, D3DFMT_D32, D3DFMT_D24S8, D3DFMT_D24X8, D3DFMT_D24X4S4 };
-        const D3DFORMAT x32[RENDERER_DEVICE_DEPTH_FORMAT_COUNT] =
+        const D3DFORMAT x32[MAX_RENDERER_DEVICE_DEPTH_FORMAT_COUNT] =
         { D3DFMT_D32, D3DFMT_D24S8, D3DFMT_D24X8, D3DFMT_D24X4S4, D3DFMT_D16 };
 
         const D3DFORMAT* formats = NULL;
@@ -813,7 +825,7 @@ namespace RendererModule
         default: { return TRUE; }
         }
 
-        for (u32 x = 0; x < RENDERER_DEVICE_DEPTH_FORMAT_COUNT; x++)
+        for (u32 x = 0; x < MAX_RENDERER_DEVICE_DEPTH_FORMAT_COUNT; x++)
         {
             if (State.DX.Instance->CheckDeviceFormat(device, D3DDEVTYPE_HAL, adapter, D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_SURFACE, formats[x]) == D3D_OK)
             {
@@ -1097,9 +1109,9 @@ namespace RendererModule
     }
 
     // 0x60005080
-    D3DFORMAT AcquireRendererTextureFormat(const u32 indx)
+    D3DFORMAT AcquireRendererTextureFormat(const u32 format)
     {
-        switch (indx)
+        switch (format)
         {
         case RENDERER_PIXEL_FORMAT_P8: { return D3DFMT_P8; }
         case RENDERER_PIXEL_FORMAT_R5G5B5: { return D3DFMT_A1R5G5B5; }
@@ -1331,8 +1343,8 @@ namespace RendererModule
         desc->ClipAlign = AcquireSettingsValue(desc->ClipAlign, section, "clipalign");
         desc->MaximumSimultaneousTextures = AcquireSettingsValue(desc->MaximumSimultaneousTextures, section, "numstages");
         desc->SubType = AcquireSettingsValue(desc->SubType, section, "subtype");
-        desc->VideoMemorySize = AcquireSettingsValue(desc->VideoMemorySize, section, "textureramsize");
-        desc->TotalMemorySize = AcquireSettingsValue(desc->TotalMemorySize, section, "textureramtype");
+        desc->MemorySize = AcquireSettingsValue(desc->MemorySize, section, "textureramsize");
+        desc->MemoryType = AcquireSettingsValue(desc->MemoryType, section, "textureramtype");
         desc->DXV = AcquireSettingsValue(desc->DXV, section, "dxversion");
     }
 
