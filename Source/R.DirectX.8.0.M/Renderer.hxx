@@ -270,7 +270,7 @@ namespace RendererModule
         {
             BOOL IsWindowMode;                              // 0x6001ed50
 
-            BOOL IsFogStateActive;                               // 0x6001edd0
+            BOOL IsFogStateActive;                          // 0x6001edd0
 
             u32 Cull;                                       // 0x6001ef04
         } Settings;
