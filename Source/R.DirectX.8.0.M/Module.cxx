@@ -101,16 +101,11 @@ namespace RendererModule
         vp.MinZ = 0.0f;
         vp.MaxZ = 1.0f;
 
-        if (State.DX.Device->SetViewport(&vp) != D3D_OK)
-        {
-            BeginRendererScene();
-
-            return RENDERER_MODULE_FAILURE;
-        }
+        const HRESULT result = State.DX.Device->SetViewport(&vp);
 
         BeginRendererScene();
 
-        return RENDERER_MODULE_SUCCESS;
+        return result == D3D_OK ? RENDERER_MODULE_SUCCESS : RENDERER_MODULE_FAILURE;
     }
 
     // 0x60001630

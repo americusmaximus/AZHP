@@ -1166,7 +1166,16 @@ namespace RendererModule
         case D3DFMT_UNKNOWN_16:
         case D3DFMT_UNKNOWN_17:
         case D3DFMT_UNKNOWN_18:
-        case D3DFMT_UNKNOWN_19: { return RENDERER_PIXEL_FORMAT_L8; }
+        case D3DFMT_UNKNOWN_19:
+        case D3DFMT_UNKNOWN_42:
+        case D3DFMT_UNKNOWN_43:
+        case D3DFMT_UNKNOWN_44:
+        case D3DFMT_UNKNOWN_45:
+        case D3DFMT_UNKNOWN_46:
+        case D3DFMT_UNKNOWN_47:
+        case D3DFMT_UNKNOWN_48:
+        case D3DFMT_UNKNOWN_49:
+        case D3DFMT_L8: { return RENDERER_PIXEL_FORMAT_L8; }
         case D3DFMT_R8G8B8: { return RENDERER_PIXEL_FORMAT_R8G8B8; }
         case D3DFMT_A8R8G8B8:
         case D3DFMT_X8R8G8B8: { return RENDERER_PIXEL_FORMAT_A8R8G8B8; }
@@ -1177,15 +1186,6 @@ namespace RendererModule
         case D3DFMT_A8: { return RENDERER_PIXEL_FORMAT_A8; }
         case D3DFMT_A8P8: { return RENDERER_PIXEL_FORMAT_A8P8; }
         case D3DFMT_P8: { return RENDERER_PIXEL_FORMAT_P8; }
-        case D3DFMT_UNKNOWN_42:
-        case D3DFMT_UNKNOWN_43:
-        case D3DFMT_UNKNOWN_44:
-        case D3DFMT_UNKNOWN_45:
-        case D3DFMT_UNKNOWN_46:
-        case D3DFMT_UNKNOWN_47:
-        case D3DFMT_UNKNOWN_48:
-        case D3DFMT_UNKNOWN_49:
-        case D3DFMT_L8: { return RENDERER_PIXEL_FORMAT_L8; }
         case D3DFMT_A8L8: { return RENDERER_PIXEL_FORMAT_A8L8; }
         case D3DFMT_A4L4: { return RENDERER_PIXEL_FORMAT_A4L4; }
         case D3DFMT_V8U8: { return RENDERER_PIXEL_FORMAT_V8U8; }
@@ -1235,6 +1235,7 @@ namespace RendererModule
         case D3DFMT_UNKNOWN_18:
         case D3DFMT_UNKNOWN_19:
         case D3DFMT_A8:
+        case D3DFMT_P8:
         case D3DFMT_UNKNOWN_42:
         case D3DFMT_UNKNOWN_43:
         case D3DFMT_UNKNOWN_44:
@@ -1243,15 +1244,16 @@ namespace RendererModule
         case D3DFMT_UNKNOWN_47:
         case D3DFMT_UNKNOWN_48:
         case D3DFMT_UNKNOWN_49:
-        case D3DFMT_L8: { bits = GRAPHICS_BITS_PER_PIXEL_8; bytes = 1; break; }
+        case D3DFMT_L8:
+        case D3DFMT_A4L4: { bits = GRAPHICS_BITS_PER_PIXEL_8; bytes = 1; break; }
         case D3DFMT_R8G8B8: { bits = GRAPHICS_BITS_PER_PIXEL_24; bytes = 3; break; }
         case D3DFMT_A8R8G8B8:
         case D3DFMT_X8R8G8B8:
-        case D3DFMT_D24X8:
-        case D3DFMT_D24X4S4:
         case D3DFMT_D32:
         case D3DFMT_UNKNOWN_74:
-        case D3DFMT_D24S8: { bits = GRAPHICS_BITS_PER_PIXEL_32; bytes = 4; break; }
+        case D3DFMT_D24S8:
+        case D3DFMT_D24X8:
+        case D3DFMT_D24X4S4: { bits = GRAPHICS_BITS_PER_PIXEL_32; bytes = 4; break; }
         case D3DFMT_R5G6B5:
         case D3DFMT_X1R5G5B5:
         case D3DFMT_A1R5G5B5:
@@ -1263,8 +1265,6 @@ namespace RendererModule
         case D3DFMT_D16_LOCKABLE:
         case D3DFMT_D15S1:
         case D3DFMT_D16: { bits = GRAPHICS_BITS_PER_PIXEL_16; bytes = 2; break; }
-        case D3DFMT_P8:
-        case D3DFMT_A4L4: { bits = GRAPHICS_BITS_PER_PIXEL_8; bytes = 1; break; }
         case D3DFMT_DXT1: { bits = GRAPHICS_BITS_PER_PIXEL_8; bytes = 4; break; }
         case D3DFMT_DXT3:
         case D3DFMT_DXT5: { bits = GRAPHICS_BITS_PER_PIXEL_16; bytes = 8; break; }
