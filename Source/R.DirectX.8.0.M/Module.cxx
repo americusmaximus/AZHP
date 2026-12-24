@@ -114,7 +114,7 @@ namespace RendererModule
     DLLAPI u32 STDCALLAPI CreateGameWindow(const u32 width, const u32 height, const u32 format, const u32 options)
     {
         if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
-        if ((MAX_WINDOW_COUNT - 1) < State.Window.Count + MIN_WINDOW_INDEX) { return RENDERER_MODULE_FAILURE; }
+        if ((MAX_WINDOW_COUNT - 1) < (State.Window.Count + MIN_WINDOW_INDEX)) { return RENDERER_MODULE_FAILURE; }
         if (State.Device.Capabilities.Unk32 == 0) { return RENDERER_MODULE_FAILURE; }
 
         D3DFORMAT target_format = State.Device.Presentation.BackBufferFormat;
@@ -177,11 +177,13 @@ namespace RendererModule
     // NOTE: Never being called by the application.
     DLLAPI u32 STDCALLAPI DestroyGameWindow(const u32 indx)
     {
-        if (State.DX.Device != NULL && (MIN_WINDOW_INDEX - 1) < indx && indx < (State.Window.Count + MIN_WINDOW_INDEX))
+        if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
+
+        if ((MIN_WINDOW_INDEX - 1) < indx && indx < (State.Window.Count + MIN_WINDOW_INDEX))
         {
             if (State.Windows[indx].Stencil != NULL)
             {
-                while (State.Windows[indx].Stencil->Release() != D3D_OK) {}
+                while (State.Windows[indx].Stencil->Release() != D3D_OK) { }
 
                 State.Windows[indx].Stencil = NULL;
             }
