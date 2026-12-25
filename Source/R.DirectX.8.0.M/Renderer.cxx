@@ -1300,7 +1300,62 @@ namespace RendererModule
     // 0x60007b00
     BOOL UpdateRendererTexture(RendererTexture* tex, const u32* pixels, const u32* palette)
     {
-        // TODO NOT IMPLEMENTED
+        if (tex == NULL) { return FALSE; }
+        if (pixels == NULL && palette == NULL) { return FALSE; }
+
+        if (palette != NULL) { if (!UpdateRendererTexturePalette(tex, palette)) { return FALSE; } }
+
+        if (pixels == NULL) { return TRUE; }
+
+        u32* pix = (u32*)pixels;
+
+        if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+            || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
+        {
+            const u8 v0 = *(u8*)((addr)pix + (addr)0);
+            const u8 v1 = *(u8*)((addr)pix + (addr)1);
+
+            if ((v0 == 24 && v1 == 251) || (v0 == 26 && v1 == 251)) // TODO
+            {
+                pix = (u32*)((addr)pix + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET);
+            }
+        }
+
+        for (u32 x = 0; x < tex->MipMapCount; x++)
+        {
+            IDirect3DSurface8* surface = NULL;
+            tex->Texture->GetSurfaceLevel(x, &surface);
+
+            D3DSURFACE_DESC desc;
+            ZeroMemory(&desc, sizeof(D3DSURFACE_DESC));
+
+            surface->GetDesc(&desc);
+
+            D3DLOCKED_RECT lock;
+            ZeroMemory(&lock, sizeof(D3DLOCKED_RECT));
+
+            surface->LockRect(&lock, NULL, D3DLOCK_NOSYSLOCK | D3DLOCK_READONLY);
+            surface->UnlockRect();
+
+            RECT rect;
+            ZeroMemory(&rect, sizeof(RECT));
+
+            rect.right = desc.Width;
+            rect.bottom = desc.Height;
+
+            if (D3DXLoadSurfaceFromMemory(surface,
+                NULL, &rect, pix, tex->TextureFormat, lock.Pitch,
+                NULL, &rect, D3DX_FILTER_NONE, GRAPCHICS_COLOR_BLACK) != D3D_OK)
+            {
+                surface->Release();
+
+                return FALSE;
+            }
+
+            surface->Release();
+
+            pix = (u32*)((addr)pix + (addr)(lock.Pitch * desc.Height));
+        }
 
         return TRUE;
     }
