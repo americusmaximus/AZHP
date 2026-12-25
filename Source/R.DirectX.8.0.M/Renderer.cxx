@@ -402,22 +402,22 @@ namespace RendererModule
         {
             ReleaseRendererObjects();
 
-            while (State.DX.Device->Release() != D3D_OK) {}
+            while (State.DX.Device->Release()) { }
 
             State.DX.Device = NULL;
         }
 
         if (State.DX.Instance != NULL)
         {
-            while (State.DX.Instance->Release() != D3D_OK) {}
+            while (State.DX.Instance->Release()) { }
 
             State.DX.Instance = NULL;
         }
 
         State.Scene.IsActive = FALSE;
 
-        State.DX.Surfaces.Surfaces[2] = NULL;
-        State.DX.Surfaces.Surfaces[3] = NULL;
+        State.DX.Surfaces.Surfaces[2] = NULL; // TODO
+        State.DX.Surfaces.Surfaces[3] = NULL; // TODO
 
         IsRendererInit = FALSE;
         State.Device.Index = DEFAULT_DEVICE_INDEX;
@@ -575,14 +575,15 @@ namespace RendererModule
 
             BeginRendererScene();
 
-            State.DX.Device->GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO, &State.DX.Surfaces.Surfaces[2]);
+            State.DX.Device->GetBackBuffer(0,
+                D3DBACKBUFFER_TYPE_MONO, &State.DX.Surfaces.Surfaces[2]); // TODO
 
-            State.DX.Surfaces.Surfaces[2]->Release();
+            State.DX.Surfaces.Surfaces[2]->Release(); // TODO
 
             State.Window.Index = 2;
-            State.Window.Surface = State.DX.Surfaces.Surfaces[2];
+            State.Window.Surface = State.DX.Surfaces.Surfaces[2]; // TODO
 
-            State.DX.Surfaces.Surfaces[3] = NULL;
+            State.DX.Surfaces.Surfaces[3] = NULL; // TODO
             State.Window.Stencil = NULL;
 
             State.Device.Capabilities.IsDepthAvailable = FALSE;
@@ -591,14 +592,14 @@ namespace RendererModule
             {
                 State.Device.Capabilities.IsDepthAvailable = TRUE;
 
-                State.DX.Device->GetDepthStencilSurface(&State.DX.Surfaces.Surfaces[3]);
-                State.DX.Surfaces.Surfaces[3]->Release();
+                State.DX.Device->GetDepthStencilSurface(&State.DX.Surfaces.Surfaces[3]); // TODO
+                State.DX.Surfaces.Surfaces[3]->Release(); // TODO
             }
 
             State.DX.Surfaces.Width = width;
             State.DX.Surfaces.Height = height;
 
-            State.Window.Stencil = State.DX.Surfaces.Surfaces[3];
+            State.Window.Stencil = State.DX.Surfaces.Surfaces[3]; // TODO
 
             if (State.DX.Formats.Back != State.Device.Presentation.BackBufferFormat)
             {
@@ -736,16 +737,16 @@ namespace RendererModule
     // 0x60004250
     void ReleaseRendererObjects(void)
     {
-        if (State.DX.Surfaces.Surfaces[3] != NULL)
+        if (State.DX.Surfaces.Surfaces[3] != NULL) // TODO
         {
-            State.DX.Surfaces.Surfaces[3]->Release();
-            State.DX.Surfaces.Surfaces[3] = NULL;
+            State.DX.Surfaces.Surfaces[3]->Release(); // TODO
+            State.DX.Surfaces.Surfaces[3] = NULL; // TODO
         }
 
-        if (State.DX.Surfaces.Surfaces[2] != NULL)
+        if (State.DX.Surfaces.Surfaces[2] != NULL) // TODO
         {
-            State.DX.Surfaces.Surfaces[2]->Release();
-            State.DX.Surfaces.Surfaces[2] = NULL;
+            State.DX.Surfaces.Surfaces[2]->Release(); // TODO
+            State.DX.Surfaces.Surfaces[2] = NULL; // TODO
         }
 
         for (s32 x = (MAX_ACTIVE_SURFACE_COUNT - 1); x >= 0; x--)
@@ -759,7 +760,7 @@ namespace RendererModule
 
         if (State.Data.Vertexes.Buffer != NULL)
         {
-            while (State.Data.Vertexes.Buffer->Release() != D3D_OK) { }
+            while (State.Data.Vertexes.Buffer->Release()) { }
 
             State.Data.Vertexes.Buffer = NULL;
         }
@@ -1296,8 +1297,16 @@ namespace RendererModule
         return AllocateRendererTexture(sizeof(RendererTexture));
     }
 
-    // 060007b00
+    // 0x60007b00
     BOOL UpdateRendererTexture(RendererTexture* tex, const u32* pixels, const u32* palette)
+    {
+        // TODO NOT IMPLEMENTED
+
+        return TRUE;
+    }
+
+    // 0x60007c90
+    BOOL UpdateRendererTextureRectangle(Renderer::RendererTexture* tex, const u32* pixels, const u32* palette, const s32 x, const s32 y, const s32 width, const s32 height, const s32 size, const s32 level)
     {
         // TODO NOT IMPLEMENTED
 
@@ -1729,6 +1738,33 @@ namespace RendererModule
     {
         SelectBasicRendererState(RENDERER_MODULE_STATE_55, (void*)(DAT_6001eedc + 1));
         SelectState(RENDERER_MODULE_STATE_SELECT_TEXTURE, NULL);
+    }
+
+    // 0x60009140
+    BOOL UpdateRendererTexturePalette(RendererTexture* tex, const u32* palette)
+    {
+        if (tex == NULL || palette == NULL) { return FALSE; }
+        if (RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P8] != 1) { return FALSE; } // TODO
+        if (tex->Options != RENDERER_TEXTURE_OPTIONS_PALETTE) { return FALSE; }
+
+        if (tex->Palette != INVALID_TEXTURE_PALETTE_VALUE)
+        {
+            PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
+
+            for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
+            {
+                entries[x].peRed = (palette[x] >> 16) & 0xFF;
+                entries[x].peGreen = (palette[x] >> 8) & 0xFF;
+                entries[x].peBlue = (palette[x] >> 0) & 0xFF;
+                entries[x].peFlags = (palette[x] >> 24) & 0xFF;
+            }
+
+            if (State.DX.Device->SetPaletteEntries(tex->Palette, entries) != D3D_OK) { return FALSE; }
+
+            return State.DX.Device->SetCurrentTexturePalette(tex->Palette) == D3D_OK;
+        }
+
+        return FALSE;
     }
 
     // 060009210
