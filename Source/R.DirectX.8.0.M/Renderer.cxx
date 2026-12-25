@@ -1321,7 +1321,7 @@ namespace RendererModule
             }
         }
 
-        for (u32 x = 0; x < tex->MipMapCount; x++)
+        for (u32 x = 0; x <= tex->MipMapCount; x++)
         {
             IDirect3DSurface8* surface = NULL;
             tex->Texture->GetSurfaceLevel(x, &surface);

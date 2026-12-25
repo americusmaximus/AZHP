@@ -2625,6 +2625,7 @@ namespace RendererModule
 
         if (tex == NULL) { return NULL; }
 
+        tex->Handle = 0;
         tex->Width = width;
         tex->Height = height;
 
@@ -2730,7 +2731,7 @@ namespace RendererModule
     {
         if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
 
-        if (tex != NULL || pixels != NULL) { return NULL; }
+        if (tex == NULL || pixels == NULL) { return NULL; }
 
         return UpdateRendererTexture(tex, pixels, palette) ? tex : NULL;
 
@@ -2742,7 +2743,7 @@ namespace RendererModule
     {
         if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
 
-        if (tex != NULL || pixels != NULL) { return NULL; }
+        if (tex == NULL || pixels == NULL) { return NULL; }
 
         return UpdateRendererTextureRectangle(tex, pixels, palette, x, y, width, height, size, level) ? tex : NULL;
     }
