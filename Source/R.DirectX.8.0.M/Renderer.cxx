@@ -1767,7 +1767,7 @@ namespace RendererModule
         return FALSE;
     }
 
-    // 060009210
+    // 0x60009210
     void InitializeTexturePaletteValues(void)
     {
         u32 count = 1, value = 16384;
