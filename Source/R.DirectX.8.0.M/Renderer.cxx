@@ -1361,11 +1361,69 @@ namespace RendererModule
     }
 
     // 0x60007c90
-    BOOL UpdateRendererTextureRectangle(Renderer::RendererTexture* tex, const u32* pixels, const u32* palette, const s32 x, const s32 y, const s32 width, const s32 height, const s32 size, const s32 level)
+    BOOL UpdateRendererTextureRectangle(RendererTexture* tex, const u32* pixels, const u32* palette, const s32 x, const s32 y, const s32 width, const s32 height, const s32 size, const s32 level)
     {
-        // TODO NOT IMPLEMENTED
+        if (tex == NULL) { return FALSE; }
+        if (pixels == NULL && palette == NULL) { return FALSE; }
 
-        return TRUE;
+        if (x >= 0 && y >= 0 && width > 0 && height > 0 && size > 0 && level >= 0)
+        {
+            if (palette == NULL || UpdateRendererTexturePalette(tex, palette))
+            {
+                if (pixels == NULL) { return TRUE; }
+
+                IDirect3DSurface8* surface = NULL;
+                tex->Texture->GetSurfaceLevel(level, &surface);
+
+                D3DSURFACE_DESC desc;
+                ZeroMemory(&desc, sizeof(D3DSURFACE_DESC));
+
+                surface->GetDesc(&desc);
+
+                RECT dst;
+
+                dst.left = x;
+                dst.right = x + width;
+                dst.top = y;
+                dst.bottom = height + y;
+
+                RECT src;
+
+                src.left = 0;
+                src.right = width;
+                src.top = 0;
+                src.bottom = height;
+
+                if (dst.right <= desc.Width && dst.bottom <= desc.Height)
+                {
+                    u32* pix = (u32*)pixels;
+
+                    if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1 || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
+                    {
+                        const u8 v0 = *(u8*)((addr)pix + (addr)0);
+                        const u8 v1 = *(u8*)((addr)pix + (addr)1);
+
+                        if ((v0 == 24 && v1 == 251) || (v0 == 26 && v1 == 251)) // TODO
+                        {
+                            pix = (u32*)((addr)pix + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET);
+                        }
+                    }
+
+                    if (D3DXLoadSurfaceFromMemory(surface,
+                        NULL, &dst, pix, tex->TextureFormat, size,
+                        NULL, &src, D3DX_FILTER_NONE, GRAPCHICS_COLOR_BLACK) == D3D_OK)
+                    {
+                        surface->Release();
+
+                        return TRUE;
+                    }
+
+                    surface->Release();
+                }
+            }
+        }
+
+        return FALSE;
     }
 
     // 0x60007e60
