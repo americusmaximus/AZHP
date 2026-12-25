@@ -1296,6 +1296,14 @@ namespace RendererModule
         return (RendererTexture*)AllocateRendererMemory(sizeof(RendererTexture));
     }
 
+    // 060007b00
+    BOOL UpdateRendererTexture(RendererTexture* tex, const u32* pixels, const u32* palette)
+    {
+        // TODO NOT IMPLEMENTED
+
+        return TRUE;
+    }
+
     // 0x60007e60
     HRESULT InitializeRendererTexture(RendererTexture* tex)
     {
@@ -1483,6 +1491,13 @@ namespace RendererModule
     {
         return State.Lambdas.AllocateMemory != NULL
             ? State.Lambdas.AllocateMemory(size) : malloc(size);
+    }
+
+    // 0x600087e0
+    void ReleaseRendererMemory(void* mem)
+    {
+        State.Lambdas.ReleaseMemory != NULL
+            ? State.Lambdas.ReleaseMemory(mem) : free(mem);
     }
 
     // 0x60008810
@@ -1703,6 +1718,13 @@ namespace RendererModule
             if (State.Lambdas.Log != NULL) { State.Lambdas.Log(severity, buffer); }
             else { MessageBoxA(NULL, buffer, "Abort Message", MB_SETFOREGROUND | MB_SYSTEMMODAL | MB_ICONERROR | MB_OKCANCEL); }
         }
+    }
+
+    // 0x600090d0
+    void InitializeRenderState55(void)
+    {
+        SelectBasicRendererState(RENDERER_MODULE_STATE_55, (void*)(DAT_6001eedc + 1));
+        SelectState(RENDERER_MODULE_STATE_SELECT_TEXTURE, NULL);
     }
 
     // 060009210

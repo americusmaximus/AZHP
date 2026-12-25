@@ -2668,7 +2668,32 @@ namespace RendererModule
     // a.k.a. THRASH_tfree
     DLLAPI u32 STDCALLAPI ReleaseTexture(RendererTexture* tex)
     {
-        // TODO NOT IMPLEMENTED
+        for (RendererTexture* current =
+            State.Textures.Current; current != NULL; current = current->Previous)
+        {
+            if (current == tex)
+            {
+                current->Previous = tex->Previous;
+
+                if (State.Textures.Current == current)
+                {
+                    State.Textures.Current = current->Previous;
+                }
+
+                if (tex->Texture != NULL) { while (tex->Texture->Release() != 0) { } }
+
+                if (tex->Palette != INVALID_TEXTURE_PALETTE_VALUE)
+                {
+                    ReleaseTexturePaletteIndex(tex->Palette);
+
+                    tex->Palette = INVALID_TEXTURE_PALETTE_VALUE;
+                }
+
+                ReleaseRendererMemory(tex);
+
+                return RENDERER_MODULE_SUCCESS;
+            }
+        }
 
         return RENDERER_MODULE_FAILURE;
     }
@@ -2677,16 +2702,38 @@ namespace RendererModule
     // a.k.a. THRASH_treset
     DLLAPI u32 STDCALLAPI ResetTextures(void)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
 
-        return RENDERER_MODULE_FAILURE;
+        SelectTexture(NULL);
+
+        if (State.Scene.IsActive) { AttemptRenderPackets(); }
+
+        while (State.Textures.Current != NULL)
+        {
+            RendererTexture* tex = State.Textures.Current;
+            State.Textures.Current = State.Textures.Current->Previous;
+            ReleaseTexture(tex);
+        }
+
+        State.Textures.Current = NULL;
+        State.Textures.Illegal = FALSE;
+
+        BeginRendererScene();
+        InitializeRenderState55();
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x600079e0
     // a.k.a. THRASH_tupdate
     DLLAPI RendererTexture* STDCALLAPI UpdateTexture(RendererTexture* tex, const u32* pixels, const u32* palette)
     {
-        // TODO NOT IMPLEMENTED
+        if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
+
+        if (tex != NULL && pixels != NULL)
+        {
+            return UpdateRendererTexture(tex, pixels, palette) ? tex : NULL;
+        }
 
         return NULL;
     }
