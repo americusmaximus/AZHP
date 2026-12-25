@@ -2689,7 +2689,7 @@ namespace RendererModule
                     tex->Palette = INVALID_TEXTURE_PALETTE_VALUE;
                 }
 
-                ReleaseRendererMemory(tex);
+                DisposeRendererTexture(tex);
 
                 return RENDERER_MODULE_SUCCESS;
             }

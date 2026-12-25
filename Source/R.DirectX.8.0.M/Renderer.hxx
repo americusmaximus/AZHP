@@ -336,6 +336,7 @@ namespace RendererModule
     D3DFORMAT AcquireRendererTextureFormat(const u32 format);
     HRESULT InitializeRendererTexture(Renderer::RendererTexture* tex);
     inline u32 AcquireNormal(const f32x3* a, const f32x3* b, const f32x3* c) { const s32 value = (s32)((b->X - a->X) * (c->Y - a->Y) - (c->X - a->X) * (b->Y - a->Y)); return *(u32*)&value; }
+    Renderer::RendererTexture* AllocateRendererTexture(const u32 size);
     Renderer::RendererTexture* AllocateRendererTexture(void);
     s32 AcquireRendererStateIndex(const u32 state);
     s32 AcquireSettingsValue(const s32 value, const char* section, const char* name);
@@ -344,6 +345,7 @@ namespace RendererModule
     u32 AcquireRendererDeviceFormatSize(const D3DFORMAT format, const RendererDeviceFormatSize size);
     u32 AcquireTexturePaletteIndex(void);
     u32 ClearRendererViewPort(const s32 x0, const s32 y0, const s32 x1, const s32 y1, const BOOL window);
+    u32 DisposeRendererTexture(Renderer::RendererTexture* tex);
     u32 SelectBasicRendererState(const u32 state, void* value);
     u32 SelectRendererTransforms(const f32 zNear, const f32 zFar);
     u32 STDCALLAPI InitializeRendererDeviceExecute(const void*, const HWND hwnd, const u32 msg, const u32 wp, const u32 lp, HRESULT* result);
@@ -359,7 +361,6 @@ namespace RendererModule
     void InitializeRenderState55(void);
     void InitializeTexturePaletteValues(void);
     void InitializeViewPort(void);
-    void ReleaseRendererMemory(void* mem);
     void ReleaseRendererModule(void);
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);
@@ -370,5 +371,4 @@ namespace RendererModule
     void SelectRendererFogAlphas(const u8* input, u8* output);
     void SelectRendererStateValue(const u32 state, void* value);
     void UpdateVertex(Renderer::RTLVX* vertex);
-    void* AllocateRendererMemory(const u32 size);
 }

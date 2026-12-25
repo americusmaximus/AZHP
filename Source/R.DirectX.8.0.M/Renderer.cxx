@@ -1293,7 +1293,7 @@ namespace RendererModule
     // 0x60007af0
     RendererTexture* AllocateRendererTexture(void)
     {
-        return (RendererTexture*)AllocateRendererMemory(sizeof(RendererTexture));
+        return (RendererTexture*)AllocateRendererTexture(sizeof(RendererTexture));
     }
 
     // 060007b00
@@ -1487,17 +1487,21 @@ namespace RendererModule
     }
 
     // 0x600087c0
-    void* AllocateRendererMemory(const u32 size)
+    RendererTexture* AllocateRendererTexture(const u32 size)
     {
         return State.Lambdas.AllocateMemory != NULL
-            ? State.Lambdas.AllocateMemory(size) : malloc(size);
+            ? (RendererTexture*)State.Lambdas.AllocateMemory(size)
+            : (RendererTexture*)malloc(size);
     }
 
     // 0x600087e0
-    void ReleaseRendererMemory(void* mem)
+    u32 DisposeRendererTexture(RendererTexture* tex)
     {
-        State.Lambdas.ReleaseMemory != NULL
-            ? State.Lambdas.ReleaseMemory(mem) : free(mem);
+        if (State.Lambdas.ReleaseMemory != NULL) { return State.Lambdas.ReleaseMemory(tex); }
+
+        free(tex);
+
+        return RENDERER_MODULE_SUCCESS;
     }
 
     // 0x60008810
