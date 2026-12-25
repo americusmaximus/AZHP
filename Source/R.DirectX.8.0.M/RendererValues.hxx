@@ -57,4 +57,11 @@ namespace RendererModuleValues
     extern s32 UnknownArray06[MAX_ACTIVE_UNKNOWN_COUNT];                        // 0x6001c010 // TODO
 
     extern RendererModule::RendererStateRange ActiveRendererStates[RENDERER_MAX_ALLOWED_STATE_RANGE_COUNT]; // 0x6001c04c
+
+    extern u32 PixelFormatSizes[MAX_TEXTURE_FORMAT_COUNT];                      // 0x6001c198
+
+    extern BOOL IsTexturePaletteValuesRequireInitialization;                    // 0x6001c220
+
+    extern u32 TexturePaletteIndexes[MAX_TEXTURE_PALETTE_INDEX_COUNT];          // 0x6001f040
+    extern u32 TexturePaletteValues[MAX_TEXTURE_PALETTE_INDEX_COUNT];           // 0x6001f840
 }

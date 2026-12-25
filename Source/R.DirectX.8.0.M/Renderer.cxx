@@ -1290,6 +1290,23 @@ namespace RendererModule
         }
     }
 
+    // 0x60007af0
+    RendererTexture* AllocateRendererTexture(void)
+    {
+        return (RendererTexture*)AllocateRendererMemory(sizeof(RendererTexture));
+    }
+
+    // 0x60007e60
+    HRESULT InitializeRendererTexture(RendererTexture* tex)
+    {
+        const HRESULT result = State.DX.Device->CreateTexture(tex->Width, tex->Height,
+            tex->MipMapCount + 1, D3DUSAGE_NONE, tex->TextureFormat, D3DPOOL_MANAGED, &tex->Texture);
+
+        if (result == D3D_OK) { tex->MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_NON_LOCAL_VIDEO_MEMORY; }
+
+        return result;
+    }
+
     // 0x60007ea0
     s32 AcquireSettingsValue(const s32 value, const char* section, const char* name)
     {
@@ -1459,6 +1476,13 @@ namespace RendererModule
         }
 
         return TRUE;
+    }
+
+    // 0x600087c0
+    void* AllocateRendererMemory(const u32 size)
+    {
+        return State.Lambdas.AllocateMemory != NULL
+            ? State.Lambdas.AllocateMemory(size) : malloc(size);
     }
 
     // 0x60008810
@@ -1678,6 +1702,104 @@ namespace RendererModule
         {
             if (State.Lambdas.Log != NULL) { State.Lambdas.Log(severity, buffer); }
             else { MessageBoxA(NULL, buffer, "Abort Message", MB_SETFOREGROUND | MB_SYSTEMMODAL | MB_ICONERROR | MB_OKCANCEL); }
+        }
+    }
+
+    // 060009210
+    void InitializeTexturePaletteValues(void)
+    {
+        u32 count = 1, value = 16384;
+        u32* values = TexturePaletteValues;
+
+        for (u32 x = 9; x != 0; x--)
+        {
+            if (count != 0)
+            {
+                u32* destination = values;
+                for (u32 xx = count; xx != 0; xx--)
+                {
+                    *destination++ = value;
+                }
+
+                values += count;
+            }
+
+            count <<= 1;
+            value >>= 1;
+        }
+
+        for (u32 x = 0; x < MAX_TEXTURE_PALETTE_INDEX_COUNT; x++)
+        {
+            TexturePaletteIndexes[x] = INVALID_TEXTURE_PALETTE_INDEX;
+        }
+    }
+
+    // 0x60009250
+    void ReleaseTexturePaletteIndex(u32 indx)
+    {
+        u32 count = 1, value = 16384;
+
+        for (u32 x = 9; x != 0; x--)
+        {
+            TexturePaletteValues[count + (indx / value - 1)]++;
+
+            count <<= 1;
+            value >>= 1;
+        }
+
+        TexturePaletteIndexes[indx / value] |= 1 << (indx & 0x1F);
+    }
+
+    // 0x600092b0
+    u32 AcquireTexturePaletteIndex(void)
+    {
+        if (IsTexturePaletteValuesRequireInitialization)
+        {
+            InitializeTexturePaletteValues();
+            IsTexturePaletteValuesRequireInitialization = FALSE;
+        }
+
+        if (TexturePaletteValues[0] == 0) { return INVALID_TEXTURE_PALETTE_INDEX; }
+
+        u32 bits = 1, i = 0, indx = 1, iteration = 9, value = 0;
+
+        while (TRUE)
+        {
+            i = indx + value - 1;
+
+            for (u32 x = value; x < indx; x++, i++)
+            {
+                if (TexturePaletteValues[i] != 0)
+                {
+                    TexturePaletteValues[i]--;
+
+                    value = x * 2;
+
+                    break;
+                }
+            }
+
+            indx <<= 1;
+            iteration--;
+
+            if (iteration == 0)
+            {
+                if (TexturePaletteIndexes[value] == 0) { value++; }
+
+                for (indx = 0; indx < 32; indx++)
+                {
+                    if ((bits & TexturePaletteIndexes[value]) != 0)
+                    {
+                        TexturePaletteIndexes[value] = ~bits & TexturePaletteIndexes[value];
+
+                        return value * 32 + indx;
+                    }
+
+                    bits <<= 1;
+                } while (indx < 32);
+
+                return value * 32 + indx;
+            }
         }
     }
 }

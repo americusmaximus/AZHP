@@ -2616,9 +2616,52 @@ namespace RendererModule
     // a.k.a. THRASH_talloc
     DLLAPI RendererTexture* STDCALLAPI AllocateTexture(const u32 width, const u32 height, const u32 format, const u32 options, const u32 state)
     {
-        // TODO NOT IMPLEMENTED
+        if (width == 0 || height == 0
+            || State.Textures.Formats[format] == D3DFMT_UNKNOWN || State.Textures.Illegal) {
+            return NULL;
+        }
 
-        return NULL;
+        RendererTexture* tex = AllocateRendererTexture();
+
+        if (tex == NULL) { return NULL; }
+
+        tex->Width = width;
+        tex->Height = height;
+
+        tex->PixelFormat = MAKEPIXELFORMAT(format);
+        tex->TextureFormat = State.Textures.Formats[format];
+        tex->PixelSize = PixelFormatSizes[format];
+
+        tex->Stage = MAKETEXTURESTAGEVALUE(state);
+        tex->MipMapCount = MAKETEXTUREMIPMAPVALUE(state) ? (MAKETEXTUREMIPMAPVALUE(state) + 1) : 0;
+
+        tex->Texture = NULL;
+
+        tex->Is16Bit = tex->PixelFormat == RENDERER_PIXEL_FORMAT_R5G5B5 || tex->PixelFormat == RENDERER_PIXEL_FORMAT_R4G4B4;
+        tex->Options = options;
+        tex->MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
+        tex->Palette = INVALID_TEXTURE_PALETTE_VALUE;
+        tex->Colors = 0;
+
+        {
+            const HRESULT result = InitializeRendererTexture(tex);
+
+            if (result != D3D_OK)
+            {
+                ReleaseTexture(tex);
+
+                if (result == D3DERR_OUTOFVIDEOMEMORY) { State.Textures.Illegal = TRUE; }
+
+                return NULL;
+            }
+        }
+
+        tex->Previous = State.Textures.Current;
+        State.Textures.Current = tex;
+
+        if (options == RENDERER_TEXTURE_OPTIONS_PALETTE) { tex->Palette = AcquireTexturePaletteIndex(); }
+
+        return tex;
     }
 
     // 0x60007950

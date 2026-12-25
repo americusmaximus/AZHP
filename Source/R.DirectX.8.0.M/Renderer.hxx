@@ -31,6 +31,7 @@ SOFTWARE.
 #define DEFAULT_FOG_END                             (1.0f)
 #define DEFAULT_TEXTURE_PALETTE_VALUE               0
 #define ENVIRONMENT_SECTION_NAME                    "DX8"
+#define INVALID_TEXTURE_PALETTE_INDEX               U32_MAX
 #define INVALID_TEXTURE_PALETTE_VALUE               0xFFFF
 #define MAX_ACTIVE_SURFACE_COUNT                    8
 #define MAX_ACTIVE_UNKNOWN_COUNT                    10
@@ -40,12 +41,13 @@ SOFTWARE.
 #define MAX_OUTPUT_FOG_ALPHA_COUNT                  256
 #define MAX_OUTPUT_FOG_ALPHA_VALUE                  255
 #define MAX_RENDER_PACKET_COUNT                     10000
-#define MAX_TEXTURE_FORMAT_COUNT                    34
-#define MAX_TEXTURE_PALETTE_COLOR_COUNT             256
 #define MAX_RENDERER_DEVICE_DEPTH_FORMAT_COUNT      5
 #define MAX_RENDERER_DEVICE_FORMAT_COUNT            2
-#define MAX_TEXTURE_STAGE_COUNT                     8
 #define MAX_RENDERER_SAVE_STATE_COUNT               256 /* ORIGINAL: 120 */
+#define MAX_TEXTURE_FORMAT_COUNT                    34
+#define MAX_TEXTURE_PALETTE_COLOR_COUNT             256
+#define MAX_TEXTURE_PALETTE_INDEX_COUNT             512
+#define MAX_TEXTURE_STAGE_COUNT                     8
 #define MAX_VERTEX_BUFFER_SIZE                      2621400
 #define MAX_VERTEX_COUNT                            65535
 #define MAX_WINDOW_COUNT                            256
@@ -277,6 +279,10 @@ namespace RendererModule
 
         struct
         {
+            BOOL Illegal;                                   // 0x6001edec
+
+            Renderer::RendererTexture* Current;             // 0x6001ef14
+
             D3DFORMAT Formats[MAX_TEXTURE_FORMAT_COUNT];    // 0x6001efa0
 
             TextureStage Stages[MAX_TEXTURE_STAGE_COUNT];   // 0x60020040
@@ -327,12 +333,15 @@ namespace RendererModule
     BOOL SelectRendererState(const D3DRENDERSTATETYPE type, const DWORD value);
     BOOL SelectRendererTextureStage(const u32 stage, const D3DTEXTURESTAGESTATETYPE type, const DWORD value);
     D3DFORMAT AcquireRendererTextureFormat(const u32 format);
+    HRESULT InitializeRendererTexture(Renderer::RendererTexture* tex);
     inline u32 AcquireNormal(const f32x3* a, const f32x3* b, const f32x3* c) { const s32 value = (s32)((b->X - a->X) * (c->Y - a->Y) - (c->X - a->X) * (b->Y - a->Y)); return *(u32*)&value; }
+    Renderer::RendererTexture* AllocateRendererTexture(void);
     s32 AcquireRendererStateIndex(const u32 state);
     s32 AcquireSettingsValue(const s32 value, const char* section, const char* name);
     u32 AcquireRendererDeviceCount(void);
     u32 AcquireRendererDeviceFormat(const D3DFORMAT format);
     u32 AcquireRendererDeviceFormatSize(const D3DFORMAT format, const RendererDeviceFormatSize size);
+    u32 AcquireTexturePaletteIndex(void);
     u32 ClearRendererViewPort(const s32 x0, const s32 y0, const s32 x1, const s32 y1, const BOOL window);
     u32 SelectBasicRendererState(const u32 state, void* value);
     u32 SelectRendererTransforms(const f32 zNear, const f32 zFar);
@@ -346,14 +355,17 @@ namespace RendererModule
     void InitializeRendererModuleState(const u32 mode, const u32 pending, const u32 depth, const char* section);
     void InitializeRendererState(void);
     void InitializeRendererStates(void);
+    void InitializeTexturePaletteValues(void);
     void InitializeViewPort(void);
     void ReleaseRendererModule(void);
     void ReleaseRendererObjects(void);
     void ReleaseRendererWindows(void);
+    void ReleaseTexturePaletteIndex(u32 indx);
     void RenderPackets(void);
     void RenderScene(void);
     void SelectObjectReferenceCount(IUnknown* object, const u32 count);
     void SelectRendererFogAlphas(const u8* input, u8* output);
     void SelectRendererStateValue(const u32 state, void* value);
     void UpdateVertex(Renderer::RTLVX* vertex);
+    void* AllocateRendererMemory(const u32 size);
 }
