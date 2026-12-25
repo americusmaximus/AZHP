@@ -98,23 +98,23 @@ namespace Renderer
 {
     struct RendererTexture
     {
-        s32 Unk00; // TODO
-        u32 Width;
-        u32 Height;
-        u32 Format;
-        u32 Options;
-        s32 MipMapCount;
-        u32 Stage;
-        RendererTexture* Previous;
-        u32 Bytes;
-        s32 FormatIndex; // TODO
-        u32 MemoryType;
-        BOOL Is16Bit;
-        IDirectDrawSurface7* Surface;
-        IDirectDrawSurface7* Texture;
-        IDirectDrawPalette* Palette;
-        DDSURFACEDESC2 Descriptor;
-        u32 Colors;
+        DWORD Handle;                   // 0x0
+        u32 Width;                      // 0x4
+        u32 Height;                     // 0x8
+        u32 PixelFormat;                // 0xC
+        u32 Options;                    // 0x10
+        u32 MipMapCount;                // 0x14
+        u32 Stage;                      // 0x18
+        RendererTexture* Previous;      // 0x1C
+        u32 PixelSize;                  // 0x20
+        u32 TextureFormat;              // 0x24
+        u32 MemoryType;                 // 0x28
+        BOOL Is16Bit;                   // 0x2C
+        IDirectDrawSurface7* Surface;   // 0x30
+        IDirectDrawSurface7* Texture;   // 0x34
+        IDirectDrawPalette* Palette;    // 0x38
+        DDSURFACEDESC2 Descriptor;      // 0x3C
+        u32 Colors;                     // 0xB8
 
 #ifdef SUPPORT_PALETTE_TEXTURES
         BOOL IsPalette;

@@ -57,10 +57,10 @@ namespace Renderer
 {
     struct RendererTexture
     {
-        u32 Width;                      // 0x00
-        u32 Height;                     // 0x04
-        u32 Bytes;                      // 0x08
-        s32 FormatIndex;                // 0x0C
+        u32 Width;                      // 0x0
+        u32 Height;                     // 0x4
+        u32 Bytes;                      // 0x8
+        s32 FormatIndex;                // 0xC
         u32 Format;                     // 0x10
         u32 Options;                    // 0x14
         D3DTEXTUREHANDLE Handle;        // 0x18

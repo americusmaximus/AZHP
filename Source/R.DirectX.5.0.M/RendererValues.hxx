@@ -41,7 +41,7 @@ namespace RendererModuleValues
 
     extern s32 UnknownArray06[MAX_UNKNOWN_COUNT];                               // 0x60010e70 // TODO
 
-    extern u32 PixelFormatByteCount[MAX_USABLE_TEXTURE_FORMAT_COUNT];           // 0x60010f98
+    extern u32 PixelFormatSizes[MAX_USABLE_TEXTURE_FORMAT_COUNT];               // 0x60010f98
 
     extern u8 RendererFogAlphas[MAX_OUTPUT_FOG_ALPHA_COUNT];                    // 0x600128b0
 

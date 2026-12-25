@@ -2748,10 +2748,10 @@ namespace RendererModule
 
         tex->Width = width;
         tex->Height = height;
-        tex->FormatIndex = State.Textures.Formats.Indexes[format];
-        tex->Bytes = PixelFormatByteCount[format];
+        tex->TextureFormat = State.Textures.Formats.Indexes[format];
+        tex->PixelSize = PixelFormatSizes[format];
         tex->Stage = MAKETEXTURESTAGEVALUE(state);
-        tex->Format = MAKETEXTUREINDEXVALUE(format);
+        tex->PixelFormat = MAKETEXTUREINDEXVALUE(format);
 
         tex->MipMapCount = MAKETEXTUREMIPMAPVALUE(state) != 0 ? (MAKETEXTUREMIPMAPVALUE(state) + 1) : 0;
 
@@ -2851,7 +2851,8 @@ namespace RendererModule
         }
 
         DDSURFACEDESC2 desc;
-        CopyMemory(&desc, &State.Textures.Formats.Formats[tex->FormatIndex].Descriptor, sizeof(DDSURFACEDESC2));
+        CopyMemory(&desc,
+            &State.Textures.Formats.Formats[tex->TextureFormat].Descriptor, sizeof(DDSURFACEDESC2));
 
         desc.dwSize = sizeof(DDSURFACEDESC2);
 
@@ -2875,23 +2876,24 @@ namespace RendererModule
             desc.dwHeight = tex->Height;
             desc.dwWidth = tex->Width;
 
-            if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+            if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
                 desc.ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
                 desc.ddpfPixelFormat.dwFlags = DDPF_FOURCC;
 
-                if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1)
+                if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1)
                 {
                     desc.ddpfPixelFormat.dwFourCC = FOURCC_DXT1;
                 }
-                else if (tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 {
                     desc.ddpfPixelFormat.dwFourCC = FOURCC_DXT3;
                 }
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_1)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_1)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -2902,7 +2904,7 @@ namespace RendererModule
                 desc.ddpfPixelFormat.dwGBitMask = 0xff00;
                 desc.ddpfPixelFormat.dwBBitMask = 0x00;
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_2)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_2)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -2913,7 +2915,7 @@ namespace RendererModule
                 desc.ddpfPixelFormat.dwGBitMask = 0xff00;
                 desc.ddpfPixelFormat.dwBBitMask = 0xff0000;
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_3)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_3)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -2968,23 +2970,24 @@ namespace RendererModule
 
             if (destination) { desc.ddsCaps.dwCaps = desc.ddsCaps.dwCaps | DDSCAPS_3DDEVICE; }
 
-            if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+            if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
                 desc.ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
                 desc.ddpfPixelFormat.dwFlags = DDPF_FOURCC;
 
-                if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1)
+                if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1)
                 {
                     desc.ddpfPixelFormat.dwFourCC = FOURCC_DXT1;
                 }
-                else if (tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 {
                     desc.ddpfPixelFormat.dwFourCC = FOURCC_DXT3;
                 }
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_1)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_1)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -2995,7 +2998,7 @@ namespace RendererModule
                 desc.ddpfPixelFormat.dwGBitMask = 0xff00;
                 desc.ddpfPixelFormat.dwBBitMask = 0x00;
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_2)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_2)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -3006,7 +3009,7 @@ namespace RendererModule
                 desc.ddpfPixelFormat.dwGBitMask = 0xff00;
                 desc.ddpfPixelFormat.dwBBitMask = 0xff0000;
             }
-            else if (tex->Format == RENDERER_PIXEL_FORMAT_BUMPDUDV_3)
+            else if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_BUMPDUDV_3)
             {
                 ZeroMemory(&desc.ddpfPixelFormat, sizeof(DDPIXELFORMAT));
 
@@ -3082,7 +3085,7 @@ namespace RendererModule
                 for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
                 {
                     entries[x].peRed = 0;
-                    entries[x].peGreen = 0xff;
+                    entries[x].peGreen = 0xFF;
                     entries[x].peBlue = 0;
                     entries[x].peFlags = 0;
                 }
@@ -3130,7 +3133,8 @@ namespace RendererModule
 
             desc.dwSize = sizeof(DDSURFACEDESC2);
 
-            if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3) { desc.dwFlags = DDSD_LINEARSIZE; }
+            if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3) { desc.dwFlags = DDSD_LINEARSIZE; }
 
             if (surface->GetSurfaceDesc(&desc) != DD_OK)
             {
@@ -3432,7 +3436,8 @@ namespace RendererModule
         {
             tex->Descriptor.dwFlags = DDSD_LPSURFACE;
             tex->Descriptor.lpSurface =
-                (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                    || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 ? (void*)((addr)pixels + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : (void*)pixels;
 
             if (tex->Surface->SetSurfaceDesc(&tex->Descriptor, 0) != DD_OK) { return FALSE; }
@@ -3487,8 +3492,9 @@ namespace RendererModule
 
         desc.dwSize = sizeof(DDSURFACEDESC2);
 
-        u32 offset = (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
-            || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+        u32 offset =
+            (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
             ? RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET : 0;
 
         void* allocated = NULL;
@@ -3500,8 +3506,8 @@ namespace RendererModule
             {
                 s1->GetSurfaceDesc(&desc);
 
-                if (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
-                    || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                    || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 {
                     desc.lPitch = desc.lPitch / desc.dwHeight;
                 }
@@ -3529,8 +3535,9 @@ namespace RendererModule
                 s1->GetSurfaceDesc(&tex->Descriptor);
 
                 tex->Descriptor.dwFlags = DDSD_LPSURFACE;
-                const u32 pitch = (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
-                    || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                const u32 pitch =
+                    (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                        || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                     ? tex->Descriptor.lPitch
                     : (tex->Descriptor.ddpfPixelFormat.dwRGBBitCount * ((tex->Descriptor.dwWidth + 7) >> 3));
 
@@ -3658,7 +3665,8 @@ namespace RendererModule
         {
             tex->Descriptor.dwFlags = DDSD_LPSURFACE;
             tex->Descriptor.lpSurface =
-                (tex->Format == RENDERER_PIXEL_FORMAT_DXT1 || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                    || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 ? (void*)((addr)pixels + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : (void*)pixels;
 
             if (tex->Descriptor.lPitch != stride)
@@ -3668,8 +3676,9 @@ namespace RendererModule
                 void* allocated = _alloca(length);
                 memset(allocated, 0xff, length);
 
-                tex->Descriptor.lpSurface = (tex->Format == RENDERER_PIXEL_FORMAT_DXT1
-                    || tex->Format == RENDERER_PIXEL_FORMAT_DXT3)
+                tex->Descriptor.lpSurface =
+                    (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                    || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                     ? (void*)((addr)allocated + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : allocated;
 
                 for (u32 xx = 0; xx < height; xx++)

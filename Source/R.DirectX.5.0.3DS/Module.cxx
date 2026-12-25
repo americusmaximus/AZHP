@@ -704,7 +704,7 @@ namespace RendererModule
         tex->Width = width;
         tex->Height = height;
 
-        tex->Bytes = PixelFormatByteCount[format];
+        tex->Bytes = PixelFormatSizes[format];
         tex->FormatIndex = State.Textures.Formats.Indexes[format];
         tex->Format = format;
 
