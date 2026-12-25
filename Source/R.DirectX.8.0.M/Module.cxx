@@ -254,6 +254,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawlinemesh
     DLLAPI void STDCALLAPI DrawLineMesh(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         State.Data.Counters.Lines += count;
 
         u32 indxA = 0, indxB = 1;
@@ -305,7 +307,7 @@ namespace RendererModule
     // NOTE: Never being called by the application.
     DLLAPI void STDCALLAPI DrawLineStrips(const u32 count, RVX* vertexes, const u32* indexes)
     {
-        if (count <= 1) { return; }
+        if (count == 0) { return; }
 
         State.Data.Counters.Lines++;
 
@@ -395,6 +397,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawpointmesh
     DLLAPI void STDCALLAPI DrawPointMesh(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         State.Data.Counters.Points += count;
 
         u32 indx = 0;
@@ -421,6 +425,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawpointstrip
     DLLAPI void STDCALLAPI DrawPointStrip(const u32 count, RVX* vertexes)
     {
+        if (count == 0) { return; }
+
         RTLVX* points = (RTLVX*)vertexes;
 
         for (u32 x = 0; x < count; x++) { DrawPoint((RVX*)&points[x]); }
@@ -496,6 +502,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawquadmesh
     DLLAPI void STDCALLAPI DrawQuadMesh(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         State.Data.Counters.Quads += count;
 
         u32 indxA = 0, indxB = 1, indxC = 2, indxD = 3;
@@ -568,6 +576,8 @@ namespace RendererModule
     // NOTE: Never being called by the application.
     DLLAPI void STDCALLAPI DrawSpriteMesh(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         u32 indxA = 0, indxB = 0;
         for (u32 x = 0; x < count; x++)
         {
@@ -654,6 +664,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawtrifan
     DLLAPI void STDCALLAPI DrawTriangleFan(const u32 count, RVX* vertexes)
     {
+        if (count == 0) { return; }
+
         const RTLVX* points = (RTLVX*)vertexes;
 
         for (u32 x = 0; x < count; x++) { DrawTriangle(vertexes, (RVX*)&points[x + 1], (RVX*)&points[x + 2]); }
@@ -708,6 +720,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawtrimesh
     DLLAPI void STDCALLAPI DrawTriangleMesh(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         State.Data.Counters.Triangles += count;
 
         u32 indxA = 0, indxB = 1, indxC = 2;
@@ -753,6 +767,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawtristrip
     DLLAPI void STDCALLAPI DrawTriangleStrip(const u32 count, RVX* vertexes)
     {
+        if (count == 0) { return; }
+
         u32 offset = 0;
         for (u32 x = 0; x < count; x += 2)
         {
@@ -782,6 +798,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawtristrip
     DLLAPI void STDCALLAPI DrawTriangleStrips(const u32 count, RVX* vertexes, const u32* indexes)
     {
+        if (count == 0) { return; }
+
         State.Data.Counters.Strips++;
 
         if (AreRenderPacketsComplete(D3DPT_TRIANGLESTRIP, count + 2)) { RenderScene(); }
@@ -827,15 +845,7 @@ namespace RendererModule
     // a.k.a. THRASH_flushwindow
     DLLAPI u32 STDCALLAPI FlushGameWindow(void)
     {
-        if (!State.Scene.IsActive) { return RENDERER_MODULE_FAILURE; }
-
-        if (State.DX.Device != NULL)
-        {
-            RenderPackets();
-            State.Scene.IsActive = State.DX.Device->EndScene() != D3D_OK;
-        }
-
-        return State.Scene.IsActive;
+        return AttemptRenderPackets();
     }
     
     // 0x600030d0
@@ -1224,7 +1234,6 @@ namespace RendererModule
 
                 break;
             }
-            case RENDERER_MODULE_SHADE_3: { return RENDERER_MODULE_FAILURE; }
             case RENDERER_MODULE_SHADE_4:
             {
                 SelectRendererState(D3DRS_SHADEMODE, D3DSHADE_FLAT);
@@ -1662,9 +1671,7 @@ namespace RendererModule
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG2, (stage != RENDERER_TEXTURE_STAGE_0) ? D3DTA_CURRENT : D3DTA_DIFFUSE);
 
-                result = State.Textures.Stages[stage].Unk03;
-
-                break;
+                result = State.Textures.Stages[stage].Unk03; break;
             }
             case RENDERER_MODULE_TEXTURE_STAGE_BLEND_SUBTRACT:
             {
@@ -2336,7 +2343,7 @@ namespace RendererModule
         }
         case RENDERER_MODULE_STATE_SELECT_VERTEX_STREAM_STRIDE_DX8:
         {
-            if ((s32)value < 1) { return RENDERER_MODULE_FAILURE; }
+            if ((u32)value == 0) { return RENDERER_MODULE_FAILURE; }
 
             VertexStreamStride = (u32)value;
 
@@ -2731,7 +2738,7 @@ namespace RendererModule
 
         if (State.Window.Stencil != NULL) { SelectObjectReferenceCount(State.Window.Stencil, 2); }
 
-        if (State.DX.Device->SetRenderTarget(surface, stencil) != D3D_OK) { return RENDERER_MODULE_STENCIL_FAIL_REPLACE; }
+        if (State.DX.Device->SetRenderTarget(surface, stencil) != D3D_OK) { return RENDERER_MODULE_FAILURE; }
 
         State.Window.Index = indx;
 
