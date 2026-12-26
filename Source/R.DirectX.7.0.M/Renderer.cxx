@@ -562,7 +562,7 @@ namespace RendererModule
 
             State.DX.Instance->EnumDisplayModes(DDEDM_NONE, NULL, &ModuleDescriptor.Capabilities.Count, EnumerateRendererDeviceModes);
 
-            ModuleDescriptor.Capabilities.Count = ModuleDescriptor.Capabilities.Count + 1;
+            ModuleDescriptor.Capabilities.Count++;
         }
 
         if (dx != NULL) { dx->Release(); }
