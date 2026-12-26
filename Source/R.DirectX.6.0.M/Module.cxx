@@ -42,7 +42,7 @@ namespace RendererModule
 
         ModuleDescriptor.Caps = (State.DX.Active.IsSoft & 1) << 4
             | (RENDERER_MODULE_CAPS_WINDOWED | RENDERER_MODULE_CAPS_TEXTURE_HEIGHT_POW2 | RENDERER_MODULE_CAPS_TEXTURE_WIDTH_POW2 | RENDERER_MODULE_CAPS_TEXTURE_SQUARE | RENDERER_MODULE_CAPS_LINE_WIDTH);
-        
+
         ModuleDescriptor.Author = RENDERER_MODULE_AUTHOR;
         ModuleDescriptor.Signature = RENDERER_MODULE_SIGNATURE_D3D6;
         ModuleDescriptor.Size = sizeof(RendererModuleDescriptor);

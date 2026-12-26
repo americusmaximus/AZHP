@@ -1339,8 +1339,8 @@ namespace RendererModule
 #endif
 
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_NONE] = 0; // TODO
-        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P4]
-            = State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P4] != INVALID_TEXTURE_FORMAT_INDEX;
+        RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P4] =
+            State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P4] != INVALID_TEXTURE_FORMAT_INDEX;
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_P8] =
             State.Textures.Formats.Indexes[RENDERER_PIXEL_FORMAT_P8] != INVALID_TEXTURE_FORMAT_INDEX;
         RendererTextureFormatStates[RENDERER_PIXEL_FORMAT_R5G6B5] =
@@ -1865,9 +1865,7 @@ namespace RendererModule
                 }
                 else
                 {
-                    const int count = atoi(value);
-
-                    if (count == 0)
+                    if (!atoi(value))
                     {
                         desc.dwFlags = DDSD_MIPMAPCOUNT | DDSD_PIXELFORMAT | DDSD_WIDTH | DDSD_HEIGHT | DDSD_CAPS;
                         desc.dwMipMapCount = tex->MipMapCount;
