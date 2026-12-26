@@ -3513,10 +3513,10 @@ namespace RendererModule
                 if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
                     || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 {
-                    desc.lPitch = desc.lPitch / desc.dwHeight;
+                    desc.lPitch /= desc.dwHeight;
                 }
 
-                offset = offset + desc.dwHeight * desc.lPitch;
+                offset += desc.dwHeight * desc.lPitch;
 
                 caps.dwCaps = DDSCAPS_MIPMAP | DDSCAPS_TEXTURE;
 
@@ -3618,9 +3618,6 @@ namespace RendererModule
             if (pixels != NULL)
             {
                 update = TRUE;
-
-                // TODO This is incorrect!
-
                 CopyMemory(tex->PalettePixels, pixels, tex->PixelCount);
             }
 
@@ -3648,6 +3645,26 @@ namespace RendererModule
 
                 tex->Descriptor.dwFlags = DDSD_LPSURFACE;
                 tex->Descriptor.lpSurface = (void*)tex->Pixels;
+
+                if (tex->Descriptor.lPitch != stride)
+                {
+                    const u32 length = ALIGN(tex->Descriptor.lPitch * height);
+
+                    void* allocated = _alloca(length);
+                    memset(allocated, 0xFF, length);
+
+                    tex->Descriptor.lpSurface =
+                        (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                            || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
+                        ? (void*)((addr)allocated + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET) : allocated;
+
+                    for (u32 xx = 0; xx < height; xx++)
+                    {
+                        CopyMemory(allocated, (void*)((addr)pixels + (addr)(xx * stride)), stride);
+
+                        allocated = (void*)((addr)allocated + (addr)tex->Descriptor.lPitch);
+                    }
+                }
 
                 if (tex->Surface->SetSurfaceDesc(&tex->Descriptor, 0) != DD_OK) { return FALSE; }
 
@@ -3679,7 +3696,7 @@ namespace RendererModule
                 const u32 length = ALIGN(tex->Descriptor.lPitch * height);
 
                 void* allocated = _alloca(length);
-                memset(allocated, 0xff, length);
+                memset(allocated, 0xFF, length);
 
                 tex->Descriptor.lpSurface =
                     (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1

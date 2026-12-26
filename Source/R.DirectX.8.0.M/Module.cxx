@@ -110,7 +110,6 @@ namespace RendererModule
 
     // 0x60001630
     // a.k.a. THRASH_createwindow
-    // NOTE: Never being called by the application.
     DLLAPI u32 STDCALLAPI CreateGameWindow(const u32 width, const u32 height, const u32 format, const u32 options)
     {
         if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
@@ -174,7 +173,6 @@ namespace RendererModule
 
     // 0x60001840
     // a.k.a. THRASH_destroywindow
-    // NOTE: Never being called by the application.
     DLLAPI u32 STDCALLAPI DestroyGameWindow(const u32 indx)
     {
         if (State.DX.Device == NULL) { return RENDERER_MODULE_FAILURE; }
@@ -2788,10 +2786,12 @@ namespace RendererModule
     {
         if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
 
-        if (tex == NULL || pixels == NULL) { return NULL; }
+        if (tex != NULL && pixels == NULL)
+        {
+            return tex; // TODO NOT IMPLEMENTED
+        }
 
-        return tex;
-        //return UpdateRendererTextureRectangle(tex, pixels, palette, x, y, width, height, size, level) ? tex : NULL;
+        return NULL;
     }
     
     // 0x600015c0
