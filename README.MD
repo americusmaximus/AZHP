@@ -13,6 +13,8 @@ There are multiple goals this project tries to achieve:
 
 ## Requirements & Dependencies
 1. [Microsoft Visual Studio](https://visualstudio.microsoft.com/downloads/)
+2. [Microsoft DirectX 8 SDK](https://archive.org/details/dx8sdk)
+3. [Microsoft DirectX 9 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=6812)
 
 ## Notes
 The original game was compiled by Watcom C/C++ compiler, it contains the following sting: `WATCOM C/C++32 Run-Time system. (c) Copyright by WATCOM International Corp. 1988-1995. All rights reserved.`.
@@ -99,6 +101,7 @@ The re-implementation renderers contain various fixes for the correctness of tri
 1. This is not a complete game. Please purchase software you like!
 2. The source code in this repository is mostly produced by reverse engineering the original binaries. There are a couple of exceptions for reverse engineering under DMCA -- documentation, interoperability, fair use. See goals section for the interoperability and fair use cases. The documentation is needed to support those. Also please see an article about [software preservation](https://en.wikipedia.org/wiki/Digital_preservation).
 3. Need For Speed, Need For Speed: High Stakes, DirectX, OpenGL, Vulkan, and others are trademarks of their respective owners.
+
 
 
 

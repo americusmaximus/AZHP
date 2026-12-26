@@ -4,7 +4,7 @@ The original game was written and compiled in 1998, which these days create some
 ![Windows XP](Extras/WinXP.PNG)
 
 ## Watcom
-Watcom C/C++ compiler was used back in the 90s and early 00's by a lot of games, including High Stakes. Even though it's long gone, there is [Open Watcom 2.0](https://github.com/open-watcom/open-watcom-v2) compiler, that runs perfectly fine on Windows XP and compiles code that is compatible out of the box.
+Watcom C/C++ compiler was used back in the 90s and early 2000's by a lot of games, including High Stakes. Even though it's long gone, there is [Open Watcom 2.0](https://github.com/open-watcom/open-watcom-v2) compiler, that runs perfectly fine on Windows XP and compiles code that is compatible out of the box.
 
 ### Requirements
 1. [Open Watcom C/C++ Compiler](https://github.com/open-watcom/open-watcom-v2)
@@ -19,22 +19,29 @@ Watcom C/C++ compiler was used back in the 90s and early 00's by a lot of games,
 
 ### Requirements
 1. [Microsoft Visual C++ 6](https://archive.org/details/en_vs6_ent)
-2. [Microsoft DirectX 6.0 SDK](https://archive.org/details/directx6sdk)
-2. [Microsoft DirectX 7.0 SDK](https://archive.org/details/dx7sdk-7001)
+2. [Microsoft DirectX 6 SDK](https://archive.org/details/directx6sdk)
+3. [Microsoft DirectX 7 SDK](https://archive.org/details/dx7sdk-7001)
+4. [Microsoft DirectX 8 SDK](https://archive.org/details/dx8sdk)
+5. [Microsoft DirectX 9 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=6812)
 
 ### Build & Use
 1. Install DirectX 6 SDK.
-2. Copy `Include` and `Lib` folders from the SDK to `SDK/60`.
+2. Copy `Include` and `Lib` folders from the SDK to `SDK/DX60`.
 3. Install DirectX 7 SDK.
-4. Copy `Include` and `Lib` folders from the SDK to `SDK/70`.
-5. Open Visual Studio solution `AutoZone.dsw` under `Compatibility/MSVC6`.
-6. Compile the solution.
-7. Pick a file you need in the appropriate sub folder, rename appropriately, and copy to the game folder.
-8. Enjoy!
+4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX70`.
+5. 3. Install DirectX 8 SDK.
+4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX80`.
+5. 3. Install DirectX 9 SDK.
+4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX90`.
+6. Open Visual Studio solution `AutoZone.dsw` under `Compatibility/MSVC6`.
+7. Compile the solution.
+8. Pick a file you need in the appropriate sub folder, rename appropriately, and copy to the game folder.
+9. Enjoy!
 
 ## Thanks
-1. [Archive.org](https://archive.org/) for providing [Microsoft Visual C++ 6](https://archive.org/details/en_vs6_ent), [Microsoft DirectX 6.0 SDK](https://archive.org/details/directx6sdk), and [Microsoft DirectX 7.0 SDK](https://archive.org/details/dx7sdk-7001).
+1. [Archive.org](https://archive.org/) for providing [Microsoft Visual C++ 6](https://archive.org/details/en_vs6_ent), [Microsoft DirectX 6 SDK](https://archive.org/details/directx6sdk), [Microsoft DirectX 7 SDK](https://archive.org/details/dx7sdk-7001), and [Microsoft DirectX 8 SDK](https://archive.org/details/dx8sdk).
 2. [Open Watcom](https://github.com/open-watcom/open-watcom-v2) for providing the compiler.
 
 ## Legal
 Need For Speed, Need For Speed: Hot Pursuit, Windows, Visual Studio, Watcom, DirectX, OpenGL, Vulkan, and others are trademarks of their respective owners.
+
