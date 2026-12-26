@@ -30,9 +30,9 @@ SOFTWARE.
 
 #include "DirectDraw.hxx"
 
-#define STATE_INITIAL (-1)
-#define STATE_INACTIVE 0
-#define STATE_ACTIVE 1
+#define STATE_INITIAL                               (-1)
+#define STATE_INACTIVE                              0
+#define STATE_ACTIVE                                1
 
 #define CLEAR_DEPTH_VALUE                           (1.0f)
 #define DEFAULT_FOG_COLOR                           0x00FF0000
@@ -421,12 +421,12 @@ namespace RendererModule
 
         struct
         {
-            u32 Count; // 0x60058884
-            BOOL Illegal; // 0x60058888
+            u32 Count;      // 0x60058884
+            BOOL Illegal;   // 0x60058888
 
             Renderer::RendererTexture* Current; // 0x60058e2c
 
-            Renderer::RendererTexture* Recent; // 0x60018858
+            Renderer::RendererTexture* Recent;  // 0x60018858
 
             TextureStage Stages[MAX_TEXTURE_STAGE_COUNT]; // 0x6005a940
 
