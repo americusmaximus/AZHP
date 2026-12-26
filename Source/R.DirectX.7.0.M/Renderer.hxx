@@ -118,6 +118,7 @@ namespace Renderer
 
 #ifdef SUPPORT_PALETTE_TEXTURES
         BOOL IsPalette;
+        u32 PixelCount;
         PALETTEENTRY PaletteEntries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
         u8* PalettePixels;
         u16* Pixels;
