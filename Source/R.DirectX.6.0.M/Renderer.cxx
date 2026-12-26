@@ -1175,7 +1175,7 @@ namespace RendererModule
 
         return (hal.dpcTriCaps.dwTextureFilterCaps & D3DPTFILTERCAPS_LINEARMIPLINEAR) != 0;
     }
-    
+
     // 0x60005020
     BOOL AcquireRendererDeviceDepthBufferRemovalCapabilities(void)
     {
