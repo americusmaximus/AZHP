@@ -64,6 +64,14 @@ The original game had no DirectX 7 renderer, thus the one you see here is a rend
 
 ![AutoZone DirectX 7 Renderer](./Extras/DirectX7M.png)
 
+#### DirectX 8
+The original game had no DirectX 8 renderer, thus the one you see here is a renderer from the modern patch.
+Note on performance. On the hardware available to me DirectX 8 renderer has the worst performance in comparison to DirectX 6, 7, and even the software renderer. It is likely caused by lack of DirectX 8 support by the moder hardware drivers.
+
+1. `DirectX 8 M` is a renderer based is based on the DirectX 8 renderer that came with the modern game patch and significantly resembles the renderer in [Motor City Online](https://github.com/americusmaximus/AZMCO).
+
+![AutoZone DirectX 8 Renderer](./Extras/DirectX8M.png)
+
 #### Software Renderer
 The original game was shipped with the software renderer on top of basic DirectDraw 2D graphics capabilities. The software rendering is the default renderer which is selected during the installation of the game from the CD, although the installer offers graphics capabilities test in order to select hardware-accelerated renderers.
 
