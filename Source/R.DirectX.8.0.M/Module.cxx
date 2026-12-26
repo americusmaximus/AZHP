@@ -2677,6 +2677,7 @@ namespace RendererModule
         {
             tex->IsPalette = FALSE;
             tex->Pixels = NULL;
+            tex->PixelCount = 0;
             tex->PalettePixels = NULL;
         }
 
