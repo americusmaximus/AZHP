@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2023 Americus Maximus
+Copyright (c) 2023 - 2026 Americus Maximus
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -28,6 +28,7 @@ SOFTWARE.
 #define RENDERER_MODULE_SETTINGS_SECTION_DX6_NAME "DX6"
 #define RENDERER_MODULE_SETTINGS_SECTION_DX7_NAME "DX7"
 #define RENDERER_MODULE_SETTINGS_SECTION_DX8_NAME "DX8"
+#define RENDERER_MODULE_SETTINGS_SECTION_DX9_NAME "DX9"
 
 // Indicates whether the hardware accelerated device should be picked first, despite the command from the game.
 // DEFAULT: FALSE
