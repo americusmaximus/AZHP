@@ -295,6 +295,8 @@ namespace RendererModule
     // a.k.a. THRASH_drawlinestrip
     DLLAPI void STDCALLAPI DrawLineStrip(const u32 count, RVX* vertexes)
     {
+        if (count == 0) { return; }
+
         const RTLVX* points = (RTLVX*)vertexes;
 
         for (u32 x = 0; x < count; x++) { DrawLine((RVX*)&points[x + 0], (RVX*)&points[x + 1]); }
@@ -2724,7 +2726,7 @@ namespace RendererModule
                     State.Textures.Current = current->Previous;
                 }
 
-                if (tex->Texture != NULL) { while (tex->Texture->Release() != 0) { } }
+                if (tex->Texture != NULL) { while (tex->Texture->Release()) { } }
 
                 if (tex->Palette != INVALID_TEXTURE_PALETTE_VALUE)
                 {
@@ -2782,7 +2784,7 @@ namespace RendererModule
 
     // 0x60007a20
     // a.k.a. THRASH_tupdaterect
-    DLLAPI RendererTexture* STDCALLAPI UpdateTextureRectangle(RendererTexture* tex, const u32* pixels, const u32* palette, const s32 x, const s32 y, const s32 width, const s32 height, const s32 size, const s32 level)
+    DLLAPI RendererTexture* STDCALLAPI UpdateTextureRectangle(RendererTexture* tex, const u32* pixels, const u32* palette, const s32 x, const s32 y, const s32 width, const s32 height, const s32 stride, const s32 level)
     {
         if (State.Lock.IsActive) { UnlockGameWindow(NULL); }
 

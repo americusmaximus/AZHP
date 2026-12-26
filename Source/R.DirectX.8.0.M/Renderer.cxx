@@ -518,7 +518,6 @@ namespace RendererModule
         while (TRUE)
         {
             code = D3D_OK;
-
             State.Device.Presentation.BackBufferWidth = width;
             State.Device.Presentation.BackBufferHeight = height;
 
@@ -861,7 +860,6 @@ namespace RendererModule
             MAX_DEVICE_CAPABILITIES_COUNT * sizeof(RendererModuleDescriptorDeviceCapabilities));
 
         u32 count = MIN_ACTUAL_DEVICE_CAPABILITIES_INDEX;
-
         const u32 modes = State.DX.Instance->GetAdapterModeCount(State.Device.Index);
 
         for (u32 x = 0; x < modes; x++)
@@ -875,8 +873,7 @@ namespace RendererModule
             const u32 bits = AcquireRendererDeviceFormatSize(mode.Format, RendererDeviceFormatSizeBits);
 
             if (format != RENDERER_PIXEL_FORMAT_NONE && bits != 0
-                && (GRAPHICS_RESOLUTION_640 - 1) < mode.Width
-                && (GRAPHICS_RESOLUTION_480 - 1) < mode.Height)
+                && mode.Width >= GRAPHICS_RESOLUTION_640 && mode.Height >= GRAPHICS_RESOLUTION_480)
             {
                 if (mode.Width == GRAPHICS_RESOLUTION_640
                     && mode.Height == GRAPHICS_RESOLUTION_480
