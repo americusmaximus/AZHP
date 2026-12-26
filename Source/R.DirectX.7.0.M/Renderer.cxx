@@ -2824,7 +2824,7 @@ namespace RendererModule
         tex->Previous = State.Textures.Current;
         State.Textures.Current = tex;
 
-        State.Textures.Count = State.Textures.Count + 1;
+        State.Textures.Count++;
 
         return tex;
     }
@@ -3376,7 +3376,6 @@ namespace RendererModule
         if (tex->IsPalette)
         {
             BOOL update = FALSE;
-
             if (palette != NULL)
             {
                 update = TRUE;
@@ -3392,19 +3391,15 @@ namespace RendererModule
             if (pixels != NULL)
             {
                 update = TRUE;
-                const u32 length = tex->Width * tex->Height;
-                CopyMemory(tex->PalettePixels, pixels, length);
+                CopyMemory(tex->PalettePixels, pixels, tex->PixelCount);
             }
 
             if (update)
             {
-                const u32 length = tex->Width * tex->Height;
-
-                for (u32 x = 0; x < length; x++)
+                for (u32 x = 0; x < tex->PixelCount; x++)
                 {
                     const u32 indx = tex->PalettePixels[x];
-
-                    if (indx != 255)
+                    if (indx != (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
                     {
                         const u32 a = tex->PaletteEntries[indx].peFlags;
                         const u32 r = tex->PaletteEntries[indx].peRed;
@@ -3506,7 +3501,7 @@ namespace RendererModule
         void* allocated = NULL;
         u32* data = NULL;
 
-        for (u32 x = 0; x <= tex->MipMapCount; x++)
+        for (u32 x = 0; x < tex->MipMapCount; x++)
         {
             if (pixels != NULL)
             {
@@ -3605,7 +3600,6 @@ namespace RendererModule
         if (tex->IsPalette)
         {
             BOOL update = FALSE;
-
             if (palette != NULL)
             {
                 update = TRUE;
@@ -3626,7 +3620,7 @@ namespace RendererModule
 
             if (update)
             {
-                for (u32 x = 0; x < tex->PixelCount * sizeof(u16); x++)
+                for (u32 x = 0; x < tex->PixelCount; x++)
                 {
                     const u32 indx = tex->PalettePixels[x];
                     if (indx != (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
