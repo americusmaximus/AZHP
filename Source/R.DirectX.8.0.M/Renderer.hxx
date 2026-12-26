@@ -93,6 +93,14 @@ namespace Renderer
         IDirect3DTexture8* Texture;     // 0x30
         u32 Palette;                    // 0x34
         u32 Colors;                     // 0x38
+
+#ifdef SUPPORT_PALETTE_TEXTURES
+        BOOL IsPalette;
+        u32 PixelCount;
+        PALETTEENTRY PaletteEntries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
+        u8* PalettePixels;
+        u32* Pixels;
+#endif
     };
 }
 

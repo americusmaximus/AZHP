@@ -1094,6 +1094,10 @@ namespace RendererModule
         {
             if (State.Textures.Formats[x] != D3DFMT_UNKNOWN)
             {
+#ifdef SUPPORT_PALETTE_TEXTURES
+                if (State.Textures.Formats[x] == D3DFMT_P8) { continue; }
+#endif
+
                 if (State.DX.Instance->CheckDeviceFormat(0, D3DDEVTYPE_HAL,
                     format, D3DUSAGE_NONE, D3DRTYPE_TEXTURE, State.Textures.Formats[x]) != D3D_OK)
                 {
@@ -1303,11 +1307,60 @@ namespace RendererModule
         if (tex == NULL) { return FALSE; }
         if (pixels == NULL && palette == NULL) { return FALSE; }
 
+#ifdef SUPPORT_PALETTE_TEXTURES
+        if (tex->IsPalette)
+        {
+            BOOL update = FALSE;
+            if (palette != NULL)
+            {
+                update = TRUE;
+                for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
+                {
+                    tex->PaletteEntries[x].peRed = (u8)RGBA_GETRED(palette[x]);
+                    tex->PaletteEntries[x].peGreen = (u8)RGBA_GETGREEN(palette[x]);
+                    tex->PaletteEntries[x].peBlue = (u8)RGBA_GETBLUE(palette[x]);
+                    tex->PaletteEntries[x].peFlags = (u8)RGBA_GETALPHA(palette[x]);
+                }
+            }
+
+            if (pixels != NULL)
+            {
+                update = TRUE;
+                CopyMemory(tex->PalettePixels, pixels, tex->PixelCount);
+            }
+
+            if (update)
+            {
+                for (u32 x = 0; x < tex->PixelCount; x++)
+                {
+                    const u32 indx = tex->PalettePixels[x];
+                    if (indx == (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
+                    {
+                        tex->Pixels[x] = 0x00000000;
+                    }
+                    else
+                    {
+                        const u32 a = tex->PaletteEntries[indx].peFlags;
+                        const u32 r = tex->PaletteEntries[indx].peRed;
+                        const u32 g = tex->PaletteEntries[indx].peGreen;
+                        const u32 b = tex->PaletteEntries[indx].peBlue;
+
+                        tex->Pixels[x] = (a << 24) | (r << 16) | (g << 8) | b;
+                    }
+                }
+            }
+        }
+
+        u32* pix = tex->IsPalette ? tex->Pixels : (u32*)pixels;
+#else
+
         if (palette != NULL) { if (!UpdateRendererTexturePalette(tex, palette)) { return FALSE; } }
 
         if (pixels == NULL) { return TRUE; }
 
         u32* pix = (u32*)pixels;
+
+#endif
 
         if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
             || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
@@ -1368,58 +1421,60 @@ namespace RendererModule
 
         if (x >= 0 && y >= 0 && width > 0 && height > 0 && size > 0 && level >= 0)
         {
-            if (palette == NULL || UpdateRendererTexturePalette(tex, palette))
+            if (palette != NULL) { if (!UpdateRendererTexturePalette(tex, palette)) { return FALSE; } }
+
+            if (pixels == NULL) { return TRUE; }
+
+            // TODO Implement pixel conversion!
+
+            IDirect3DSurface8* surface = NULL;
+            tex->Texture->GetSurfaceLevel(level, &surface);
+
+            D3DSURFACE_DESC desc;
+            ZeroMemory(&desc, sizeof(D3DSURFACE_DESC));
+
+            surface->GetDesc(&desc);
+
+            RECT destination;
+
+            destination.left = x;
+            destination.right = x + width;
+            destination.top = y;
+            destination.bottom = height + y;
+
+            RECT source;
+
+            source.left = 0;
+            source.right = width;
+            source.top = 0;
+            source.bottom = height;
+
+            if (destination.right <= desc.Width && destination.bottom <= desc.Height)
             {
-                if (pixels == NULL) { return TRUE; }
+                u32* pix = (u32*)pixels;
 
-                IDirect3DSurface8* surface = NULL;
-                tex->Texture->GetSurfaceLevel(level, &surface);
-
-                D3DSURFACE_DESC desc;
-                ZeroMemory(&desc, sizeof(D3DSURFACE_DESC));
-
-                surface->GetDesc(&desc);
-
-                RECT dst;
-
-                dst.left = x;
-                dst.right = x + width;
-                dst.top = y;
-                dst.bottom = height + y;
-
-                RECT src;
-
-                src.left = 0;
-                src.right = width;
-                src.top = 0;
-                src.bottom = height;
-
-                if (dst.right <= desc.Width && dst.bottom <= desc.Height)
+                if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1
+                    || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
                 {
-                    u32* pix = (u32*)pixels;
+                    const u8 v0 = *(u8*)((addr)pix + (addr)0);
+                    const u8 v1 = *(u8*)((addr)pix + (addr)1);
 
-                    if (tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT1 || tex->PixelFormat == RENDERER_PIXEL_FORMAT_DXT3)
+                    if ((v0 == 24 && v1 == 251) || (v0 == 26 && v1 == 251)) // TODO
                     {
-                        const u8 v0 = *(u8*)((addr)pix + (addr)0);
-                        const u8 v1 = *(u8*)((addr)pix + (addr)1);
-
-                        if ((v0 == 24 && v1 == 251) || (v0 == 26 && v1 == 251)) // TODO
-                        {
-                            pix = (u32*)((addr)pix + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET);
-                        }
+                        pix = (u32*)((addr)pix + RENDERER_MODULE_TEXTURE_DXT_FORMAT_OFFSET);
                     }
-
-                    if (D3DXLoadSurfaceFromMemory(surface,
-                        NULL, &dst, pix, tex->TextureFormat, size,
-                        NULL, &src, D3DX_FILTER_NONE, GRAPCHICS_COLOR_BLACK) == D3D_OK)
-                    {
-                        surface->Release();
-
-                        return TRUE;
-                    }
-
-                    surface->Release();
                 }
+
+                if (D3DXLoadSurfaceFromMemory(surface,
+                    NULL, &destination, pix, tex->TextureFormat, size,
+                    NULL, &source, D3DX_FILTER_NONE, GRAPCHICS_COLOR_BLACK) == D3D_OK)
+                {
+                    surface->Release();
+
+                    return TRUE;
+                }
+
+                surface->Release();
             }
         }
 
@@ -1619,6 +1674,14 @@ namespace RendererModule
     // 0x600087e0
     u32 DisposeRendererTexture(RendererTexture* tex)
     {
+#ifdef SUPPORT_PALETTE_TEXTURES
+        if (tex->IsPalette)
+        {
+            if (tex->Pixels != NULL) { free(tex->Pixels); }
+            if (tex->PalettePixels != NULL) { free(tex->PalettePixels); }
+        }
+#endif
+
         if (State.Lambdas.ReleaseMemory != NULL) { return State.Lambdas.ReleaseMemory(tex); }
 
         free(tex);
@@ -1863,13 +1926,12 @@ namespace RendererModule
         if (tex->Palette != INVALID_TEXTURE_PALETTE_VALUE)
         {
             PALETTEENTRY entries[MAX_TEXTURE_PALETTE_COLOR_COUNT];
-
             for (u32 x = 0; x < MAX_TEXTURE_PALETTE_COLOR_COUNT; x++)
             {
-                entries[x].peRed = (palette[x] >> 16) & 0xFF;
-                entries[x].peGreen = (palette[x] >> 8) & 0xFF;
-                entries[x].peBlue = (palette[x] >> 0) & 0xFF;
-                entries[x].peFlags = (palette[x] >> 24) & 0xFF;
+                entries[x].peRed = (u8)RGBA_GETRED(palette[x]);
+                entries[x].peGreen = (u8)RGBA_GETGREEN(palette[x]);
+                entries[x].peBlue = (u8)RGBA_GETBLUE(palette[x]);
+                entries[x].peFlags = (u8)RGBA_GETALPHA(palette[x]);
             }
 
             if (State.DX.Device->SetPaletteEntries(tex->Palette, entries) != D3D_OK) { return FALSE; }

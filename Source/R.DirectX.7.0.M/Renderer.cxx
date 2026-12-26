@@ -3399,7 +3399,11 @@ namespace RendererModule
                 for (u32 x = 0; x < tex->PixelCount; x++)
                 {
                     const u32 indx = tex->PalettePixels[x];
-                    if (indx != (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
+                    if (indx == (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
+                    {
+                        tex->Pixels[x] = 0x0000;
+                    }
+                    else
                     {
                         const u32 a = tex->PaletteEntries[indx].peFlags;
                         const u32 r = tex->PaletteEntries[indx].peRed;
@@ -3407,9 +3411,8 @@ namespace RendererModule
                         const u32 b = tex->PaletteEntries[indx].peBlue;
 
                         // 1555
-                        tex->Pixels[x] = a == 0
-                            ? 0x0000
-                            : (0x8000 | ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
+                        tex->Pixels[x] = a == 0x00
+                            ? 0x0000 : (0x8000 | ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
                     }
                 }
 
@@ -3615,6 +3618,9 @@ namespace RendererModule
             if (pixels != NULL)
             {
                 update = TRUE;
+
+                // TODO This is incorrect!
+
                 CopyMemory(tex->PalettePixels, pixels, tex->PixelCount);
             }
 
@@ -3623,7 +3629,11 @@ namespace RendererModule
                 for (u32 x = 0; x < tex->PixelCount; x++)
                 {
                     const u32 indx = tex->PalettePixels[x];
-                    if (indx != (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
+                    if (indx == (MAX_TEXTURE_PALETTE_COLOR_COUNT - 1))
+                    {
+                        tex->Pixels[x] = 0x0000;
+                    }
+                    else
                     {
                         const u32 a = tex->PaletteEntries[indx].peFlags;
                         const u32 r = tex->PaletteEntries[indx].peRed;

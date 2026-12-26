@@ -2639,7 +2639,52 @@ namespace RendererModule
         tex->Texture = NULL;
 
         tex->Is16Bit = tex->PixelFormat == RENDERER_PIXEL_FORMAT_R5G5B5 || tex->PixelFormat == RENDERER_PIXEL_FORMAT_R4G4B4;
+
+#ifdef SUPPORT_PALETTE_TEXTURES
+        if (options != RENDERER_TEXTURE_OPTIONS_NONE)
+        {
+            tex->IsPalette = TRUE;
+            tex->PixelCount = tex->Width * tex->Height;
+            tex->TextureFormat = State.Textures.Formats[RENDERER_PIXEL_FORMAT_A8R8G8B8];
+
+            for (u32 x = 1; x < tex->MipMapCount; x++)
+            {
+                tex->PixelCount += (tex->Width * tex->Height) >> x;
+            }
+
+            tex->PalettePixels = (u8*)malloc(tex->PixelCount);
+            if (tex->PalettePixels == NULL)
+            {
+                DisposeRendererTexture(tex);
+                return NULL;
+            }
+
+            ZeroMemory(tex->PalettePixels, tex->PixelCount);
+
+            tex->Pixels = (u32*)malloc(tex->PixelCount * sizeof(u32));
+
+            if (tex->Pixels == NULL)
+            {
+                DisposeRendererTexture(tex);
+                return NULL;
+            }
+
+            ZeroMemory(tex->Pixels, tex->PixelCount * sizeof(u32));
+
+            tex->Options = RENDERER_TEXTURE_OPTIONS_NONE;
+        }
+        else
+        {
+            tex->IsPalette = FALSE;
+            tex->Pixels = NULL;
+            tex->PalettePixels = NULL;
+        }
+
+        ZeroMemory(tex->PaletteEntries, MAX_TEXTURE_PALETTE_COLOR_COUNT * sizeof(PALETTEENTRY));
+#else
         tex->Options = options;
+#endif
+
         tex->MemoryType = RENDERER_MODULE_TEXTURE_LOCATION_SYSTEM_MEMORY;
         tex->Palette = INVALID_TEXTURE_PALETTE_VALUE;
         tex->Colors = 0;
@@ -2745,7 +2790,8 @@ namespace RendererModule
 
         if (tex == NULL || pixels == NULL) { return NULL; }
 
-        return UpdateRendererTextureRectangle(tex, pixels, palette, x, y, width, height, size, level) ? tex : NULL;
+        return tex;
+        //return UpdateRendererTextureRectangle(tex, pixels, palette, x, y, width, height, size, level) ? tex : NULL;
     }
     
     // 0x600015c0
