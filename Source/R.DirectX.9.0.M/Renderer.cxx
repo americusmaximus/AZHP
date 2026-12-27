@@ -870,9 +870,10 @@ namespace RendererModule
             MAX_DEVICE_CAPABILITIES_COUNT * sizeof(RendererModuleDescriptorDeviceCapabilities));
 
         u32 count = MIN_ACTUAL_DEVICE_CAPABILITIES_INDEX;
-        const D3DFORMAT formats[] = { D3DFMT_R5G6B5, D3DFMT_X1R5G5B5, D3DFMT_R8G8B8, D3DFMT_A8R8G8B8 };
+        const D3DFORMAT formats[RENDERER_ADAPTER_FORMAT_CHECK_COUNT] =
+        { D3DFMT_R5G6B5, D3DFMT_A1R5G5B5, D3DFMT_X1R5G5B5, D3DFMT_R8G8B8, D3DFMT_A8R8G8B8, D3DFMT_X8R8G8B8 };
 
-        for (u32 x = 0; x < 4; x++)
+        for (u32 x = 0; x < RENDERER_ADAPTER_FORMAT_CHECK_COUNT; x++)
         {
             const u32 modes = State.DX.Instance->GetAdapterModeCount(State.Device.Index, formats[x]);
             for (u32 xx = 0; xx < modes; xx++)

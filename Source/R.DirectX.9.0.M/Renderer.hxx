@@ -51,10 +51,11 @@ SOFTWARE.
 #define MAX_VERTEX_BUFFER_SIZE                      2621400
 #define MAX_VERTEX_COUNT                            65535
 #define MAX_WINDOW_COUNT                            256
-#define MIN_ACTUAL_DEVICE_CAPABILITIES_INDEX        2
+#define MIN_ACTUAL_DEVICE_CAPABILITIES_INDEX        1
 #define MIN_SIMULTANEOUS_TEXTURE_COUNT              1
 #define MIN_WINDOW_INDEX                            8
 #define RENDERER_DEVICE_DEPTH_FORMAT_COUNT          5
+#define RENDERER_ADAPTER_FORMAT_CHECK_COUNT         6
 
 #define RENDERER_MAX_ALLOWED_STATE_RANGE_COUNT      6
 
