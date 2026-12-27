@@ -2431,9 +2431,9 @@ namespace RendererModule
         }
         case RENDERER_MODULE_STATE_ACQUIRE_RENDERER_DEVICE_DX8:
         {
-            return RENDERER_MODULE_FAILURE;
+            // NOTE: Avoid crash in case the game wants to use the device object.
 
-            // NOTE. The game uses the device interface directly, and it expects Direct3D 8 device.
+            return RENDERER_MODULE_FAILURE;
 
             //*(IDirect3DDevice9**)value = State.DX.Device;
 

@@ -29,14 +29,14 @@ Watcom C/C++ compiler was used back in the 90s and early 2000's by a lot of game
 2. Copy `Include` and `Lib` folders from the SDK to `SDK/DX60`.
 3. Install DirectX 7 SDK.
 4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX70`.
-5. 3. Install DirectX 8 SDK.
-4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX80`.
-5. 3. Install DirectX 9 SDK.
-4. Copy `Include` and `Lib` folders from the SDK to `SDK/DX90`.
-6. Open Visual Studio solution `AutoZone.dsw` under `Compatibility/MSVC6`.
-7. Compile the solution.
-8. Pick a file you need in the appropriate sub folder, rename appropriately, and copy to the game folder.
-9. Enjoy!
+5. Install DirectX 8 SDK.
+6. Copy `Include` and `Lib` folders from the SDK to `SDK/DX80`.
+7. Install DirectX 9 SDK.
+8. Copy `Include` and `Lib` folders from the SDK to `SDK/DX90`.
+9. Open Visual Studio solution `AutoZone.dsw` under `Compatibility/MSVC6`.
+10. Compile the solution.
+11. Pick a file you need in the appropriate sub folder, rename appropriately, and copy to the game folder.
+12. Enjoy!
 
 ## Thanks
 1. [Archive.org](https://archive.org/) for providing [Microsoft Visual C++ 6](https://archive.org/details/en_vs6_ent), [Microsoft DirectX 6 SDK](https://archive.org/details/directx6sdk), [Microsoft DirectX 7 SDK](https://archive.org/details/dx7sdk-7001), and [Microsoft DirectX 8 SDK](https://archive.org/details/dx8sdk).
