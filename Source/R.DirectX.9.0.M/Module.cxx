@@ -1495,8 +1495,6 @@ namespace RendererModule
         {
             State.Window.HWND = (HWND)value;
 
-            SelectBasicRendererState(RENDERER_MODULE_STATE_SELECT_WINDOW, value);
-
             result = RENDERER_MODULE_SUCCESS; break;
         }
         case RENDERER_MODULE_STATE_RESTORE_RENDERER_SURFACES:
@@ -1698,7 +1696,7 @@ namespace RendererModule
                 SelectRendererTextureStage(stage, D3DTSS_COLOROP, D3DTOP_MODULATE2X);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG2, D3DTA_CURRENT);
-                SelectRendererTextureStage(stage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+                SelectRendererTextureStage(stage, D3DTSS_ALPHAOP, D3DTOP_MODULATE2X);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG2, (stage != RENDERER_TEXTURE_STAGE_0) ? D3DTA_CURRENT : D3DTA_DIFFUSE);
 
@@ -1709,7 +1707,7 @@ namespace RendererModule
                 SelectRendererTextureStage(stage, D3DTSS_COLOROP, D3DTSS_ALPHAARG2);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG2, D3DTA_CURRENT);
-                SelectRendererTextureStage(stage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+                SelectRendererTextureStage(stage, D3DTSS_ALPHAOP, D3DTOP_MODULATE4X);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAARG2, (stage != RENDERER_TEXTURE_STAGE_0) ? D3DTA_CURRENT : D3DTA_DIFFUSE);
 
@@ -1816,7 +1814,7 @@ namespace RendererModule
             }
             case RENDERER_MODULE_TEXTURE_STAGE_BLEND_BLEND_FACTOR_ALPHA_ARG1:
             {
-                SelectRendererTextureStage(stage, D3DTSS_COLOROP, D3DTOP_BLENDTEXTUREALPHA);
+                SelectRendererTextureStage(stage, D3DTSS_COLOROP, D3DTOP_BLENDFACTORALPHA);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
                 SelectRendererTextureStage(stage, D3DTSS_COLORARG2, D3DTA_CURRENT);
                 SelectRendererTextureStage(stage, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
@@ -2456,18 +2454,11 @@ namespace RendererModule
 
             State.DX.Device->SetRenderState(D3DRS_CLIPPING, (DWORD)value);
 
-            SelectBasicRendererState(state, value);
-
             result = RENDERER_MODULE_SUCCESS; break;
         }
         }
 
-        if (result != RENDERER_MODULE_SUCCESS)
-        {
-            if (SelectBasicRendererState(state, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
-
-            result = RENDERER_MODULE_SUCCESS;
-        }
+        SelectBasicRendererState(state, value);
 
         return result;
     }
