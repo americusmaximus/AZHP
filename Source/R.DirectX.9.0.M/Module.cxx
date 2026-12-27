@@ -1495,6 +1495,8 @@ namespace RendererModule
         {
             State.Window.HWND = (HWND)value;
 
+            SelectBasicRendererState(RENDERER_MODULE_STATE_SELECT_WINDOW, value);
+
             result = RENDERER_MODULE_SUCCESS; break;
         }
         case RENDERER_MODULE_STATE_RESTORE_RENDERER_SURFACES:
@@ -2454,11 +2456,20 @@ namespace RendererModule
 
             State.DX.Device->SetRenderState(D3DRS_CLIPPING, (DWORD)value);
 
+            SelectBasicRendererState(state, value);
+
             result = RENDERER_MODULE_SUCCESS; break;
         }
         }
 
-        SelectBasicRendererState(state, value);
+        SelectRendererStateValue(state, value);
+
+        if (result != RENDERER_MODULE_SUCCESS)
+        {
+            if (SelectBasicRendererState(state, value) == RENDERER_MODULE_FAILURE) { return RENDERER_MODULE_FAILURE; }
+
+            result = RENDERER_MODULE_SUCCESS;
+        }
 
         return result;
     }
