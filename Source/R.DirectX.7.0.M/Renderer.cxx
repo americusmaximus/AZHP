@@ -1068,7 +1068,7 @@ namespace RendererModule
         State.Device.Capabilities.MaxUserClipPlanes = caps.wMaxUserClipPlanes;
 
         State.Device.Capabilities.MaxTextureRepeat = (f32)caps.dwMaxTextureRepeat;
-        if (isnan(State.Device.Capabilities.MaxTextureRepeat) != (State.Device.Capabilities.MaxTextureRepeat == 0.0f))
+        if (State.Device.Capabilities.MaxTextureRepeat == 0.0f)
         {
             State.Device.Capabilities.MaxTextureRepeat = 65535.0f;
         }
@@ -1177,7 +1177,7 @@ namespace RendererModule
 
         if (!State.Device.Capabilities.IsColorBlending) { State.Device.Capabilities.IsSourceAlphaBlending = FALSE; }
 
-        if (isnan(caps.dvGuardBandLeft) == (caps.dvGuardBandLeft == 0.0))
+        if (caps.dvGuardBandLeft != 0.0f)
         {
             State.Device.Capabilities.GuardBandLeft = caps.dvGuardBandLeft;
             State.Device.Capabilities.GuardBandRight = caps.dvGuardBandRight;
@@ -1256,7 +1256,7 @@ namespace RendererModule
 
         State.Device.Capabilities.IsDepthBufferRemovalAvailable = AcquireRendererDeviceDepthBufferRemovalCapabilities();
 
-        if ((State.Device.Capabilities.RendererDeviceDepthBits & RENDERER_MODULE_DEPTH_BIT_MASK_32_BIT) == 0)
+        if ((State.Device.Capabilities.RendererDepthBits & RENDERER_MODULE_DEPTH_BIT_MASK_32_BIT) == 0)
         {
             if ((State.Device.Capabilities.RendererDepthBits & RENDERER_MODULE_DEPTH_BIT_MASK_24_BIT) == 0)
             {
