@@ -2738,7 +2738,7 @@ namespace RendererModule
                 State.Window.Index = 0;
                 State.DX.Surfaces.Window = NULL;
 
-                return FALSE;
+                return RENDERER_MODULE_FAILURE;
             }
         }
 
